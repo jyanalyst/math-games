@@ -206,7 +206,7 @@ var HISTORY_GAME = "times-tables";
    the newest 200 are kept. Paper working steps are folded in as paper_done of paper_total (not counted as items).
    Fields (in this order): v, id, player, game_id, mode, started_at, ended_at, items_done, items_total, correct,
    score_pct, hints_used, paper_done, paper_total, mistakes, top_mistakes. Times are ISO with +08:00 (Singapore).
-   mode is lesson | practice | test ("Test yourself" check-up, written by MathCheckup through record()). */
+   mode is lesson | practice | test ("Test yourself" check-up, written by MathCheckup through record()) | review (optional mixed review). */
 var MathHistory=(function(){
 "use strict";
 var GAME_ID="math-"+(typeof HISTORY_GAME==="string"?HISTORY_GAME:"unknown");
@@ -229,6 +229,7 @@ function entry(s){
 // upsert by id, drop any duplicate ids, keep the newest MAX
 function save(s){
   if(!s || !(s.done>0)) return false; // opening a game and leaving with nothing finished writes nothing
+  if(s.mode==="review"){ try{ if(window.MathReview && MathReview.touchHist) MathReview.touchHist(s); }catch(err){} }
   var e=entry(s), a=load(), seen={}, out=[];
   for(var i=a.length-1;i>=0;i--){ var x=a[i]; if(seen[x.id] || x.id===e.id) continue; seen[x.id]=1; out.unshift(x); }
   out.push(e); if(out.length>MAX) out=out.slice(out.length-MAX);
@@ -239,7 +240,8 @@ function begin(){
   var st=state(); sess=null;
   if(!st || !st.open || !(st.remaining>0)) return;
   var t=Date.now();
-  sess={id:newId(t), player:player(), mode:st.mode==="practice"?"practice":"lesson", t0:t, done:0, total:st.remaining, correct:0, hints:0, mistakes:{}, paperDone:0, paperTotal:0};
+  var mode=st.mode==="practice"?"practice":(st.mode==="review"?"review":"lesson");
+  sess={id:st.sessionId||newId(t), player:player(), mode:mode, t0:st.t0||t, done:st.done||0, total:st.total||st.remaining, correct:st.correct||0, hints:st.hints||0, mistakes:(st.mistakes && typeof st.mistakes==="object")?st.mistakes:{}, paperDone:st.paperDone||0, paperTotal:st.paperTotal||0};
 }
 window.addEventListener("pagehide", function(){ if(sess){ save(sess); sess=null; } });
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden" && sess) save(sess); }); // same id: updated, never duplicated

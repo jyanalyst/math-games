@@ -273,6 +273,182 @@
   <div class="foot"><button id="resetBtn">Start again from the beginning</button><div class="tag" id="gameTag">Level P3 · P3-WNMD-EG-G05</div></div>
 </div>
 
+<!--GAME-REVIEW-START-->
+<style>
+.revcard,.weekpanel,#weekEntry{max-width:720px;margin:18px auto;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 3px 10px #0001;text-align:left}
+.revcard h2,.weekpanel h2{margin:4px 0 8px;font-size:26px;color:#4b3fd6}
+.weekpanel h3{margin:16px 0 6px;font-size:18px;color:#4b3fd6}
+.revhelp,.revstatus{color:#555;font-size:16px;margin:6px 0 10px;line-height:1.45}
+.revgo,.revquiet,a.revlink{font:inherit;font-size:18px;border-radius:14px;padding:10px 16px;margin:6px 8px 6px 0;cursor:pointer;display:inline-block;text-decoration:none;box-sizing:border-box;min-height:44px}
+.revgo{border:0;background:#7c6cf0;color:#fff;font-weight:700}
+.revquiet{border:2px solid #cfc8ff;background:#fff;color:#4b3fd6;font-weight:700}
+a.revlink{border:2px solid #7c6cf0;color:#4b3fd6;font-weight:700}
+.reventry{text-align:left}
+.weekhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.revlist{padding-left:1.2em;margin:4px 0 10px;font-size:17px;line-height:1.45}
+.revbanner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 8px;font-weight:800;color:#4b3fd6;font-size:18px}
+a.revlesson{display:inline-block;margin:8px 0;font-weight:700;color:#4b3fd6}
+</style>
+<script>
+/* Mixed review + weekly snapshot helpers (local only). No network code.
+   Keys: mathgames.review.v1 (the optional 5-question plan), plus the existing
+   mathgames.history.v1, mathgames.rewards.v1, mathgames.tables.v1, mathgames.player.
+   Times are Singapore (+08:00). */
+var MathReview=(function(){
+"use strict";
+var GAMES=["transfer","move-until","times-as-many","packed-left","total-difference","boxes-needed","more-or-fewer","time-line","money-steps","area-perimeter","mass-volume"];
+var TITLES={"transfer":"Moving Between Groups","move-until":"Move Until…","times-as-many":"Times as Many","packed-left":"Packed with Some Left","total-difference":"Total and Difference","boxes-needed":"Boxes Needed?","more-or-fewer":"More, Fewer, Altogether","time-line":"Time Jumps","money-steps":"Money Steps","area-perimeter":"Inside and Around","mass-volume":"Mass and Volume","times-tables":"Times Tables 6, 7, 8"};
+var TOPICS=[{id:"add-subtract",name:"Whole numbers: adding and taking away",games:["transfer","total-difference","more-or-fewer"]},{id:"multiply-divide",name:"Multiplication and division",games:["times-as-many","move-until","packed-left","boxes-needed","times-tables"]},{id:"money",name:"Money",games:["money-steps"]},{id:"length-mass-volume",name:"Length, mass and volume",games:["mass-volume"]},{id:"time",name:"Time",games:["time-line"]},{id:"area-perimeter",name:"Area and perimeter",games:["area-perimeter"]}];
+var RKEY="mathgames.review.v1", HKEY="mathgames.history.v1", PKEY="mathgames.player", REW="mathgames.rewards.v1", TKEY="mathgames.tables.v1";
+var ISO=/^(\d{4})-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00$/;
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function jget(k,d){ try{ var v=JSON.parse(get(k)||"null"); return v==null?d:v; }catch(e){ return d; } }
+function jset(k,v){ set(k, JSON.stringify(v)); }
+function clean(n){ return String(n||"").replace(/\s+/g," ").trim().slice(0,24); }
+function who(){ return clean(get(PKEY))||"Player"; }
+function p2(n){ return (n<10?"0":"")+n; }
+function isoNow(){ var d=new Date(Date.now()+8*3600000); return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate())+"T"+p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())+":"+p2(d.getUTCSeconds())+"+08:00"; }
+function sgtParts(t){ var d=new Date((t==null?Date.now():t)+8*3600000); return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,day:d.getUTCDate(),dow:d.getUTCDay()}; }
+function ymd(p){ return p.y+"-"+p2(p.m)+"-"+p2(p.day); }
+function weekStartYmd(t){ var p=sgtParts(t), back=(p.dow+6)%7, d=new Date(Date.UTC(p.y,p.m-1,p.day)-back*86400000); return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate()); }
+function weekEndYmd(start){ var p=start.split("-"), d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])+6*86400000); return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate()); }
+function dayLabel(iso){ var m=/^(\d{4})-(\d\d)-(\d\d)/.exec(String(iso||"")); if(!m) return ""; var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])); return DAYS[d.getUTCDay()]+" "+(+m[3])+" "+MONTHS[+m[2]-1]; }
+function hist(){ var a=jget(HKEY,[]); return Array.isArray(a)?a.filter(function(x){ return x && typeof x.id==="string" && ISO.test(String(x.ended_at||"")) && x.items_done>0; }):[]; }
+function mineHist(player){ var n=clean(player)||who(); return hist().filter(function(x){ return (clean(x.player)||"Player")===n; }); }
+function rewards(player){ var r=jget(REW,null), n=clean(player)||who(), P=r && r.players && r.players[n]; return P && typeof P==="object" ? P : {stars:0,badges:{},tests:[],paper:[]}; }
+function tables(player){ var s=jget(TKEY,null), n=clean(player)||who(), P=s && s.players && s.players[n]; return P && typeof P==="object" ? P : {facts:{}}; }
+function store(){ var s=jget(RKEY,null); if(!s || typeof s!=="object") s={v:1, players:{}}; if(!s.players || typeof s.players!=="object") s.players={}; s.v=1; return s; }
+function slot(s, player){ var n=clean(player)||who(); if(!s.players[n] || typeof s.players[n]!=="object") s.players[n]={recent:{}, plan:null}; if(!s.players[n].recent || typeof s.players[n].recent!=="object") s.players[n].recent={}; return s.players[n]; }
+function playedGames(player){
+  var set={}, list=[];
+  mineHist(player).forEach(function(x){ var g=String(x.game_id||"").replace(/^math-/,""); if(GAMES.indexOf(g)>=0) set[g]=1; });
+  var b=rewards(player).badges||{};
+  GAMES.forEach(function(g){ if(b[g]) set[g]=1; });
+  GAMES.forEach(function(g){ if(set[g]) list.push(g); });
+  return list;
+}
+function daysAgo(iso){ if(!ISO.test(String(iso||""))) return 30; var t=Date.parse(iso); if(!isFinite(t)) return 30; return Math.max(0, Math.min(30, (Date.now()-t)/86400000)); }
+function gameStats(player, slug){
+  var rows=mineHist(player).filter(function(x){ return x.game_id==="math-"+slug; });
+  var done=0, right=0, last="", hints=0, misses=0;
+  rows.forEach(function(x){ done+=(+x.items_done||0); right+=(+x.correct||0); hints+=(+x.hints_used||0); var m=x.mistakes||{}; Object.keys(m).forEach(function(k){ misses+=(+m[k]||0); }); if(!last || String(x.ended_at)>last) last=x.ended_at; });
+  var tests=(rewards(player).tests||[]).filter(function(t){ return t && t.game===slug; });
+  var latest=tests[tests.length-1], testWeak=latest && (+latest.first||0)<(+latest.total||3);
+  var age=rows.length?daysAgo(last):30;
+  var missRate=done?Math.max(0,1-right/done):0.4;
+  var score=age + missRate*12 + (testWeak?8:0) + (misses>0?Math.min(6,misses):0);
+  return {slug:slug, done:done, right:right, last:last, age:age, missRate:missRate, testWeak:!!testWeak, score:score, sessions:rows.length};
+}
+function pickIndex(bankLen, used, rnd){
+  var opts=[]; for(var i=0;i<bankLen;i++) if(used.indexOf(i)<0) opts.push(i);
+  if(!opts.length){ opts=[]; for(i=0;i<bankLen;i++) opts.push(i); }
+  return opts[Math.floor(rnd()*opts.length)];
+}
+function shares(n, k){ // split n items across k games, at least 1 each if n>=k
+  var a=[], i, base, rem;
+  if(k<=0) return [];
+  if(n<=k){ for(i=0;i<n;i++) a.push(1); return a; }
+  base=1; rem=n-k; a=[]; for(i=0;i<k;i++) a.push(base);
+  for(i=0;i<rem;i++) a[i%k]++;
+  return a;
+}
+function pickPlan(player, opt){
+  opt=opt||{};
+  var rnd=typeof opt.random==="function"?opt.random:Math.random;
+  var bankLen=opt.bankLen||{};
+  var played=playedGames(player);
+  if(!played.length) return {ok:false, reason:"none-played", items:[], player:clean(player)||who()};
+  var stats=played.map(function(g){ return gameStats(player,g); }).sort(function(a,b){ return b.score-a.score || a.slug.localeCompare(b.slug); });
+  var want=Math.min(5, Math.max(stats.length, stats.length===1?5:5));
+  // Prefer older/shakier games, sampled without replacement, then repeat only if fewer than 5 games exist.
+  var chosen=[], pool=stats.slice(), weight, i, r, x, total;
+  function drawOne(list){
+    total=0; list.forEach(function(s){ total+=Math.max(0.5,s.score); });
+    r=rnd()*total; x=0;
+    for(i=0;i<list.length;i++){ x+=Math.max(0.5,list[i].score); if(r<=x) return list.splice(i,1)[0]; }
+    return list.pop();
+  }
+  while(chosen.length<Math.min(5,pool.length)) chosen.push(drawOne(pool));
+  var counts=shares(5, chosen.length);
+  var s0=store(), sl=slot(s0, player), items=[], used;
+  chosen.forEach(function(st,gi){
+    var n=counts[gi], len=bankLen[st.slug]||20, recent=Array.isArray(sl.recent[st.slug])?sl.recent[st.slug].slice():[], u=recent.slice();
+    for(var k=0;k<n;k++){ var idx=pickIndex(len,u,rnd); u.push(idx); items.push({game:st.slug, index:idx, small:idx>=10}); }
+  });
+  return {ok:true, reason:"ok", items:items, player:clean(player)||who(), chosen:chosen.map(function(s){ return s.slug; })};
+}
+function startPlan(player, opt){
+  var picked=pickPlan(player, opt);
+  if(!picked.ok) return picked;
+  var s=store(), sl=slot(s, player);
+  var t=isoNow();
+  var hid="rev-"+t.replace(/[-:T+]/g,"").slice(0,15)+"-"+Math.floor(Math.random()*36).toString(36);
+  sl.plan={v:1, id:hid, player:picked.player, started_at:t, items:picked.items, idx:0, results:[], hist:{id:hid, t0:Date.now(), done:0, total:picked.items.length, correct:0, hints:0, mistakes:{}, paperDone:0, paperTotal:0}};
+  picked.items.forEach(function(it){ var a=sl.recent[it.game]||[]; a.push(it.index); sl.recent[it.game]=a.slice(-12); });
+  jset(RKEY,s);
+  return {ok:true, plan:sl.plan};
+}
+function loadPlan(player){ var s=store(), sl=slot(s, player); return sl.plan && sl.plan.items && sl.plan.items.length ? sl.plan : null; }
+function savePlan(player, plan){ var s=store(), sl=slot(s, player); sl.plan=plan; jset(RKEY,s); return plan; }
+function clearPlan(player){ var s=store(), sl=slot(s, player); sl.plan=null; jset(RKEY,s); }
+function current(slug, player){
+  if(!/\breview=1\b/.test(String(location.search||""))) return null;
+  var plan=loadPlan(player); if(!plan || plan.idx>=plan.items.length) return {redirect:"../#review"};
+  var it=plan.items[plan.idx];
+  if(it.game!==slug) return {redirect:"../"+it.game+"/?review=1"};
+  return {plan:plan, item:it, number:plan.idx+1, total:plan.items.length};
+}
+function isActivePage(slug){ var c=current(slug); return !!(c && c.item); }
+function touchHist(s){
+  if(!s || !s.id) return;
+  var st=store(), sl=slot(st, s.player||who());
+  if(!sl.plan) return;
+  sl.plan.hist={id:s.id, t0:s.t0, done:s.done, total:s.total, correct:s.correct, hints:s.hints, mistakes:s.mistakes||{}, paperDone:s.paperDone||0, paperTotal:s.paperTotal||0};
+  jset(RKEY,st);
+}
+function finishItem(ok, player){
+  var plan=loadPlan(player), last=plan && plan.idx+1>=plan.items.length;
+  if(window.MathHistory && MathHistory.item) MathHistory.item(!!ok, !!last);
+  return advance({ok:ok}, player);
+}
+function bindLessonLink(modeKey){
+  if(document.getElementById("revLesson")) return;
+  var fb=document.getElementById("feedback"); if(!fb || !fb.parentNode) return;
+  var a=document.createElement("a");
+  a.id="revLesson"; a.className="revlesson"; a.href="./"; a.textContent="See the lesson";
+  a.onclick=function(ev){ ev.preventDefault(); try{ if(modeKey) localStorage.setItem(modeKey,"lesson"); }catch(e){} location.href="./"; };
+  fb.parentNode.insertBefore(a, fb.nextSibling);
+}
+function advance(result, player){
+  var plan=loadPlan(player); if(!plan) return {done:true, redirect:"../#review"};
+  plan.results=plan.results||[]; plan.results.push({game:plan.items[plan.idx].game, index:plan.items[plan.idx].index, ok:!!(result&&result.ok), at:isoNow()});
+  plan.idx++; savePlan(player, plan);
+  if(plan.idx>=plan.items.length) return {done:true, plan:plan, redirect:"../#review"};
+  var next=plan.items[plan.idx];
+  return {done:false, plan:plan, redirect:"../"+next.game+"/?review=1"};
+}
+function lessonHref(slug){ return "../"+slug+"/"; }
+function weekSnapshot(player, now){
+  var n=clean(player)||who(), start=weekStartYmd(now), end=weekEndYmd(start);
+  var rows=mineHist(n).filter(function(x){ var d=String(x.ended_at).slice(0,10); return d>=start && d<=end; });
+  var byGame={}, topics=[];
+  rows.forEach(function(x){ var g=String(x.game_id||"").replace(/^math-/,""); if(!byGame[g]) byGame[g]={game:g, title:TITLES[g]||g, sessions:0, done:0, right:0, modes:{}}; byGame[g].sessions++; byGame[g].done+=(+x.items_done||0); byGame[g].right+=(+x.correct||0); byGame[g].modes[x.mode]=(byGame[g].modes[x.mode]||0)+1; });
+  TOPICS.forEach(function(t){ var games=t.games.filter(function(g){ return byGame[g]; }); if(games.length) topics.push({id:t.id, name:t.name, games:games.map(function(g){ return byGame[g]; })}); });
+  var P=rewards(n), tests=(P.tests||[]).filter(function(t){ return t && t.at && String(t.at).slice(0,10)>=start && String(t.at).slice(0,10)<=end; });
+  var badges=P.badges||{}, badgeList=Object.keys(badges).filter(function(g){ return badges[g] && String(badges[g].first||"").slice(0,10)>=start && String(badges[g].first||"").slice(0,10)<=end; });
+  var facts=tables(n).facts||{}, shaky=Object.keys(facts).filter(function(k){ return facts[k] && facts[k].shaky; }).sort();
+  var played=playedGames(n), next=null, why="";
+  var all=GAMES.filter(function(g){ return played.indexOf(g)<0; });
+  if(all.length){ next=all[0]; why="A game not played yet."; }
+  else if(played.length){ var st=played.map(function(g){ return gameStats(n,g); }).sort(function(a,b){ return b.score-a.score; })[0]; next=st.slug; why="A topic that could use a little more practice."; }
+  return {player:n, start:start, end:end, startLabel:dayLabel(start), endLabel:dayLabel(end), topics:topics, games:byGame, tests:tests, newBadges:badgeList, stars:P.stars||0, badgeCount:Object.keys(badges).filter(function(g){ return badges[g]; }).length, badgeTotal:GAMES.length+1, shakyTables:shaky, suggested:next, suggestedTitle:next?TITLES[next]:null, suggestedWhy:why, sessions:rows.length, empty:!rows.length};
+}
+return {GAMES:GAMES, TITLES:TITLES, TOPICS:TOPICS, KEY:RKEY, who:who, clean:clean, playedGames:playedGames, gameStats:gameStats, pickPlan:pickPlan, startPlan:startPlan, loadPlan:loadPlan, savePlan:savePlan, clearPlan:clearPlan, current:current, isActivePage:isActivePage, advance:advance, touchHist:touchHist, finishItem:finishItem, bindLessonLink:bindLessonLink, lessonHref:lessonHref, weekSnapshot:weekSnapshot, weekStartYmd:weekStartYmd, isoNow:isoNow, dayLabel:dayLabel, mineHist:mineHist};
+})();
+</script>
+<!--GAME-REVIEW-END-->
 <!--HISTORY-START-->
 <script>
 var HISTORY_GAME = "packed-left";
@@ -284,7 +460,7 @@ var HISTORY_GAME = "packed-left";
    the newest 200 are kept. Paper working steps are folded in as paper_done of paper_total (not counted as items).
    Fields (in this order): v, id, player, game_id, mode, started_at, ended_at, items_done, items_total, correct,
    score_pct, hints_used, paper_done, paper_total, mistakes, top_mistakes. Times are ISO with +08:00 (Singapore).
-   mode is lesson | practice | test ("Test yourself" check-up, written by MathCheckup through record()). */
+   mode is lesson | practice | test ("Test yourself" check-up, written by MathCheckup through record()) | review (optional mixed review). */
 var MathHistory=(function(){
 "use strict";
 var GAME_ID="math-"+(typeof HISTORY_GAME==="string"?HISTORY_GAME:"unknown");
@@ -307,6 +483,7 @@ function entry(s){
 // upsert by id, drop any duplicate ids, keep the newest MAX
 function save(s){
   if(!s || !(s.done>0)) return false; // opening a game and leaving with nothing finished writes nothing
+  if(s.mode==="review"){ try{ if(window.MathReview && MathReview.touchHist) MathReview.touchHist(s); }catch(err){} }
   var e=entry(s), a=load(), seen={}, out=[];
   for(var i=a.length-1;i>=0;i--){ var x=a[i]; if(seen[x.id] || x.id===e.id) continue; seen[x.id]=1; out.unshift(x); }
   out.push(e); if(out.length>MAX) out=out.slice(out.length-MAX);
@@ -317,7 +494,8 @@ function begin(){
   var st=state(); sess=null;
   if(!st || !st.open || !(st.remaining>0)) return;
   var t=Date.now();
-  sess={id:newId(t), player:player(), mode:st.mode==="practice"?"practice":"lesson", t0:t, done:0, total:st.remaining, correct:0, hints:0, mistakes:{}, paperDone:0, paperTotal:0};
+  var mode=st.mode==="practice"?"practice":(st.mode==="review"?"review":"lesson");
+  sess={id:st.sessionId||newId(t), player:player(), mode:mode, t0:st.t0||t, done:st.done||0, total:st.total||st.remaining, correct:st.correct||0, hints:st.hints||0, mistakes:(st.mistakes && typeof st.mistakes==="object")?st.mistakes:{}, paperDone:st.paperDone||0, paperTotal:st.paperTotal||0};
 }
 window.addEventListener("pagehide", function(){ if(sess){ save(sess); sess=null; } });
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden" && sess) save(sess); }); // same id: updated, never duplicated
@@ -2150,16 +2328,25 @@ function planOK(p){
 
 /* ---------- state ---------- */
 var MODE="lesson"; try{ if(localStorage.getItem(MODE_KEY)==="practice") MODE="practice"; }catch(e){}
+var REVIEW_REDIRECT=false;
+function slug(){ return (typeof HISTORY_GAME==="string")?HISTORY_GAME:""; }
+function reviewCtx(){ try{ return (window.MathReview && slug()) ? MathReview.current(slug()) : null; }catch(e){ return null; } }
+function isReview(){ return MODE==="review"; }
 function isLesson(){ return MODE==="lesson"; }
+function loadReview(it){
+  var bank=G.PRACTICE_BANK, p=JSON.parse(JSON.stringify(bank[it.index]||bank[0]));
+  return {lesson:false, review:true, round:1, idx:0, small:!!p.small, totalStars:0, problems:[p], results:[], everPlayed:false, lifeCount:0};
+}
+(function(){ var c=reviewCtx(); if(!c) return; if(c.redirect){ REVIEW_REDIRECT=true; location.replace(c.redirect); return; } MODE="review"; })();
 var S;
 function lessonProblems(){ return JSON.parse(JSON.stringify(BANK)); }
 function freshLesson(){ return {lesson:true, round:1, idx:0, small:true, totalStars:0, problems:lessonProblems(), results:[], everPlayed:false, lifeCount:0}; }
 function fresh(){ return {lesson:false, round:1, idx:0, small:false, totalStars:0, problems:makeRound(false), results:[], everPlayed:false, lifeCount:0}; }
 function keyFor(s){ return s.lesson ? LKEY : KEY; }
-function save(){ try{ localStorage.setItem(keyFor(S), JSON.stringify(S)); }catch(e){} }
+function save(){ if(isReview()) return; try{ localStorage.setItem(keyFor(S), JSON.stringify(S)); }catch(e){} }
 function loadLesson(){ try{ var s=JSON.parse(localStorage.getItem(LKEY)||"null"); if(s && s.lesson && s.round>=1 && s.idx>=0 && s.idx<=ROUND_SIZE){ s.problems=lessonProblems(); s.results=s.results||[]; return s; } }catch(e){} return freshLesson(); }
 function loadPractice(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s && !s.lesson && s.problems && s.problems.length===ROUND_SIZE && s.problems.every(verify)) return s; }catch(e){} return fresh(); }
-S = isLesson() ? loadLesson() : loadPractice();
+S = REVIEW_REDIRECT ? {lesson:false, review:true, round:1, idx:0, small:false, totalStars:0, problems:[], results:[], everPlayed:false, lifeCount:0} : (isReview() ? loadReview(reviewCtx().item) : (isLesson() ? loadLesson() : loadPractice()));
 var P, cur;
 function startProblem(quiet){
   if(S.idx>=ROUND_SIZE){ renderSummary(); return; }
@@ -2177,7 +2364,13 @@ function guessNote(){
 /* ---------- DOM ---------- */
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function hideReviewChrome(){ ["modeBtn","smallToggle","resetBtn"].forEach(function(id){ var e=$(id); if(e) e.style.display="none"; }); }
 function renderHeader(){
+  if(isReview()){
+    var c=reviewCtx()||{}; $("stars").textContent=""; hideReviewChrome();
+    $("progress").innerHTML='<span class="revbanner" id="revProg">Review '+(c.number||1)+' of '+(c.total||5)+'</span>';
+    return;
+  }
   $("stars").textContent="★ "+S.totalStars;
   $("smallToggle").setAttribute("aria-pressed", S.small?"true":"false");
   $("smallToggle").style.display = isLesson() ? "none" : "";
@@ -2282,6 +2475,7 @@ function renderPanel(){
     h+='<div class="feedback'+(cur.fb?' '+cur.fb.cls:'')+'" id="feedback">'+(cur.fb?esc(cur.fb.msg):'')+'</div>';
     h+=hintHTML();
     h+='<div class="rowbtns"><button class="big green" id="checkBtn">Check ✓</button>'+(cur.hints<3?'<button class="ghost" id="hintBtn">Hint '+(cur.hints+1)+' of 3</button>':'')+'</div>';
+    if(isReview() && cur.tries>0) h+='<a class="revlesson" id="revLesson" href="./">See the lesson</a>';
   } else if(cur.phase==="working"){
     h+=renderWorking();
   } else if(cur.phase==="life"){
@@ -2307,6 +2501,7 @@ function check(){
     startWorking(); renderAll(); tell(G.praise(P), workingEntryLines().join(" ")); return;
   }
   cur.tries++; MathHistory.miss("answer"); var msg=G.wrongMsg(P,v); msg=notYet(msg); feedback("try",msg); tell.apply(null, notYetSay(msg));
+  if(isReview() && window.MathReview) MathReview.bindLessonLink(MODE_KEY);
 }
 /* ---------- life cards ---------- */
 function lifeCard(i){ return G.LIFE[((i%G.LIFE.length)+G.LIFE.length)%G.LIFE.length]; }
@@ -2407,15 +2602,24 @@ function bindPanel(){
     $("ansbox").innerHTML=esc(typedShow())||"&nbsp;"; }; });
   if($("hintBtn")) $("hintBtn").onclick=function(){ if(cur.hints<3) MathHistory.hint(); cur.hints=Math.min(3,cur.hints+1); if(cur.hints>=2) cur.hl=G.hintHL(P); renderBars(); renderPanel(); tell("Here's a hint. "+hintList()[cur.hints-1].replace(/___/g,"blank")); };
   if($("checkBtn")) $("checkBtn").onclick=check;
+  if($("revLesson")) $("revLesson").onclick=function(e){ e.preventDefault(); try{ localStorage.setItem(MODE_KEY,"lesson"); }catch(err){} location.href="./"; };
   bindWorking(el);
   if($("lifeBtn")) $("lifeBtn").onclick=completeProblem;
 }
 var LIFE_AFTER=[1,3]; // after problems 2 and 4
 function afterWorking(){
-  if(LIFE_AFTER.indexOf(S.idx)>=0){ cur.life=lifeCard(S.lifeCount||0); S.lifeCount=(S.lifeCount||0)+1; save(); cur.phase="life"; renderAll(); tell("Where do we use this in real life? "+cur.life.text+" "+cur.life.rule); }
+  if(!isReview() && LIFE_AFTER.indexOf(S.idx)>=0){ cur.life=lifeCard(S.lifeCount||0); S.lifeCount=(S.lifeCount||0)+1; save(); cur.phase="life"; renderAll(); tell("Where do we use this in real life? "+cur.life.text+" "+cur.life.rule); }
   else completeProblem();
 }
-function completeProblem(){ var r=S.results[S.idx]; S.totalStars++; S.idx++; S.everPlayed=true; save(); MathHistory.item(!!(r && r.tries===1 && !r.hints), S.idx>=ROUND_SIZE); startProblem(); }
+function completeProblem(){
+  if(isReview()){
+    var rr=S.results[S.idx], nxt=MathReview.finishItem(!!(rr && rr.tries===1 && !rr.hints));
+    var next=nxt.plan && nxt.plan.items[nxt.plan.idx];
+    if(!nxt.done && next && next.game===slug()){ S=loadReview(next); startProblem(); return; }
+    location.href=nxt.redirect; return;
+  }
+  var r=S.results[S.idx]; S.totalStars++; S.idx++; S.everPlayed=true; save(); MathHistory.item(!!(r && r.tries===1 && !r.hints), S.idx>=ROUND_SIZE); startProblem();
+}
 function renderSummary(){
   renderHeader(); var res=S.results.filter(Boolean), pr=res.filter(function(r){return r.predictionRight;}).length;
   $("story").textContent="Round "+S.round+" finished! You got all "+ROUND_SIZE+" stars this round."; $("question").textContent=""; $("steps").innerHTML="";
@@ -2438,12 +2642,12 @@ function renderAll(){
 }
 /* ---------- controls ---------- */
 $("smallToggle").onclick=function(){
-  if(isLesson()) return;
+  if(isLesson() || isReview()) return;
   S.small=!S.small; if(S.idx>=ROUND_SIZE){ save(); renderHeader(); return; }
   S.problems=makeRound(S.small,S.idx,S.problems); save(); startProblem(true);
   tell(S.small?"Small numbers are on.":"Big numbers are back on.", introLines());
 };
-$("resetBtn").onclick=function(){ if(!confirm("Start again from the beginning? Stars will go back to 0.")) return; Voice.stop(); S=isLesson()?freshLesson():fresh(); save(); startProblem(); MathHistory.restart(); };
+$("resetBtn").onclick=function(){ if(isReview()) return; if(!confirm("Start again from the beginning? Stars will go back to 0.")) return; Voice.stop(); S=isLesson()?freshLesson():fresh(); save(); startProblem(); MathHistory.restart(); };
 function renderVoiceCtl(){
   var mb=$("muteBtn"), ab=$("againBtn"); mb.style.display=ab.style.display=Voice.supported?"":"none"; if(!Voice.supported) return;
   mb.textContent=Voice.muted?"🔇 Voice off":"🔊 Voice on"; mb.setAttribute("aria-pressed",Voice.muted?"true":"false"); mb.classList.toggle("off",Voice.muted); ab.disabled=Voice.muted;
@@ -2458,6 +2662,7 @@ function renderModeCtl(){
   $("startQuiet").style.display = Voice.supported ? "" : "none";
 }
 $("modeBtn").onclick=function(){
+  if(isReview()) return;
   Voice.stop(); save();
   MODE=isLesson()?"practice":"lesson"; try{ localStorage.setItem(MODE_KEY,MODE); }catch(e){}
   S=isLesson()?loadLesson():loadPractice(); save(); renderModeCtl(); startProblem(true);
@@ -2473,7 +2678,14 @@ $("startTutor").onclick=function(){
 };
 $("startQuiet").onclick=function(){ Voice.setMuted(true); renderVoiceCtl(); $("startScreen").style.display="none"; Voice.unlock([]); MathHistory.restart(); };
 renderModeCtl(); renderVoiceCtl();
-MathHistory.attach(function(){ return {mode:MODE, remaining:ROUND_SIZE-S.idx, open:$("startScreen").style.display==="none"}; });
+if(isReview()){ $("startScreen").style.display="none"; hideReviewChrome(); }
+MathHistory.attach(function(){
+  if(isReview()){
+    var plan=window.MathReview && MathReview.loadPlan() || {}, h=plan.hist||{};
+    return {mode:"review", remaining:plan.items?plan.items.length-plan.idx:0, open:true, sessionId:h.id, t0:h.t0, done:h.done||0, correct:h.correct||0, hints:h.hints||0, mistakes:h.mistakes||{}, paperDone:h.paperDone||0, paperTotal:h.paperTotal||0, total:plan.items?plan.items.length:5};
+  }
+  return {mode:MODE, remaining:ROUND_SIZE-S.idx, open:$("startScreen").style.display==="none"};
+});
 /* host for "Test yourself" (MathCheckup): the tutor voice, and opening the Lesson at the step a test answer needs */
 if(typeof CHECKUP_CLIPS==="object" && CHECKUP_CLIPS){ for(var ckk in CHECKUP_CLIPS){ if(Object.prototype.hasOwnProperty.call(CHECKUP_CLIPS,ckk) && !Object.prototype.hasOwnProperty.call(CLIPS,ckk)) CLIPS[ckk]=CHECKUP_CLIPS[ckk]; } }
 window.MathHost={
@@ -2535,8 +2747,7 @@ window.__game={allLunaLines:allLunaLines,answerText:ansText, ckSay:CK_SAY, check
   wrongCandidates:function(p){return G.wrongCandidates(p);}, build:function(p){return G.build(p);}, guess:function(p,i){return G.guess(p,i);}, testWrong:function(p){return G.testWrong(p);},
   storyText:function(p){return G.story(p);}, questionText:function(p){return G.question(p);}, answerSentence:function(p){return G.answerSentence(p);}, kinds:G.kinds, lessonScript:lessonScript, LIFE:G.LIFE, ROUND_SIZE:ROUND_SIZE, tag:G.tag,
   PRACTICE_BANK:G.PRACTICE_BANK, get state(){return S;}, get problem(){return P;}, get ui(){return cur;}, setSpeed:function(){}, voice:Voice, get mode(){return MODE;}};
-save();
-startProblem();
+if(!REVIEW_REDIRECT){ save(); startProblem(); if(isReview()) MathHistory.restart(); }
 })();
 </script>
 </body>
