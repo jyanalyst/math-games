@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; media-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>More, Fewer, Altogether – Bar Model Game</title>
 <style>
@@ -525,6 +525,472 @@ return {gameId:GAME_ID, key:KEY,
 })();
 </script>
 <!--HISTORY-END-->
+<!--GAME-PET-START-->
+<style>
+.petov{position:fixed;inset:0;z-index:9000;background:#2a2350b3;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.petcard{position:relative;width:min(640px,100%);max-height:calc(100% - 8px);overflow:auto;border-radius:24px;background:#cfeec0 center/cover no-repeat;box-shadow:0 10px 30px #0004;padding:16px 18px 18px;box-sizing:border-box;text-align:center;font-family:inherit}
+.pettop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.petstage{background:#fff;color:#4b3fd6;font-weight:800;border-radius:999px;padding:4px 14px;font-size:18px;box-shadow:0 2px 6px #0002}
+.petname{background:#fffd;color:#3a2f8f;font-weight:800;border-radius:12px;padding:4px 12px;font-size:20px}
+.petname:empty{display:none}
+.petstagebox{height:330px;display:flex;align-items:flex-end;justify-content:center;margin:6px 0 4px}
+.petfig{position:relative;width:250px;max-width:70%;}
+.petfig-sleep{width:300px}.petfig-tiko,.petfig-meri{width:275px}
+.petimg{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;filter:drop-shadow(0 8px 6px #0003);user-select:none;-webkit-user-select:none}
+.petacc{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(0 2px 2px #0003)}
+.petacc-behind{z-index:-1}
+.petfig{isolation:isolate}
+.petzz{position:absolute;right:-6%;top:-4%;font-size:42px}
+.petsay{position:relative;display:inline-block;background:#fff;border-radius:18px;padding:12px 18px;margin:6px auto 12px;font-size:21px;line-height:1.35;color:#2c2457;max-width:92%;box-shadow:0 3px 10px #0002;font-weight:700}
+.petsay:empty{display:none}
+.petsay:before{content:"";position:absolute;top:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:#fff}
+.petacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.petbtn{font:inherit;font-size:19px;font-weight:800;border:0;border-radius:16px;padding:12px 20px;min-height:48px;background:#7c6cf0;color:#fff;cursor:pointer;box-shadow:0 3px 0 #5a4bd0}
+.petquiet{background:#fff;color:#4b3fd6;box-shadow:0 2px 0 #cfc8ff;border:2px solid #cfc8ff}
+.petwear[aria-pressed="true"]{outline:4px solid #ffd54a}
+.petform{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:#fffe;border-radius:16px;padding:10px 12px}
+.petform label{width:100%;font-weight:800;font-size:19px;color:#3a2f8f}
+.petform input{font:inherit;font-size:22px;border:2px solid #cfc8ff;border-radius:12px;padding:8px 12px;width:230px}
+.petswatches,.petoutfits{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.petswatch{font:inherit;font-weight:800;font-size:16px;min-width:84px;min-height:64px;border-radius:16px;border:3px solid #fff;color:#3a2f8f;cursor:pointer;box-shadow:0 2px 6px #0003}
+.petswatch[aria-pressed="true"]{outline:4px solid #4b3fd6}
+.petsw-mint{background:#cfeee0}.petsw-sky{background:#bfe0f7}.petsw-lilac{background:#d9ccf2}.petsw-peach{background:#ffc9b0}.petsw-butter{background:#fbefa8}.petsw-rose{background:#f6c8d4}
+.petbook{background:#fffffff0;border-radius:18px;padding:12px 14px;margin-top:8px}
+.petcard.petbookon>.pettop,.petcard.petbookon>.petstagebox,.petcard.petbookon>.petsay,.petcard.petbookon>.petacts{display:none}
+.petbook h2{margin:4px 0;color:#4b3fd6;font-size:26px}.petbook h3{margin:12px 0 6px;color:#4b3fd6}
+.petsmall{font-size:14px;color:#555;display:block}
+.petbookrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.petslot{width:150px;background:#f4f1ff;border-radius:14px;padding:8px;box-sizing:border-box}
+.petslot img{width:100%;height:120px;object-fit:contain}
+.petslot-acc img{height:70px}
+.petslot-locked img{filter:brightness(0) opacity(.18)}
+.petslot b{display:block;color:#3a2f8f;font-size:17px}
+.pethop{animation:pethop .9s ease-out 2}
+.petwobble{animation:petwob 1.2s ease-in-out infinite}
+.pethatch,.petgrow{animation:petpop .8s ease-out}
+.petbye .petfig{animation:petwave .6s ease-in-out 2}
+@keyframes pethop{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px)}}
+@keyframes petwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes petpop{0%{transform:scale(.6);opacity:.2}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes petwave{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.pethop,.petwobble,.pethatch,.petgrow,.petbye .petfig{animation:none}}
+.petweek{border-top:2px dashed #e4e0ff;margin-top:14px;padding-top:6px}
+.petswitchrow{display:flex;align-items:center;gap:12px;margin:6px 0}
+.petswitch{position:relative;width:64px;height:36px;border-radius:999px;border:0;background:#c9c4dc;cursor:pointer;flex:none}
+.petswitch[aria-checked="true"]{background:#4caf6a}
+.petknob{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
+.petswitch[aria-checked="true"] .petknob{left:32px}
+.petswitchlabel{font-size:17px;font-weight:700;color:#333}
+</style>
+<script>
+/* ===== Pet pilot (Curlings), pure logic. Local only: one localStorage key, mathgames.pet.v1. No network, no speech. =====
+   Evidence comes from the existing practice hooks (MathHistory): a "Not yet" fixed, a real guess made first, a lesson,
+   Test or review finished, an old item seen again after a while. No currency, no daily counts, no clocks, no decay. */
+(function(root, make){ var M=make(); if(typeof module==="object" && module.exports) module.exports=M; else root.MathPetCore=M; })(this, function(){
+"use strict";
+var DAY=86400000;
+var CFG={
+  FAMILY:"Curlings",                 // placeholder family name: change it here only
+  KEY:"mathgames.pet.v1",
+  MIN_GUESS_MS:2000,                 // a real guess is entered at least ~2 s after the question appeared
+  REFIX_DAYS:14,                     // an item can count again after 14 days
+  SPACED_DAYS:7,                     // coming back to an item after 7+ days
+  AWAY_H:6,                          // asleep after 6 hours away (never sad)
+  BUDGET:0.12, MIN_S:30, MAX_S:120,  // the end moment: 12% of the maths time, 30-120 s
+  STEADY_ITEMS:8, STEADY_DAYS:2, CHILD_GAMES:3, CHILD_FIX:1, CHILD_GUESS:10,
+  MAX_ITEMS:2500,
+  COLOURS:[["mint","Mint"],["sky","Sky"],["lilac","Lilac"],["peach","Peach"],["butter","Butter"],["rose","Rose"]],
+  TOPIC_OF:{"transfer":"add","total-difference":"add","more-or-fewer":"add","money-steps":"add",
+    "times-as-many":"mul","move-until":"mul","packed-left":"mul","boxes-needed":"mul","times-tables":"mul",
+    "time-line":"meas","area-perimeter":"meas","mass-volume":"meas"},
+  TOPICS:{add:{label:"Adding and taking away", form:"sumi"}, mul:{label:"Times and sharing", form:"tiko"}, meas:{label:"Measures and shapes", form:"meri"}},
+  FORMS:{sumi:{name:"Sumi", topic:"add"}, tiko:{name:"Tiko", topic:"mul"}, meri:{name:"Meri", topic:"meas"}},
+  STAGES:{egg:"Egg", baby:"Baby", child:"Child", grown:"Grown-up"},
+  OUTFITS:[
+    {id:"hat-party", label:"Party hat", how:"for hatching"},
+    {id:"scarf-knit", label:"Knit scarf", how:"for fixing a \u201cNot yet\u201d"},
+    {id:"crown-flowers", label:"Flower crown", how:"for growing into a Child"},
+    {id:"glasses-gold", label:"Gold glasses", how:"for finishing a Test"},
+    {id:"backpack-explorer", label:"Explorer backpack", how:"for trying new topics or coming back to old ones"},
+    {id:"bow-pink", label:"Pink bow", how:"for growing up"}]
+};
+CFG.BOOK=CFG.FAMILY.replace(/s$/,"")+" Book";
+function p2(n){ return (n<10?"0":"")+n; }
+function ymd(t){ var d=new Date(t+8*3600000); return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate()); }
+function weekStart(t){ var d=new Date(t+8*3600000), back=(d.getUTCDay()+6)%7; return ymd(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-8*3600000-back*DAY); }
+function clean(n){ return String(n||"").replace(/\s+/g," ").trim().slice(0,24); }
+function cleanName(n){ return String(n||"").replace(/[^\p{L}\p{N} '\-]/gu,"").replace(/\s+/g," ").trim().slice(0,16); }
+function own(o,k){ return Object.prototype.hasOwnProperty.call(o,k); }
+
+function freshPet(now){ return {stage:"egg", born:now, name:"", colour:"mint", named:false, branch:null, family:[], steady:{},
+  outfits:[], wear:null, items:{}, games:{}, topics:{}, fixes:0, gf:0, lessons:0, tests:{}, testIds:[], spaced:0,
+  queue:[], seen:now, away:false}; }
+function freshStore(){ return {v:1, on:true, players:{}, stats:{weeks:{}, opens:{}}, pending:null}; }
+function normal(s){ if(!s || typeof s!=="object" || s.v!==1) s=freshStore();
+  if(typeof s.on!=="boolean") s.on=true; if(!s.players || typeof s.players!=="object") s.players={};
+  if(!s.stats || typeof s.stats!=="object") s.stats={weeks:{}, opens:{}}; if(!s.stats.weeks) s.stats.weeks={}; if(!s.stats.opens) s.stats.opens={};
+  return s; }
+function pet(s, player, now){ var n=clean(player)||"Player"; if(!own(s.players,n) || !s.players[n] || typeof s.players[n]!=="object") s.players[n]=freshPet(now); return s.players[n]; }
+
+/* ---- the guess rule: a value actually entered, at least MIN_GUESS_MS after the question appeared, not blank,
+   not the same value as the two before it (no button-mashing one number) ---- */
+function realGuess(value, msSinceStart, prev){
+  var v=String(value==null?"":value).trim();
+  if(v==="" ) return false;
+  if(!(msSinceStart>=CFG.MIN_GUESS_MS)) return false;
+  prev=prev||[]; if(prev.length>=2 && prev[prev.length-1]===v && prev[prev.length-2]===v) return false;
+  return true;
+}
+/* ---- one finished item. o={game, mode, key, ok, realMiss, realFirst, now} -> what it earned ---- */
+function noteItem(P, o){
+  var now=o.now, out={fix:false, gf:false, spaced:false, real:false};
+  var k=o.game+":"+o.key, it=P.items[k];
+  if(!it){ it=P.items[k]={g:o.game, d:[]}; }
+  if(it.last && now-it.last>=CFG.SPACED_DAYS*DAY && (o.ok || o.realMiss)) { out.spaced=true; P.spaced++; }
+  var test=o.mode==="test";
+  if(!test && o.realMiss && (!it.fx || now-it.fx>=CFG.REFIX_DAYS*DAY)){ it.fx=now; out.fix=true; P.fixes++; }
+  if(!test && o.ok && o.realFirst && (!it.gf || now-it.gf>=CFG.REFIX_DAYS*DAY)){ it.gf=now; out.gf=true; P.gf++; }
+  if(o.realMiss || (o.ok && o.realFirst)){ out.real=true; it.r=1; var d=ymd(now); if(it.d.indexOf(d)<0){ it.d.push(d); if(it.d.length>4) it.d.shift(); } }
+  it.last=now;
+  P.games[o.game]=1; var tp=CFG.TOPIC_OF[o.game]; if(tp) P.topics[tp]=1;
+  trim(P);
+  return out;
+}
+function trim(P){ var ks=Object.keys(P.items); if(ks.length<=CFG.MAX_ITEMS) return;
+  ks.sort(function(a,b){ return (P.items[a].last||0)-(P.items[b].last||0); });
+  for(var i=0;i<ks.length-CFG.MAX_ITEMS;i++) delete P.items[ks[i]]; }
+function testDone(P, game, id){ if(id && P.testIds.indexOf(id)>=0) return false; if(id){ P.testIds.push(id); if(P.testIds.length>40) P.testIds.shift(); }
+  var tp=CFG.TOPIC_OF[game]; if(tp) P.tests[tp]=1; P.games[game]=1; if(tp) P.topics[tp]=1; return true; }
+
+/* ---- milestones (no decay, no going back) ---- */
+function topicStat(P, tp){ var n=0, days={};
+  for(var k in P.items){ if(!own(P.items,k)) continue; var it=P.items[k]; if(!it.r || CFG.TOPIC_OF[it.g]!==tp) continue; n++; (it.d||[]).forEach(function(d){ days[d]=1; }); }
+  return {items:n, days:Object.keys(days).length, test:!!P.tests[tp]}; }
+function steadyNow(P, tp){ var s=topicStat(P,tp); return s.items>=CFG.STEADY_ITEMS && s.days>=CFG.STEADY_DAYS && s.test; }
+function realItems(P){ var n=0; for(var k in P.items) if(own(P.items,k) && P.items[k].gf) n++; return n; }
+function unlock(P, id){ if(P.outfits.indexOf(id)>=0 || P.queue.some(function(q){ return q.t==="gift" && q.id===id; })) return; P.queue.push({t:"gift", id:id}); }
+/* look at the evidence and queue any ceremony that is due. Ceremonies are shown one per end moment. */
+function advance(P, now){
+  var before=P.queue.length, queued=function(t){ return P.queue.some(function(q){ return q.t===t; }); };
+  var stage=P.stage;
+  if(stage==="egg" && P.lessons>=1 && !queued("hatch")) P.queue.push({t:"hatch"});
+  for(var tp in CFG.TOPICS){ if(own(CFG.TOPICS,tp) && !P.steady[tp] && steadyNow(P,tp)) P.steady[tp]=now; }
+  var hatched=stage!=="egg" || queued("hatch");
+  if(hatched){
+    unlock(P,"hat-party");
+    var childReady=(Object.keys(P.games).length>=CFG.CHILD_GAMES && P.fixes>=CFG.CHILD_FIX) || realItems(P)>=CFG.CHILD_GUESS;
+    if(stage==="baby" && childReady && !queued("child")) P.queue.push({t:"child"});
+    var grownDue=(stage==="child" || queued("child")) && first(P);
+    if(grownDue && stage!=="grown" && !queued("grown")) P.queue.push({t:"grown", form:CFG.TOPICS[first(P)].form});
+    if(stage==="grown"){ for(var t2 in P.steady){ if(own(P.steady,t2)){ var f=CFG.TOPICS[t2].form;
+      if(P.family.indexOf(f)<0 && !P.queue.some(function(q){ return q.t==="family" && q.form===f; })) P.queue.push({t:"family", form:f}); } } }
+    if(P.fixes>=1) unlock(P,"scarf-knit");
+    if(stage==="child"||stage==="grown"||queued("child")) unlock(P,"crown-flowers");
+    if(Object.keys(P.tests).length>=1) unlock(P,"glasses-gold");
+    if(P.spaced>=1 || Object.keys(P.topics).length>=3) unlock(P,"backpack-explorer");
+    if(stage==="grown"||queued("grown")) unlock(P,"bow-pink");
+  }
+  // keep the order calm and sensible: hatch, growth, family, then gifts
+  var rank={hatch:0, child:1, grown:2, family:3, gift:4};
+  P.queue.sort(function(a,b){ return rank[a.t]-rank[b.t]; });
+  return P.queue.length-before;
+}
+function first(P){ var best=null; for(var tp in P.steady){ if(own(P.steady,tp) && (best===null || P.steady[tp]<P.steady[best])) best=tp; } return best; }
+/* take the next ceremony and apply it */
+function nextCeremony(P){
+  var q=P.queue.shift(); if(!q) return null;
+  if(q.t==="hatch"){ P.stage="baby"; }
+  else if(q.t==="child"){ if(P.stage!=="baby") return nextCeremony(P); P.stage="child"; }
+  else if(q.t==="grown"){ if(P.stage!=="child") return nextCeremony(P); P.stage="grown"; P.branch=q.form; if(P.family.indexOf(q.form)<0) P.family.push(q.form); }
+  else if(q.t==="family"){ if(P.family.indexOf(q.form)>=0) return nextCeremony(P); P.family.push(q.form); }
+  else if(q.t==="gift"){ if(P.outfits.indexOf(q.id)>=0) return nextCeremony(P); P.outfits.push(q.id); if(!P.wear) P.wear=q.id; }
+  return q;
+}
+/* hatching is shown before anything else, even if a gift was queued in the same run */
+function mood(P, now){ if(P.stage==="egg") return "egg"; return (now-(P.seen||now))>=CFG.AWAY_H*3600000 ? "asleep" : "happy"; }
+function budgetSec(mathSec, ceremony){ var b=Math.round(CFG.BUDGET*(mathSec||0)); b=Math.max(CFG.MIN_S, Math.min(CFG.MAX_S, b));
+  return ceremony && (ceremony.t==="hatch"||ceremony.t==="grown"||ceremony.t==="child") ? CFG.MAX_S : b; }
+
+/* ---- praise: about what she did (strategy and effort), never about ability or pace (test/pet-core.js checks the words) ---- */
+function praise(sum){
+  sum=sum||{};
+  if(sum.notYets>0 && !sum.real && !sum.fixes && !sum.gf) return "Let's look at the lesson together.";
+  if(sum.fixes>0) return "You fixed it! I saw you look again and change your answer.";
+  if(sum.spaced>0) return "You came back to this one after a while, and it still made sense.";
+  if(sum.kind==="test") return "You tried every question. That helps us see what to practise.";
+  if(sum.kind==="review") return "A mix of old and new. Nice thinking.";
+  if(sum.gf>0) return "I like that you made a guess first.";
+  return "You finished the lesson. Thank you for showing your working.";
+}
+function ceremonyLine(q, P){
+  var nm=P.name || ("Your "+CFG.FAMILY.replace(/s$/,""));
+  if(!q) return "";
+  if(q.t==="hatch") return "Your egg is hatching!";
+  if(q.t==="child") return nm+" grew into a Child!";
+  if(q.t==="grown") return nm+" grew up into "+CFG.FORMS[q.form].name+"!";
+  if(q.t==="family") return CFG.FORMS[q.form].name+" joined the "+CFG.BOOK+"!";
+  if(q.t==="gift"){ var o=outfit(q.id); return "A gift: the "+o.label.toLowerCase()+", "+o.how+"."; }
+  return "";
+}
+function outfit(id){ for(var i=0;i<CFG.OUTFITS.length;i++) if(CFG.OUTFITS[i].id===id) return CFG.OUTFITS[i]; return null; }
+
+/* ---- grown-up measures (same device): sessions with the pet on vs hidden, "Not yet" fix rate, opens per day ---- */
+function week(s, t){ var w=weekStart(t), W=s.stats.weeks[w]; if(!W){ W=s.stats.weeks[w]={on:{sess:0,ny:0,fx:0}, off:{sess:0,ny:0,fx:0}, mathSec:0, petSec:0};
+  var ks=Object.keys(s.stats.weeks).sort(); while(ks.length>12) delete s.stats.weeks[ks.shift()]; } return W; }
+function noteSession(s, t, sum){ var W=week(s,t), side=s.on?W.on:W.off; side.sess++; side.ny+=sum.nyItems||0; side.fx+=sum.fxItems||0; W.mathSec+=Math.round(sum.mathSec||0); }
+function notePetTime(s, t, sec){ week(s,t).petSec+=Math.max(0,Math.round(sec||0)); }
+function noteOpen(s, t){ var d=ymd(t); s.stats.opens[d]=(s.stats.opens[d]||0)+1; var ks=Object.keys(s.stats.opens).sort(); while(ks.length>60) delete s.stats.opens[ks.shift()]; }
+function rate(side){ return side && side.ny ? Math.round(100*side.fx/side.ny) : null; }
+function stableKey(o){ if(o==null || typeof o!=="object") return String(o);
+  var ks=Object.keys(o).sort(), out=[]; for(var i=0;i<ks.length;i++){ var v=o[ks[i]]; if(typeof v==="function") continue; out.push(ks[i]+"="+(typeof v==="object"?stableKey(v):String(v))); } return "{"+out.join(",")+"}"; }
+function hash(str){ var h=2166136261>>>0; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h.toString(36); }
+return {CFG:CFG, DAY:DAY, ymd:ymd, weekStart:weekStart, clean:clean, cleanName:cleanName, freshStore:freshStore, normal:normal, pet:pet,
+  realGuess:realGuess, noteItem:noteItem, testDone:testDone, advance:advance, nextCeremony:nextCeremony, topicStat:topicStat, steadyNow:steadyNow,
+  mood:mood, budgetSec:budgetSec, praise:praise, ceremonyLine:ceremonyLine, outfit:outfit,
+  week:week, noteSession:noteSession, notePetTime:notePetTime, noteOpen:noteOpen, rate:rate, itemKey:function(p){ return hash(stableKey(p)); }};
+});
+
+/* Pet pilot UI: the end-of-session moment and the Curling Book. Text bubbles only (no speech, no sound), no clock on
+   screen, no mini-games. Shown ONLY after a finished Lesson, Test or mixed review, never between questions. */
+var MathPetUI=(function(){
+"use strict";
+var C=window.MathPetCore, CFG=C.CFG;
+var ANCH={ // per art: head top, eyes (x, y, width), neck (x, y, width), back; all % of the figure box
+  egg:null,
+  baby:{head:[53,8], eyes:[55,33,50], neck:[53,47,50], back:[93,56]},
+  cheer:{head:[52,13], eyes:[52,31,36], neck:[51,46,40], back:[90,60]},
+  sleep:null,
+  child:{head:[52,15], eyes:[56,40,44], neck:[55,51,46], back:[93,60]},
+  sumi:{head:[49,19], eyes:[47,40,44], neck:[47,50,40], back:[8,56]},
+  tiko:{head:[60,14], eyes:[59,34,44], neck:[60,48,42], back:[97,56]},
+  meri:{head:[58,18], eyes:[60,34,44], neck:[60,49,42], back:[96,58]}};
+var ACC={"hat-party":{at:"head", w:24, dx:0, ty:-85, rot:10}, "crown-flowers":{at:"head", w:44, dx:0, ty:-35, rot:0},
+  "bow-pink":{at:"head", w:26, dx:18, ty:-30, rot:12}, "glasses-gold":{at:"eyes", k:1.3, dx:0, ty:-50, rot:0},
+  "scarf-knit":{at:"neck", k:0.95, dx:0, ty:-10, rot:0}, "backpack-explorer":{at:"back", w:40, dx:0, ty:-50, rot:0, behind:true}};
+function el(tag, text, cls){ var e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls; return e; }
+function btn(text, id, cls){ var b=el("button", text, cls||"petbtn"); b.type="button"; if(id) b.id=id; return b; }
+function art(P, pose){
+  if(P.stage==="egg") return {file:"egg", a:"egg"};
+  if(pose==="sleep" && P.stage==="baby") return {file:"sleep-"+P.colour, a:"sleep"};
+  if(P.stage==="grown") return {file:"grown-"+(P.branch||"sumi"), a:P.branch||"sumi"};
+  if(P.stage==="child") return {file:"child-"+P.colour, a:"child"};
+  if(pose==="cheer") return {file:"cheer-"+P.colour, a:"cheer"};
+  return {file:"baby-"+P.colour, a:"baby"};
+}
+function figure(base, P, pose, wear){
+  var A=art(P, pose), f=el("div", null, "petfig petfig-"+A.a+(pose==="sleep"?" petasleep":"")); f.setAttribute("data-art", A.file);
+  var img=el("img", null, "petimg"); img.src=base+A.file+".webp"; img.alt=""; img.draggable=false; f.appendChild(img);
+  var w=wear===undefined?P.wear:wear, an=ANCH[A.a];
+  if(w && an && ACC[w] && pose!=="sleep"){
+    var s=ACC[w], pt=an[s.at], a=el("img", null, "petacc"+(s.behind?" petacc-behind":"")); a.src=base+"acc-"+w+".webp"; a.alt=""; a.setAttribute("data-acc", w);
+    var width=s.w || pt[2]*(s.k||1);
+    a.style.left=(pt[0]+s.dx)+"%"; a.style.top=pt[1]+"%"; a.style.width=width+"%";
+    a.style.transform="translate(-50%,"+s.ty+"%) rotate("+s.rot+"deg)"; f.appendChild(a);
+  }
+  if(pose==="sleep" && A.a!=="sleep") f.appendChild(el("span","💤","petzz"));
+  return f;
+}
+function displayName(P){ return P.name || ("Your "+CFG.FAMILY.replace(/s$/,"")); }
+
+/* ---- the Curling Book: the family (grown-up forms) + the outfits she has. Silhouettes for what is still to come. ---- */
+function book(base, P, onBack){
+  var w=el("div", null, "petbook"); w.id="petBook";
+  w.appendChild(el("h2", CFG.BOOK));
+  w.appendChild(el("p", "Each topic that gets steady brings a new "+CFG.FAMILY.replace(/s$/,"")+" here.", "petsmall"));
+  var fam=el("div", null, "petbookrow"); fam.id="petBookFamily";
+  Object.keys(CFG.FORMS).forEach(function(k){ var F=CFG.FORMS[k], have=P.family.indexOf(k)>=0, c=el("div", null, "petslot"+(have?"":" petslot-locked")); c.setAttribute("data-form", k);
+    var im=el("img"); im.src=base+"grown-"+k+".webp"; im.alt=have?F.name:"Not met yet"; c.appendChild(im);
+    c.appendChild(el("b", have?F.name:"?"));
+    c.appendChild(el("span", CFG.TOPICS[F.topic].label, "petsmall")); fam.appendChild(c); });
+  w.appendChild(fam);
+  w.appendChild(el("h3", "Outfits"));
+  var out=el("div", null, "petbookrow"); out.id="petBookOutfits";
+  CFG.OUTFITS.forEach(function(o){ var have=P.outfits.indexOf(o.id)>=0, c=el("div", null, "petslot petslot-acc"+(have?"":" petslot-locked")); c.setAttribute("data-acc", o.id);
+    var im=el("img"); im.src=base+"acc-"+o.id+".webp"; im.alt=have?o.label:"Not found yet"; c.appendChild(im);
+    c.appendChild(el("b", have?o.label:"?")); c.appendChild(el("span", o.how.replace(/^for /,"For "), "petsmall")); out.appendChild(c); });
+  w.appendChild(out);
+  var back=btn("Back", "petBookBack", "petbtn petquiet"); back.onclick=onBack; w.appendChild(back);
+  return w;
+}
+
+/* ---- the end moment ---- */
+var open=null;
+function moment(o){
+  if(open || !C) return false;
+  var s=o.store, P=C.pet(s, o.player, o.now||Date.now()), base=o.base, t0=Date.now();
+  var now=Date.now(), md=C.mood(P, now); P.seen=now;
+  var cer=P.queue.length ? P.queue[0] : null;
+  if(P.stage==="egg" && !(cer && cer.t==="hatch")) return false; // nothing to show before the first finished Lesson
+  var budget=C.budgetSec(o.mathSec, cer)*1000;
+  var ov=el("div", null, "petov"); ov.id="petMoment"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label", displayName(P));
+  var card=el("div", null, "petcard"); card.style.backgroundImage="url("+base+"meadow.webp)"; ov.appendChild(card);
+  var top=el("div", null, "pettop"); var stg=el("span", "", "petstage"); stg.id="petStage"; var nm=el("span", "", "petname"); nm.id="petName";
+  top.appendChild(stg); top.appendChild(nm); card.appendChild(top);
+  var stage=el("div", null, "petstagebox"); stage.id="petFigBox"; card.appendChild(stage);
+  var say=el("p", "", "petsay"); say.id="petSay"; say.setAttribute("aria-live","polite"); card.appendChild(say);
+  var acts=el("div", null, "petacts"); acts.id="petActs"; card.appendChild(acts);
+  document.body.appendChild(ov);
+  var closeAt=setTimeout(function(){ bye(true); }, budget), closed=false;
+  function persist(){ o.save(s); }
+  function head(){ stg.textContent=CFG.STAGES[P.stage]; nm.textContent=P.stage==="egg"?"":displayName(P); }
+  function show(pose, wear){ stage.innerHTML=""; stage.appendChild(figure(base, P, pose, wear)); head(); }
+  function line(t){ say.textContent=t; }
+  function actions(list){ acts.innerHTML=""; list.forEach(function(b){ acts.appendChild(b); }); }
+  function bye(auto){ if(closed) return; closed=true; clearTimeout(closeAt);
+    show(P.stage==="baby"?"cheer":null); line("Bye for now!"); actions([]); ov.classList.add("petbye");
+    setTimeout(function(){ finish(); }, auto?1200:900); }
+  function finish(){ try{ ov.parentNode.removeChild(ov); }catch(e){} open=null; P.seen=Date.now();
+    C.notePetTime(s, Date.now(), (Date.now()-t0)/1000); persist(); if(o.onClose) o.onClose(); }
+  function byeBtn(){ var b=btn("Bye for now", "petBye", "petbtn petquiet"); b.onclick=function(){ bye(false); }; return b; }
+  function bookBtn(back){ var b=btn("Open the "+CFG.BOOK, "petBookOpen", "petbtn petquiet");
+    b.onclick=function(){ var bk=book(base, P, function(){ card.removeChild(bk); card.classList.remove("petbookon"); back(); }); card.classList.add("petbookon"); card.appendChild(bk); }; return b; }
+
+  // 1) asleep after time away: a calm wake-up, never about the gap
+  function wake(next){ show("sleep"); line("Zzz…"); var b=btn("Wake up", "petWake"); b.onclick=function(){ next("Good morning! A big stretch…"); }; actions([b, byeBtn()]); }
+  // 2) celebrate + praise (about what she did)
+  function celebrate(pre){ show(P.stage==="baby"?"cheer":null); line((pre?pre+" ":"")+C.praise(o.sum)); stage.firstChild.classList.add("pethop");
+    var c=P.queue.length ? nextStep() : null;
+    if(c) actions([c, byeBtn()]); else dress(); }
+  function nextStep(){ var q=P.queue[0]; var label=q.t==="gift"?"Open the gift":q.t==="family"?"Someone new!":"What's happening?";
+    var b=btn(label, "petNext"); b.onclick=ceremony; return b; }
+  // 3) one ceremony (hatch, growth, family member or gift)
+  function ceremony(){
+    if(P.queue[0] && P.queue[0].t==="hatch"){ show(); line("Your egg is wobbling…"); stage.firstChild.classList.add("petwobble");
+      var t=btn("Tap the egg", "petHatch"); t.onclick=function(){ var q=C.nextCeremony(P); persist(); show("cheer"); stage.firstChild.classList.add("pethatch"); line(C.ceremonyLine(q,P)+" Hello!"); naming(); };
+      actions([t]); return; }
+    var q=C.nextCeremony(P); persist(); if(!q){ dress(); return; }
+    if(q.t==="child"||q.t==="grown"){ show(null); line(C.ceremonyLine(q,P)); stage.firstChild.classList.add("petgrow"); actions([bookBtn(function(){ dress(); }), contBtn()]); return; }
+    if(q.t==="family"){ line(C.ceremonyLine(q,P)); actions([bookBtn(function(){ dress(); }), contBtn()]); return; }
+    if(q.t==="gift"){ line(C.ceremonyLine(q,P)); P.wear=q.id; persist(); show(null); actions([contBtn()]); return; }
+  }
+  function contBtn(){ var b=btn("OK", "petOk"); b.onclick=dress; return b; }
+  // naming + colour (only at hatching). The name stays on this iPad only.
+  function naming(){
+    var f=el("form", null, "petform"); f.id="petNameForm";
+    var lb=el("label", "What will you call your "+CFG.FAMILY.replace(/s$/,"")+"?"); lb.setAttribute("for","petNameIn");
+    var inp=el("input"); inp.id="petNameIn"; inp.type="text"; inp.maxLength=16; inp.autocomplete="off"; inp.setAttribute("autocapitalize","words"); inp.setAttribute("spellcheck","false");
+    var ok=btn("That's the name", "petNameOk"); ok.type="submit";
+    var skip=btn("Skip for now", "petNameSkip", "petbtn petquiet");
+    f.appendChild(lb); f.appendChild(inp); f.appendChild(ok);
+    f.onsubmit=function(e){ e.preventDefault(); var n=C.cleanName(inp.value); if(n){ P.name=n; P.named=true; } persist(); head(); colour(); };
+    skip.onclick=function(){ persist(); colour(); };
+    actions([f, skip]); setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 50);
+  }
+  function colour(){
+    line("Pick a colour for "+displayName(P)+".");
+    var row=el("div", null, "petswatches"); row.id="petColours";
+    CFG.COLOURS.forEach(function(c){ var b=btn(c[1], "petCol-"+c[0], "petswatch petsw-"+c[0]); b.setAttribute("data-colour", c[0]); b.setAttribute("aria-pressed", String(P.colour===c[0]));
+      b.onclick=function(){ P.colour=c[0]; persist(); show("cheer"); Array.prototype.forEach.call(row.children, function(x){ x.setAttribute("aria-pressed", String(x===b)); }); };
+      row.appendChild(b); });
+    var done=btn("Done", "petColDone"); done.onclick=function(){ line(displayName(P)+" says thank you!"); show("cheer"); actions([byeBtn()]); };
+    actions([row, done]);
+  }
+  // 4) at most one dress-up choice, then bye
+  function dress(){
+    show(null);
+    if(P.stage==="egg" || !P.outfits.length){ actions([bookBtn(function(){ dress(); }), byeBtn()]); return; }
+    var row=el("div", null, "petoutfits"); row.id="petOutfits";
+    var none=btn("No outfit", "petWear-none", "petbtn petquiet petwear"); none.onclick=function(){ P.wear=null; persist(); show(null); finishDress(); };
+    P.outfits.forEach(function(id){ var O=C.outfit(id), b=btn(O.label, "petWear-"+id, "petbtn petwear"); b.setAttribute("aria-pressed", String(P.wear===id));
+      b.onclick=function(){ P.wear=id; persist(); show(null); finishDress(); }; row.appendChild(b); });
+    row.appendChild(none);
+    function finishDress(){ line("Looking good!"); actions([bookBtn(function(){ show(null); actions([byeBtn()]); }), byeBtn()]); }
+    if(!say.textContent) line("Pick an outfit, if you like.");
+    actions([row, bookBtn(function(){ dress(); }), byeBtn()]);
+  }
+  open={close:function(){ bye(false); }};
+  persist();
+  if(P.stage!=="egg" && md==="asleep") wake(celebrate); else if(P.stage==="egg") { line(C.praise(o.sum)); show(); var b=nextStep(); actions(b?[b]:[byeBtn()]); } else celebrate();
+  return true;
+}
+return {moment:moment, book:book, figure:figure, isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(); }};
+})();
+
+/* Pet pilot hooks on a game page. Wraps MathHistory at runtime (the game engines are not changed). Collects evidence
+   while she plays, silently, and shows the pet ONLY after a finished Lesson or Test (a finished mixed review shows it
+   on the home page). Nothing appears between questions. With the pet switched off nothing is shown at all. */
+(function(){
+"use strict";
+if(!window.MathHistory || !window.MathPetCore || !window.MathPetUI) return;
+var C=MathPetCore, CFG=C.CFG, H=MathHistory, GAME=String(H.gameId||"").replace(/^math-/,""), BASE="../pet/";
+function load(){ var v=null; try{ v=JSON.parse(localStorage.getItem(CFG.KEY)||"null"); }catch(e){} return C.normal(v); }
+function save(s){ try{ localStorage.setItem(CFG.KEY, JSON.stringify(s)); }catch(e){} }
+function who(){ var n=""; try{ n=localStorage.getItem("mathgames.player")||""; }catch(e){} return C.clean(n)||"Player"; }
+var provider=null, run=null, item=null;
+function mode(){ var st=null; try{ st=provider && provider(); }catch(e){} var m=st && st.mode; return m==="practice"||m==="review"?m:"lesson"; }
+function newItem(){ item={t0:Date.now(), checks:[], miss:false, realMiss:false, nyNoted:false}; }
+function newRun(){ run={mode:mode(), t0:Date.now(), counted:false, sum:{kind:null, fixes:0, gf:0, spaced:0, real:0, notYets:0, items:0, nyItems:0, fxItems:0}}; run.sum.kind=run.mode; newItem(); }
+function g(){ return window.__game || null; }
+function typed(){ var G=g(), u=G && G.ui; if(!u) return ""; return (u.who?u.who+":":"")+String(u.typed==null?"":u.typed); }
+// every answer check (capture phase, before the game handles it): what was entered and when
+document.addEventListener("click", function(e){
+  var t=e.target && e.target.closest ? e.target.closest("#checkBtn") : null; if(!t || !item) return;
+  item.checks.push({t:Date.now(), v:typed()});
+}, true);
+function lastCheckReal(){ var n=item.checks.length; if(!n) return false; var c=item.checks[n-1], since=c.t-(n>1?item.checks[n-2].t:item.t0);
+  return C.realGuess(c.v, since, item.checks.slice(0,n-1).map(function(x){ return x.v; })); }
+function sessionSide(s){ if(run.counted) return; run.counted=true; var W=C.week(s, Date.now()), side=s.on?W.on:W.off; side.sess++; }
+var _attach=H.attach, _restart=H.restart, _miss=H.miss, _item=H.item, _record=H.record;
+H.attach=function(f){ provider=f; return _attach.apply(H, arguments); };
+H.restart=function(){ var r=_restart.apply(H, arguments); newRun(); return r; };
+H.miss=function(tag){
+  var r=_miss.apply(H, arguments);
+  try{ if(tag==="answer" && item && run && run.mode!=="test"){
+    run.sum.notYets++; item.miss=true;
+    if(lastCheckReal()){ item.realMiss=true; }
+    var s=load(); sessionSide(s);
+    if(!item.nyNoted){ item.nyNoted=true; var W=C.week(s, Date.now()); (s.on?W.on:W.off).ny++; }
+    save(s); } }catch(e){}
+  return r;
+};
+H.item=function(ok, roundOver){
+  var active=H.active && H.active();
+  try{ if(active && item && run) noteItem(!!ok, !!roundOver); }catch(e){}
+  return _item.apply(H, arguments);
+};
+function noteItem(ok, roundOver){
+  var s=load(), now=Date.now(), P=C.pet(s, who(), now), G=g();
+  var key=C.itemKey(G && G.problem);
+  var firstReal=item.checks.length>=1 && C.realGuess(item.checks[0].v, item.checks[0].t-item.t0, []);
+  var r=C.noteItem(P, {game:GAME, mode:run.mode, key:key, ok:ok, realMiss:item.realMiss, realFirst:ok && firstReal, now:now});
+  var S=run.sum; S.items++; if(r.fix) S.fixes++; if(r.gf) S.gf++; if(r.spaced) S.spaced++; if(r.real) S.real++;
+  sessionSide(s);
+  if(item.miss){ S.nyItems++; S.fxItems++; var W=C.week(s, now); (s.on?W.on:W.off).fx++; }
+  if(roundOver){
+    var mathSec=(now-run.t0)/1000; C.week(s, now).mathSec+=Math.round(mathSec);
+    if(run.mode==="lesson") P.lessons++;
+    if(run.mode==="review"){ var acc=s.revAcc||{fixes:0,gf:0,spaced:0,real:0,notYets:0,mathSec:0}; ["fixes","gf","spaced","real","notYets"].forEach(function(k){ acc[k]+=S[k]; }); acc.mathSec+=mathSec;
+      acc.kind="review"; acc.player=who(); acc.at=now; s.pending=acc; s.revAcc=null; }
+    C.advance(P, now); save(s);
+    if(run.mode==="lesson" && s.on) later(S, mathSec);
+  } else {
+    if(run.mode==="review"){ var a=s.revAcc||{fixes:0,gf:0,spaced:0,real:0,notYets:0,mathSec:0}; ["fixes","gf","spaced","real","notYets"].forEach(function(k){ a[k]+=S[k]; }); a.mathSec+=(now-run.t0)/1000; s.revAcc=a;
+      run.sum={kind:"review", fixes:0, gf:0, spaced:0, real:0, notYets:0, items:0, nyItems:0, fxItems:0}; run.t0=now; }
+    C.advance(P, now); save(s);
+  }
+  newItem();
+}
+// a finished "Test yourself" (mode "test", every question answered): counted once per test run
+H.record=function(o){
+  var r=_record.apply(H, arguments);
+  try{ if(o && o.mode==="test" && o.total>0 && o.done>=o.total){
+    var s=load(), now=Date.now(), P=C.pet(s, who(), now);
+    if(C.testDone(P, GAME, o.id)){
+      var W=C.week(s, now); (s.on?W.on:W.off).sess++; var ms=Math.max(0,(now-(o.t0||now))/1000); W.mathSec+=Math.round(ms);
+      C.advance(P, now); save(s);
+      if(s.on) later({kind:"test", fixes:0, gf:0, spaced:0, real:1, notYets:0}, ms);
+    } } }catch(e){}
+  return r;
+};
+function later(sum, mathSec){
+  setTimeout(function(){ var s=load(); if(!s.on || MathPetUI.isOpen()) return;
+    MathPetUI.moment({store:s, save:save, player:who(), base:BASE, sum:sum, mathSec:mathSec}); }, 700);
+}
+newRun();
+window.MathPetGame={load:load, game:GAME};
+})();
+</script>
+<!--GAME-PET-END-->
 <!--CHECKUP-START-->
 <style>
 /* Check-up ("Test yourself") */
