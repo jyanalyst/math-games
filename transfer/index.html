@@ -505,6 +505,55 @@ return {gameId:GAME_ID, key:KEY,
 .petknob{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
 .petswitch[aria-checked="true"] .petknob{left:32px}
 .petswitchlabel{font-size:17px;font-weight:700;color:#333}
+/* ---- "Guess the bar" (one optional round after a finished Lesson), bonus gear, meadow moments ---- */
+.petgear{display:block}.petgear svg,.petslotgear svg{display:block;width:100%;height:auto}
+.petcard.petplaying .petstagebox{height:130px}
+.petcard.petplaying .petfig{width:110px}
+.petcard.petplaying .petimg{max-height:125px}
+.petround{width:100%;background:#fffffff2;border-radius:18px;padding:10px 12px;box-sizing:border-box;text-align:left}
+.petstory{font-size:20px;line-height:1.35;margin:2px 0 8px;color:#2d3047;font-weight:700}
+.petopts{display:flex;flex-direction:column;gap:8px}
+.petopt{position:relative;display:flex;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;background:#f4f1ff;border:3px solid #e4e0ff;border-radius:16px;padding:8px 10px;cursor:pointer;min-height:64px}
+.petopt:disabled{cursor:default}
+.petopttag{flex:none;width:34px;height:34px;border-radius:50%;background:#7c6cf0;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.petopt-right{border-color:#2e9d5b;background:#e3f6e8;box-shadow:0 0 0 4px #ffd84d}
+.petopt-no{opacity:.45}
+.petreveal{background:#f4f1ff;border:3px solid #b3a9ff;border-radius:16px;padding:8px 10px}
+.petbars{flex:1 1 auto;display:flex;align-items:stretch;gap:8px;min-width:0}
+.petbrows{flex:1 1 auto;min-width:0}
+.petbrow{display:flex;align-items:center;gap:8px;margin:3px 0}
+.petbname{flex:0 0 78px;text-align:right;font-weight:700;font-size:15px;color:#2d3047}
+.petbtrack{position:relative;flex:1 1 auto;height:30px}
+.petseg{position:absolute;top:0;height:30px;box-sizing:border-box;border-radius:6px;background:#7c6cf0}
+.petseg-r2.petseg-main,.petseg-b,.petseg-ub{background:#22a39f}
+.petseg-unit,.petseg-ub{border-right:3px solid #fff}
+.petseg-extra{background:#b3a9ff;border:3px solid #7c6cf0}
+.petseg-gain{background:#f2a541}
+.petseg-hole{background:repeating-linear-gradient(135deg,rgba(239,111,108,.35) 0 8px,rgba(239,111,108,.12) 8px 16px);border:3px dashed #ef6f6c}
+.petseg-left{background:repeating-linear-gradient(135deg,#f2a541 0 8px,#f7c98a 8px 16px)}
+.petseg-part{background:linear-gradient(to right,#f2a541 0 45%,transparent 45%);border:3px dashed #7c6cf0}
+.petseglab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.petseg-hole .petseglab,.petseg-left .petseglab,.petseg-extra .petseglab{color:#2d3047;text-shadow:none}
+.petbside{flex:0 0 auto;display:flex;align-items:center;border-left:4px solid #2d3047;border-radius:0 0 0 0;padding-left:8px;font-weight:800;font-size:15px;color:#2d3047;white-space:nowrap}
+.petgridwrap{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.petgridin{display:flex;align-items:center;gap:6px}
+.petgrid{display:grid;gap:0;border:2px solid #c9c4dc}
+.petcell{width:22px;height:22px;box-sizing:border-box;border:1px solid #d8d3ee;background:#fff}
+.petgrid-area .petcell{background:#b3a9ff}
+.petgrid-perim{border:5px solid #7c6cf0}
+.petgrid-half{border-top:5px solid #7c6cf0;border-left:5px solid #7c6cf0}
+.petgridw,.petgridh{font-weight:800;font-size:15px;color:#2d3047}
+.petline{position:relative;flex:1 1 auto;height:62px;margin:0 22px}
+.petlinebar{position:absolute;left:0;top:30px;height:4px;background:#2d3047;border-radius:2px}
+.pettick{position:absolute;top:22px;width:4px;height:20px;margin-left:-2px;background:#2d3047;border-radius:2px}
+.petticklab{position:absolute;top:44px;transform:translateX(-50%);font-size:14px;font-weight:800;color:#2d3047;white-space:nowrap}
+.petjump{position:absolute;top:6px;height:22px;box-sizing:border-box;border:3px solid #f2a541;border-bottom:0;border-radius:40px 40px 0 0}
+.petslotgear{display:block;width:70px;height:70px;margin:0 auto}
+.petslot-locked .petslotgear{filter:brightness(0) opacity(.18)}
+.petslot-sticker img{height:90px}
+.petbookpage{border-top:2px dashed #e4e0ff;margin-top:12px;padding-top:4px}
+@media (prefers-reduced-motion:reduce){.petopt-right{box-shadow:none}}
+.petofferq{flex-basis:100%;margin:0;text-align:center;font-size:20px;font-weight:700;color:#2c2457;background:#ffffffd9;border-radius:14px;padding:8px 12px}
 </style>
 <script>
 /* ===== Pet pilot (Curlings), pure logic. Local only: one localStorage key, mathgames.pet.v1. No network, no speech. =====
@@ -547,14 +596,15 @@ function cleanName(n){ return String(n||"").replace(/[^\p{L}\p{N} '\-]/gu,"").re
 function own(o,k){ return Object.prototype.hasOwnProperty.call(o,k); }
 
 function freshPet(now){ return {stage:"egg", born:now, name:"", colour:"mint", named:false, branch:null, family:[], steady:{},
-  outfits:[], wear:null, items:{}, games:{}, topics:{}, fixes:0, gf:0, lessons:0, tests:{}, testIds:[], spaced:0,
+  outfits:[], wear:null, play:null, items:{}, games:{}, topics:{}, fixes:0, gf:0, lessons:0, tests:{}, testIds:[], spaced:0,
   queue:[], seen:now, away:false}; }
 function freshStore(){ return {v:1, on:true, players:{}, stats:{weeks:{}, opens:{}}, pending:null}; }
 function normal(s){ if(!s || typeof s!=="object" || s.v!==1) s=freshStore();
   if(typeof s.on!=="boolean") s.on=true; if(!s.players || typeof s.players!=="object") s.players={};
   if(!s.stats || typeof s.stats!=="object") s.stats={weeks:{}, opens:{}}; if(!s.stats.weeks) s.stats.weeks={}; if(!s.stats.opens) s.stats.opens={};
+  for(var n in s.players){ if(own(s.players,n) && s.players[n] && typeof s.players[n]==="object") playOf(s.players[n]); } // older saves: fill the play part
   return s; }
-function pet(s, player, now){ var n=clean(player)||"Player"; if(!own(s.players,n) || !s.players[n] || typeof s.players[n]!=="object") s.players[n]=freshPet(now); return s.players[n]; }
+function pet(s, player, now){ var n=clean(player)||"Player"; if(!own(s.players,n) || !s.players[n] || typeof s.players[n]!=="object") s.players[n]=freshPet(now); playOf(s.players[n]); return s.players[n]; }
 
 /* ---- the guess rule: a value actually entered, at least MIN_GUESS_MS after the question appeared, not blank,
    not the same value as the two before it (no button-mashing one number) ---- */
@@ -668,14 +718,182 @@ function rate(side){ return side && side.ny ? Math.round(100*side.fx/side.ny) : 
 function stableKey(o){ if(o==null || typeof o!=="object") return String(o);
   var ks=Object.keys(o).sort(), out=[]; for(var i=0;i<ks.length;i++){ var v=o[ks[i]]; if(typeof v==="function") continue; out.push(ks[i]+"="+(typeof v==="object"?stableKey(v):String(v))); } return "{"+out.join(",")+"}"; }
 function hash(str){ var h=2166136261>>>0; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h.toString(36); }
+/* ===== "Guess the bar": one short round inside the end-of-LESSON pet moment (pure logic, also runs in Node) =====
+   Kept apart from growth: these functions only read and write P.play. They never call noteItem/advance and never touch
+   items, fixes, lessons, milestones or the "Not yet" fix rate (s.stats.weeks). No clock in the data: the only time rule is
+   the existing real-guess rule (a tap counts at least MIN_GUESS_MS after the round appeared or after the last "Not yet"). */
+CFG.PLAY={OFFER_MIN_S:45, TRIES:2, DONE_KEEP:60, WEEKS:12};
+CFG.OUTFIT_SPOT={"hat-party":"head","crown-flowers":"head","bow-pink":"head","glasses-gold":"eyes","scarf-knit":"neck","backpack-explorer":"back"};
+CFG.GEAR=[ // 12 bonus gear pieces, given in this fixed order, one per finished round (right or wrong). Never growth.
+  {id:"g-sun-hat", label:"Sun hat", spot:"head"}, {id:"g-blanket", label:"Picnic blanket", spot:"ground"},
+  {id:"g-lemonade", label:"Lemonade cup", spot:"hand"}, {id:"g-rain-boots", label:"Rain boots", spot:"feet"},
+  {id:"g-umbrella", label:"Umbrella", spot:"hand"}, {id:"g-kite", label:"Little kite", spot:"hand"},
+  {id:"g-star-clip", label:"Star clip", spot:"head"}, {id:"g-ribbon-hat", label:"Ribbon hat", spot:"head"},
+  {id:"g-socks", label:"Striped socks", spot:"feet"}, {id:"g-earmuffs", label:"Earmuffs", spot:"head"},
+  {id:"g-night-cap", label:"Night cap", spot:"head"}, {id:"g-lantern", label:"Small lantern", spot:"hand"}];
+CFG.STICKERS=[ // meadow moments for the Curling Book once all 12 gear pieces are found (existing art only)
+  {id:"m-hop", art:"cheer-mint", label:"A hop in the grass"}, {id:"m-nap", art:"sleep-lilac", label:"A nap in the sun"},
+  {id:"m-daisy", art:"baby-peach", label:"Counting daisies"}, {id:"m-breeze", art:"child-sky", label:"A cool breeze"},
+  {id:"m-sumi", art:"grown-sumi", label:"Sumi says hello"}, {id:"m-clouds", art:"cheer-sky", label:"Cloud watching"},
+  {id:"m-dream", art:"sleep-mint", label:"Sweet dreams"}, {id:"m-tiko", art:"grown-tiko", label:"Tiko says hello"},
+  {id:"m-puddle", art:"child-butter", label:"A puddle jump"}, {id:"m-bee", art:"baby-rose", label:"A bee buzzes by"},
+  {id:"m-meri", art:"grown-meri", label:"Meri says hello"}, {id:"m-sunset", art:"cheer-rose", label:"A pink sunset"}];
+function playOf(P){ var q=P.play; if(!q || typeof q!=="object") q=P.play={};
+  if(!Array.isArray(q.gear)) q.gear=[]; if(!Array.isArray(q.stickers)) q.stickers=[]; if(!Array.isArray(q.done)) q.done=[];
+  if(!q.weeks || typeof q.weeks!=="object") q.weeks={}; if(q.wear===undefined) q.wear=null; return q; }
+function playWeek(P, t){ var q=playOf(P), w=weekStart(t), W=q.weeks[w];
+  if(!W){ W=q.weeks[w]={offered:0, played:0, skipped:0, attempts:0, firstRight:0, lessonItems:0, lessonFirstRight:0};
+    var ks=Object.keys(q.weeks).sort(); while(ks.length>CFG.PLAY.WEEKS) delete q.weeks[ks.shift()]; }
+  return W; }
+/* may the play choice be offered? o={on, mode, game, sid, budgetSec, ceremony} */
+function canOffer(P, o){ o=o||{};
+  if(o.on===false || o.mode!=="lesson" || !P || P.stage==="egg" || !own(TEMPLATES, o.game) || !o.sid) return false;
+  if(playOf(P).done.indexOf(String(o.sid))>=0) return false;           // one round per lesson session, no replay
+  if(o.ceremony && (o.budgetSec||0)<CFG.PLAY.OFFER_MIN_S) return false; // short budget + a ceremony: leave it out
+  return true; }
+function noteOffer(P, sid, now){ var q=playOf(P); sid=String(sid||""); if(!sid || q.done.indexOf(sid)>=0) return false;
+  q.done.push(sid); while(q.done.length>CFG.PLAY.DONE_KEEP) q.done.shift(); playWeek(P, now).offered++; return true; }
+function noteSkip(P, now){ playWeek(P, now).skipped++; }
+function gearOf(id){ for(var i=0;i<CFG.GEAR.length;i++) if(CFG.GEAR[i].id===id) return CFG.GEAR[i]; return null; }
+function stickerOf(id){ for(var i=0;i<CFG.STICKERS.length;i++) if(CFG.STICKERS[i].id===id) return CFG.STICKERS[i]; return null; }
+/* wearing: a growth outfit and a gear piece can be worn together unless they sit on the same spot; then the last chosen wins */
+function wearOutfit(P, id){ var q=playOf(P); P.wear=id||null; var g=gearOf(q.wear);
+  if(id && g && g.spot===CFG.OUTFIT_SPOT[id]) q.wear=null; }
+function wearGear(P, id){ var q=playOf(P), g=gearOf(id); q.wear=g?id:null;
+  if(g && P.wear && CFG.OUTFIT_SPOT[P.wear]===g.spot) P.wear=null; }
+
+/* ---- a round ---- */
+function makeRound(game, rnd, now){
+  rnd=rnd||Math.random; var T=TEMPLATES[game]; if(!T) return null;
+  var r=function(a,b){ return a+Math.floor(rnd()*(b-a+1)); }, p=null;
+  for(var n=0;n<40;n++){ p=T(r); if(safe(p)) break; }
+  var order=[0,1,2]; for(var i=2;i>0;i--){ var j=Math.floor(rnd()*(i+1)), x=order[i]; order[i]=order[j]; order[j]=x; }
+  return {game:game, story:p.story, ask:p.ask, pointer:p.pointer, praise:p.praise, answers:p.answers||[],
+    models:order.map(function(k){ return p.models[k]; }), right:order.indexOf(0),
+    t0:now, tLast:now, tried:[], attempts:0, misses:0, firstRight:false, done:false, right2:false, reveal:false, finished:false}; }
+/* the unknown is never printed: every label in every model is checked against the answer numbers */
+function labels(m){ var out=[]; (m.rows||[]).forEach(function(rw){ out.push(rw.name||""); (rw.segs||[]).forEach(function(s){ if(s.lab!=null) out.push(String(s.lab)); }); });
+  if(m.side) out.push(m.side); if(m.grid){ out.push(m.grid.lw||"", m.grid.lh||""); } if(m.line) m.line.marks.forEach(function(k){ out.push(k.lab); }); return out; }
+function nums(t){ return (String(t).match(/\d+/g)||[]).map(Number); }
+function safe(p){ var bad=p.answers||[], ok=true;
+  p.models.forEach(function(m){ labels(m).forEach(function(t){ nums(t).forEach(function(v){ if(bad.indexOf(v)>=0) ok=false; }); }); }); return ok; }
+/* one tap. Not a real guess (too soon, round over, or a bar already tried): ignored, no feedback, nothing logged. */
+function roundGuess(R, idx, now){
+  if(!R || R.done || !(idx>=0 && idx<3) || R.tried.indexOf(idx)>=0) return {real:false};
+  if(!(now-R.tLast>=CFG.MIN_GUESS_MS)) return {real:false};
+  R.attempts++; R.tLast=now; R.tried.push(idx);
+  if(idx===R.right){ if(R.attempts===1) R.firstRight=true; R.done=true; R.right2=true; return {real:true, right:true, end:true, reveal:false}; }
+  R.misses++;
+  if(R.misses>=CFG.PLAY.TRIES){ R.done=true; R.reveal=true; return {real:true, right:false, end:true, reveal:true}; }
+  return {real:true, right:false, end:false, reveal:false}; }
+/* the round was played to the end: tally it and give the next bonus gear (then a meadow sticker, then nothing) */
+function finishRound(P, R, now, lesson){
+  if(!R || !R.done || R.finished) return null; R.finished=true; lesson=lesson||{};
+  var q=playOf(P), W=playWeek(P, now);
+  W.played++; W.attempts+=R.attempts; if(R.firstRight) W.firstRight++;
+  W.lessonItems+=Math.max(0, lesson.items|0); W.lessonFirstRight+=Math.max(0, lesson.firstRight|0);
+  for(var i=0;i<CFG.GEAR.length;i++){ var g=CFG.GEAR[i].id; if(q.gear.indexOf(g)<0){ q.gear.push(g); wearGear(P, g); return {gear:g}; } }
+  for(var k=0;k<CFG.STICKERS.length;k++){ var s=CFG.STICKERS[k].id; if(q.stickers.indexOf(s)<0){ q.stickers.push(s); return {sticker:s}; } }
+  return {}; }
+function playRates(W){ W=W||{}; return {played:W.offered ? Math.round(100*W.played/W.offered) : null,
+  game:W.played ? Math.round(100*W.firstRight/W.played) : null, lesson:W.lessonItems ? Math.round(100*W.lessonFirstRight/W.lessonItems) : null}; }
+
+/* ---- 11 bar templates, one per lesson game. Small numbers in the style of each lesson. models[0] is the match.
+   A model: {rows:[{name, segs:[{u, k, lab}]}], side} (bars), {grid:{w,h,mode,lw,lh}} (rectangles) or {line:{u, marks}} (time).
+   Kinds: main, b (second colour), unit, extra, gain, hole (taken away), left (left over), part (a part-filled box). ---- */
+function seg(u, k, lab){ var s={u:u, k:k||"main"}; if(lab!=null) s.lab=lab; return s; }
+function units(n, u, lab, k){ var a=[]; for(var i=0;i<n;i++) a.push(seg(u, k||"unit", lab)); return a; }
+function hm(m){ var h=Math.floor(m/60), mi=m%60, h12=((h-1)%12)+1; return h12+":"+p2(mi); }
+var TEMPLATES={
+  "transfer":function(r){ var a=r(10,18), b=r(3,8), m=r(2,5);
+    return {story:"Jar A has "+a+" marbles. Jar B has "+b+" marbles. "+m+" marbles are moved from Jar A to Jar B.", ask:"Which bars show the jars after the move?",
+      pointer:"One jar gives and the other jar gets. Look at which bar grows and which bar shrinks.", praise:"You saw one bar shrink and the other bar grow by the same amount.",
+      answers:[a-m, b+m], models:[
+        {rows:[{name:"Jar A", segs:[seg(a-m), seg(m,"hole",m)]}, {name:"Jar B", segs:[seg(b,"b"), seg(m,"gain",m)]}]},
+        {rows:[{name:"Jar A", segs:[seg(a), seg(m,"gain",m)]}, {name:"Jar B", segs:[seg(b-m>0?b-m:1,"b"), seg(m,"hole",m)]}]},
+        {rows:[{name:"Jar A", segs:[seg(a-m), seg(m,"hole",m)]}, {name:"Jar B", segs:[seg(b,"b")]}]}]}; },
+  "total-difference":function(r){ var b=r(5,12), d=r(2,6), a=b+d, t=a+b;
+    return {story:"Jar A and Jar B have "+t+" sweets altogether. Jar A has "+d+" more sweets than Jar B.", ask:"Which bars match the story?",
+      pointer:"Which jar has more? Its bar is longer by the difference.", praise:"You found the longer bar and marked the difference.",
+      answers:[a, b], models:[
+        {rows:[{name:"Jar A", segs:[seg(b), seg(d,"extra",d)]}, {name:"Jar B", segs:[seg(b,"b")]}], side:t+" altogether"},
+        {rows:[{name:"Jar A", segs:[seg(b)]}, {name:"Jar B", segs:[seg(b,"b"), seg(d,"extra",d)]}], side:t+" altogether"},
+        {rows:[{name:"Jar A", segs:[seg(b+Math.ceil(d/2))]}, {name:"Jar B", segs:[seg(b+Math.ceil(d/2),"b")]}], side:t+" altogether"}]}; },
+  "more-or-fewer":function(r){ var red=r(10,18), f=r(3,7), more=r(0,1)===1, blue=more?red+f:red-f;
+    var longer={rows:[{name:"Red box", segs:[seg(red,"main",red)]}, {name:"Blue box", segs:[seg(red,"b"), seg(f,"extra",f)]}]},
+        shorter={rows:[{name:"Red box", segs:[seg(red,"main",red)]}, {name:"Blue box", segs:[seg(red-f,"b"), seg(f,"hole",f)]}]},
+        same={rows:[{name:"Red box", segs:[seg(red,"main",red)]}, {name:"Blue box", segs:[seg(red,"b")]}]};
+    return {story:"The red box has "+red+" apples. The blue box has "+f+" "+(more?"more":"fewer")+" apples than the red box.", ask:"Which bars match the story?",
+      pointer:more?"More means a longer bar. Look for the extra part.":"Fewer means a shorter bar. Look for the gap.",
+      praise:more?"You matched “more” to the longer bar.":"You matched “fewer” to the shorter bar.",
+      answers:[blue], models:more?[longer, shorter, same]:[shorter, longer, same]}; },
+  "times-as-many":function(r){ var n=r(2,4), u=r(3,9);
+    return {story:"Box A has "+u+" cards. Box B has "+n+" times as many cards as Box A.", ask:"Which bars match the story?",
+      pointer:"Draw 1 unit for Box A first, then count the units for Box B.", praise:"You drew 1 unit first and counted the equal units.",
+      answers:[n*u, n*u+u], models:[
+        {rows:[{name:"Box A", segs:units(1,u,u)}, {name:"Box B", segs:units(n,u,u,"ub")}]},
+        {rows:[{name:"Box A", segs:units(1,u,u)}, {name:"Box B", segs:units(n+1,u,u,"ub")}]},
+        {rows:[{name:"Box A", segs:units(n,u,u)}, {name:"Box B", segs:units(1,u,u,"ub")}]}]}; },
+  "move-until":function(r){ var b=r(3,8), h=r(2,5), a=b+2*h;
+    return {story:"Jar A has "+a+" beads. Jar B has "+b+" beads. Some beads move from Jar A to Jar B until both jars have the same number.", ask:"Which bars show the jars at the end?",
+      pointer:"What leaves Jar A goes into Jar B, so the total stays the same.", praise:"You kept the total the same and made the bars equal.",
+      answers:[h, a-h], models:[
+        {rows:[{name:"Jar A", segs:[seg(a-h), seg(h,"hole")]}, {name:"Jar B", segs:[seg(b,"b"), seg(h,"gain")]}]},
+        {rows:[{name:"Jar A", segs:[seg(b), seg(2*h,"hole")]}, {name:"Jar B", segs:[seg(b,"b")]}]},
+        {rows:[{name:"Jar A", segs:[seg(a)]}, {name:"Jar B", segs:[seg(b,"b"), seg(2*h,"gain")]}]}]}; },
+  "packed-left":function(r){ var g=r(3,6), q=r(3,5), left=r(1,g-1), n=g*q+left;
+    return {story:n+" eggs are packed into boxes of "+g+". Some eggs are left over.", ask:"Which bar matches the story?",
+      pointer:"Fill as many full boxes as you can. What is left over must be less than one box.", praise:"You packed full boxes first, then looked at what was left over.",
+      answers:[q, left], models:[
+        {rows:[{name:"Eggs", segs:units(q,g,g).concat([seg(left,"left","?")])}], side:n+" eggs"},
+        {rows:[{name:"Eggs", segs:units(q+1,g,g)}], side:n+" eggs"},
+        {rows:[{name:"Eggs", segs:units(q-1,g,g).concat([seg(g+left,"left","?")])}], side:n+" eggs"}]}; },
+  "boxes-needed":function(r){ var g=r(3,6), q=r(3,5), left=r(1,g-1), n=g*q+left;
+    return {story:n+" books are put into boxes. Each box holds "+g+" books.", ask:"Which bar shows the boxes needed?",
+      pointer:"The books left over still need a box of their own.", praise:"You gave the left-over books their own box.",
+      answers:[q+1, q, left], models:[
+        {rows:[{name:"Books", segs:units(q,g,g).concat([seg(g,"part")])}], side:n+" books"},
+        {rows:[{name:"Books", segs:units(q,g,g).concat([seg(left,"left")])}], side:n+" books"},
+        {rows:[{name:"Books", segs:units(q,g,g)}], side:n+" books"}]}; },
+  "money-steps":function(r){ var a=r(3,8), b=r(2,7), m=a+b+r(3,12);
+    return {story:"A purse has $"+m+". $"+a+" is spent on a book and $"+b+" is spent on a pen.", ask:"Which bar shows the money left?",
+      pointer:"The whole bar is the money at the start. Both spent parts come out of it.", praise:"You took both spent parts out of the whole.",
+      answers:[m-a-b, a+b], models:[
+        {rows:[{name:"Money", segs:[seg(a,"hole","$"+a), seg(b,"hole","$"+b), seg(m-a-b,"main","?")]}], side:"$"+m},
+        {rows:[{name:"Money", segs:[seg(a,"hole","$"+a), seg(m-a,"main","?")]}], side:"$"+m},
+        {rows:[{name:"Money", segs:[seg(m,"main","$"+m), seg(a,"extra","$"+a), seg(b,"extra","$"+b)]}], side:"?"}]}; },
+  "mass-volume":function(r){ var L=r(2,3), p=r(2,8)*100, cap=r(0,1)===1, big=cap?"ℓ":"kg", small=cap?"mℓ":"g";
+    var mk=function(per){ var s=[]; for(var i=0;i<L-1;i++) s.push(seg(1000,"unit","1 "+big+" = "+per+" "+small)); s.push(seg(1000-p,"unit")); s.push(seg(p,"hole",p+" "+small)); return {rows:[{name:cap?"Jug":"Bag", segs:s}], side:L+" "+big}; };
+    return {story:cap?"A jug has "+L+" ℓ of water. "+p+" mℓ of water is poured out.":"A bag has "+L+" kg of rice. "+p+" g of rice is used.",
+      ask:"Which bar shows the right parts in "+small+"?",
+      pointer:cap?"1 ℓ is 1000 mℓ. Check the label on each part.":"1 kg is 1000 g. Check the label on each part.",
+      praise:"You changed "+big+" into "+small+" before taking away.",
+      answers:[L*1000-p], models:[mk(1000), mk(100), mk(10)]}; },
+  "time-line":function(r){ var h=r(1,4)+12, sm=[20,30,40,45,50][r(0,4)], k=r(1,2), em=[10,15,20,30][r(0,3)];
+    var s=h*60+sm, e=(h+k)*60+em, mk=function(a,b){ var marks=[{u:0, lab:hm(a)}];
+        for(var t=Math.ceil(a/60)*60;t<b;t+=60) if(t>a) marks.push({u:t-a, lab:hm(t)}); marks.push({u:b-a, lab:hm(b)}); return {line:{u:b-a, marks:marks}}; };
+    return {story:"A show starts at "+hm(s)+" pm and ends at "+hm(e)+" pm.", ask:"Which time line matches the story?",
+      pointer:"Find the start and the end on the line first. Then jump to the o'clock times.", praise:"You used the o'clock times as stepping stones.",
+      answers:[], models:[mk(s,e), mk(s,e+60), mk(s-sm+60, e)]}; }, // the answer is a duration: no label on the line is a duration
+  "area-perimeter":function(r){ var w=r(3,6), h=r(2,4); if(h===w) h=2; var area=r(0,1)===1;
+    var g=function(W,H,mode){ return {grid:{w:W, h:H, mode:mode, lw:W+" cm", lh:H+" cm"}}; };
+    return {story:"A rectangle is "+w+" cm long and "+h+" cm wide.", ask:area?"Which picture shows its area?":"Which picture shows its perimeter?",
+      pointer:area?"Area is the squares inside. Look at the squares.":"Perimeter is the way all around the edge.",
+      praise:area?"You looked at the squares inside.":"You followed the edge all the way around.",
+      answers:[w*h, 2*(w+h)], models:area?[g(w,h,"area"), g(w,h,"perim"), g(w+1,h,"area")]:[g(w,h,"perim"), g(w,h,"area"), g(w,h,"half")]}; }
+};
+CFG.BAR_GAMES=Object.keys(TEMPLATES);
 return {CFG:CFG, DAY:DAY, ymd:ymd, weekStart:weekStart, clean:clean, cleanName:cleanName, freshStore:freshStore, normal:normal, pet:pet,
   realGuess:realGuess, noteItem:noteItem, testDone:testDone, advance:advance, nextCeremony:nextCeremony, topicStat:topicStat, steadyNow:steadyNow,
   mood:mood, budgetSec:budgetSec, praise:praise, ceremonyLine:ceremonyLine, outfit:outfit,
-  week:week, noteSession:noteSession, notePetTime:notePetTime, noteOpen:noteOpen, rate:rate, itemKey:function(p){ return hash(stableKey(p)); }};
+  week:week, noteSession:noteSession, notePetTime:notePetTime, noteOpen:noteOpen, rate:rate,
+  playOf:playOf, playWeek:playWeek, canOffer:canOffer, noteOffer:noteOffer, noteSkip:noteSkip, makeRound:makeRound, roundGuess:roundGuess, finishRound:finishRound,
+  playRates:playRates, gearOf:gearOf, stickerOf:stickerOf, wearOutfit:wearOutfit, wearGear:wearGear, modelLabels:labels, templates:TEMPLATES, itemKey:function(p){ return hash(stableKey(p)); }};
 });
 
 /* Pet pilot UI: the end-of-session moment and the Curling Book. Text bubbles only (no speech, no sound), no clock on
-   screen, no mini-games. Shown ONLY after a finished Lesson, Test or mixed review, never between questions. */
+   screen. Shown ONLY after a finished Lesson, Test or mixed review, never between questions. After a finished Lesson
+   (not a Test or review, not on the egg) the moment may offer ONE optional "Guess the bar" round with bonus gear. */
 var MathPetUI=(function(){
 "use strict";
 var C=window.MathPetCore, CFG=C.CFG;
@@ -693,6 +911,58 @@ var ACC={"hat-party":{at:"head", w:24, dx:0, ty:-85, rot:10}, "crown-flowers":{a
   "scarf-knit":{at:"neck", k:0.95, dx:0, ty:-10, rot:0}, "backpack-explorer":{at:"back", w:40, dx:0, ty:-50, rot:0, behind:true}};
 function el(tag, text, cls){ var e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls; return e; }
 function btn(text, id, cls){ var b=el("button", text, cls||"petbtn"); b.type="button"; if(id) b.id=id; return b; }
+// bonus gear: small flat pastel drawings (inline SVG, constant strings, no image files and no URLs)
+var GEAR_ART={
+  "g-sun-hat":'<ellipse cx="50" cy="66" rx="46" ry="14" fill="#fbe7a1" stroke="#d9b75a" stroke-width="3"/><path d="M26 64Q28 30 50 28Q72 30 74 64Z" fill="#fcefb8" stroke="#d9b75a" stroke-width="3"/><path d="M27 56Q50 64 73 56L73 63Q50 71 27 63Z" fill="#f6b8c8"/>',
+  "g-blanket":'<path d="M6 74L28 42L94 42L72 74Z" fill="#f6c8d4" stroke="#e48aa3" stroke-width="2"/><path d="M28 74L46 42M50 74L68 42M17 58L83 58" stroke="#fff" stroke-width="7" opacity=".85"/>',
+  "g-lemonade":'<path d="M30 30L70 30L64 88L36 88Z" fill="#fff6c2" stroke="#d9b75a" stroke-width="3"/><path d="M33 46L67 46L64 86L36 86Z" fill="#fbe27a"/><path d="M56 30L64 8" stroke="#f08aa8" stroke-width="5" stroke-linecap="round"/><circle cx="68" cy="30" r="9" fill="#c8eb9a" stroke="#8bbf5a" stroke-width="2"/>',
+  "g-rain-boots":'<path d="M10 30h20v40h10a6 6 0 0 1 6 6v10h-36Z" fill="#ffd36e" stroke="#d9a63a" stroke-width="3"/><path d="M54 30h20v40h10a6 6 0 0 1 6 6v10h-36Z" fill="#ffd36e" stroke="#d9a63a" stroke-width="3"/><path d="M10 38h20M54 38h20" stroke="#fff4c2" stroke-width="4"/>',
+  "g-umbrella":'<path d="M10 50Q50 0 90 50Q80 42 70 50Q60 42 50 50Q40 42 30 50Q20 42 10 50Z" fill="#bfe0f7" stroke="#7fb3d9" stroke-width="3"/><path d="M50 50V84a8 8 0 0 1-16 0" fill="none" stroke="#8a7bd6" stroke-width="5" stroke-linecap="round"/>',
+  "g-kite":'<path d="M50 6L78 36L50 70L22 36Z" fill="#d9ccf2" stroke="#9c86d8" stroke-width="3"/><path d="M50 6V70M22 36H78" stroke="#9c86d8" stroke-width="2"/><path d="M50 70Q40 80 52 86Q62 92 50 98" fill="none" stroke="#f08aa8" stroke-width="3"/>',
+  "g-star-clip":'<path d="M50 8L61 38L93 38L67 57L77 88L50 69L23 88L33 57L7 38L39 38Z" fill="#fff0a8" stroke="#e0b93a" stroke-width="4" stroke-linejoin="round"/>',
+  "g-ribbon-hat":'<ellipse cx="50" cy="70" rx="44" ry="12" fill="#cfeee0" stroke="#7fbf9f" stroke-width="3"/><path d="M28 68Q28 34 50 34Q72 34 72 68Z" fill="#cfeee0" stroke="#7fbf9f" stroke-width="3"/><rect x="28" y="56" width="44" height="9" fill="#b3a9ff"/><path d="M70 60l16-10v20Z" fill="#b3a9ff"/>',
+  "g-socks":'<g><path d="M14 10h22v52l12 8a8 8 0 0 1-5 15h-20a9 9 0 0 1-9-9Z" fill="#bfe0f7" stroke="#7fb3d9" stroke-width="2"/><path d="M14 22h22M14 34h22M14 46h22" stroke="#f6c8d4" stroke-width="6"/></g><g transform="translate(44 0)"><path d="M14 10h22v52l12 8a8 8 0 0 1-5 15h-20a9 9 0 0 1-9-9Z" fill="#bfe0f7" stroke="#7fb3d9" stroke-width="2"/><path d="M14 22h22M14 34h22M14 46h22" stroke="#f6c8d4" stroke-width="6"/></g>',
+  "g-earmuffs":'<path d="M20 60Q20 12 50 12Q80 12 80 60" fill="none" stroke="#b3a9ff" stroke-width="7"/><circle cx="20" cy="62" r="15" fill="#f6c8d4" stroke="#e48aa3" stroke-width="3"/><circle cx="80" cy="62" r="15" fill="#f6c8d4" stroke="#e48aa3" stroke-width="3"/>',
+  "g-night-cap":'<path d="M18 78Q30 30 78 18Q66 50 82 78Z" fill="#bfe0f7" stroke="#7fb3d9" stroke-width="3"/><rect x="14" y="72" width="72" height="14" rx="7" fill="#fff" stroke="#c9c4dc" stroke-width="2"/><circle cx="80" cy="16" r="9" fill="#fff" stroke="#c9c4dc" stroke-width="2"/>',
+  "g-lantern":'<path d="M40 10h20v8h-20Z" fill="#a08a6a"/><path d="M50 2v8" stroke="#a08a6a" stroke-width="3"/><rect x="30" y="18" width="40" height="58" rx="10" fill="#fff4c2" stroke="#d9a63a" stroke-width="4"/><ellipse cx="50" cy="48" rx="9" ry="14" fill="#ffd36e"/><rect x="34" y="76" width="32" height="8" rx="3" fill="#a08a6a"/>'};
+// where each piece sits: on the head anchor of the art, or at a fixed spot of the figure box (hand, feet, ground)
+var GEAR_POS={"g-sun-hat":{at:"head", dx:0, w:50, ty:-70}, "g-ribbon-hat":{at:"head", dx:0, w:46, ty:-70}, "g-night-cap":{at:"head", dx:4, w:42, ty:-75},
+  "g-star-clip":{at:"head", dx:16, w:16, ty:-10}, "g-earmuffs":{at:"head", dx:0, w:54, ty:-20},
+  "g-lemonade":{x:14, y:62, w:24, ty:-50}, "g-lantern":{x:14, y:62, w:24, ty:-50}, "g-umbrella":{x:12, y:40, w:44, ty:-60}, "g-kite":{x:88, y:18, w:28, ty:-50},
+  "g-rain-boots":{x:50, y:94, w:50, ty:-70}, "g-socks":{x:50, y:94, w:50, ty:-70}, "g-blanket":{x:50, y:102, w:120, ty:-70, behind:true}};
+function gearSvg(id){ return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+(GEAR_ART[id]||"")+'</svg>'; }
+function gearEl(id, cls){ var sp=el("span", null, cls); sp.innerHTML=gearSvg(id); sp.setAttribute("data-gear", id); return sp; }
+
+/* ---- "Guess the bar": draw one bar model in the site's bar style (rows of bars, units, a gap, a left-over part) ---- */
+function scaleOf(models){ var mx=1; models.forEach(function(m){ (m.rows||[]).forEach(function(r){ var t=0; r.segs.forEach(function(s){ t+=s.u; }); mx=Math.max(mx,t); }); if(m.line) mx=Math.max(mx, m.line.u); }); return mx; }
+function drawModel(m, scale){
+  var box=el("div", null, "petbars");
+  if(m.rows){
+    var rows=el("div", null, "petbrows");
+    m.rows.forEach(function(r, ri){ var row=el("div", null, "petbrow"); row.appendChild(el("span", r.name, "petbname"));
+      var tr=el("div", null, "petbtrack"), x=0;
+      r.segs.forEach(function(s){ var d=el("span", null, "petseg petseg-"+s.k+(ri%2?" petseg-r2":"")); d.style.left=(100*x/scale)+"%"; d.style.width=(100*s.u/scale)+"%";
+        if(s.lab!=null) d.appendChild(el("span", String(s.lab), "petseglab")); tr.appendChild(d); x+=s.u; });
+      row.appendChild(tr); rows.appendChild(row); });
+    box.appendChild(rows);
+    if(m.side){ var sd=el("div", null, "petbside"); sd.appendChild(el("span", m.side)); box.appendChild(sd); }
+  } else if(m.grid){
+    var G=m.grid, wrap=el("div", null, "petgridwrap"), gb=el("div", null, "petgrid petgrid-"+G.mode);
+    gb.style.gridTemplateColumns="repeat("+G.w+", 22px)";
+    for(var i=0;i<G.w*G.h;i++) gb.appendChild(el("span", null, "petcell"));
+    var inner=el("div", null, "petgridin"); inner.appendChild(gb); inner.appendChild(el("span", G.lh, "petgridh"));
+    wrap.appendChild(inner); wrap.appendChild(el("span", G.lw, "petgridw")); box.appendChild(wrap);
+  } else if(m.line){
+    var L=m.line, ln=el("div", null, "petline"), w=function(u){ return (100*u/scale)+"%"; };
+    ln.appendChild(el("span", null, "petlinebar")).style.width=w(L.u);
+    for(var k=0;k<L.marks.length;k++){ var mk=L.marks[k];
+      var t=el("span", null, "pettick"); t.style.left=w(mk.u); ln.appendChild(t);
+      var lb=el("span", mk.lab, "petticklab"); lb.style.left=w(mk.u); ln.appendChild(lb);
+      if(k>0){ var j=el("span", null, "petjump"); j.style.left=w(L.marks[k-1].u); j.style.width=w(mk.u-L.marks[k-1].u); ln.appendChild(j); } }
+    box.appendChild(ln);
+  }
+  return box;
+}
 function art(P, pose){
   if(P.stage==="egg") return {file:"egg", a:"egg"};
   if(pose==="sleep" && P.stage==="baby") return {file:"sleep-"+P.colour, a:"sleep"};
@@ -701,7 +971,7 @@ function art(P, pose){
   if(pose==="cheer") return {file:"cheer-"+P.colour, a:"cheer"};
   return {file:"baby-"+P.colour, a:"baby"};
 }
-function figure(base, P, pose, wear){
+function figure(base, P, pose, wear, gear){
   var A=art(P, pose), f=el("div", null, "petfig petfig-"+A.a+(pose==="sleep"?" petasleep":"")); f.setAttribute("data-art", A.file);
   var img=el("img", null, "petimg"); img.src=base+A.file+".webp"; img.alt=""; img.draggable=false; f.appendChild(img);
   var w=wear===undefined?P.wear:wear, an=ANCH[A.a];
@@ -710,6 +980,11 @@ function figure(base, P, pose, wear){
     var width=s.w || pt[2]*(s.k||1);
     a.style.left=(pt[0]+s.dx)+"%"; a.style.top=pt[1]+"%"; a.style.width=width+"%";
     a.style.transform="translate(-50%,"+s.ty+"%) rotate("+s.rot+"deg)"; f.appendChild(a);
+  }
+  var gw=gear===undefined ? (P.play && P.play.wear) : gear, gp=GEAR_POS[gw];
+  if(gw && an && gp && pose!=="sleep"){
+    var g=gearEl(gw, "petacc petgear"+(gp.behind?" petacc-behind":"")), gx=gp.at==="head"?an.head[0]+gp.dx:gp.x, gy=gp.at==="head"?an.head[1]:gp.y;
+    g.style.left=gx+"%"; g.style.top=gy+"%"; g.style.width=gp.w+"%"; g.style.transform="translate(-50%,"+gp.ty+"%)"; f.appendChild(g);
   }
   if(pose==="sleep" && A.a!=="sleep") f.appendChild(el("span","💤","petzz"));
   return f;
@@ -733,6 +1008,22 @@ function book(base, P, onBack){
     var im=el("img"); im.src=base+"acc-"+o.id+".webp"; im.alt=have?o.label:"Not found yet"; c.appendChild(im);
     c.appendChild(el("b", have?o.label:"?")); c.appendChild(el("span", o.how.replace(/^for /,"For "), "petsmall")); out.appendChild(c); });
   w.appendChild(out);
+  var q=C.playOf(P);
+  if(q.gear.length || q.stickers.length){
+    w.appendChild(el("h3", "Bonus gear"));
+    var gr=el("div", null, "petbookrow"); gr.id="petBookGear";
+    CFG.GEAR.forEach(function(G){ var have=q.gear.indexOf(G.id)>=0, c=el("div", null, "petslot petslot-acc petslot-gear"+(have?"":" petslot-locked")); c.setAttribute("data-gear", G.id);
+      c.appendChild(gearEl(G.id, "petslotgear")); c.appendChild(el("b", have?G.label:"?")); gr.appendChild(c); });
+    w.appendChild(gr);
+  }
+  if(q.gear.length>=CFG.GEAR.length || q.stickers.length){ // a new page once every gear piece is found
+    var pg=el("div", null, "petbookpage"); pg.id="petBookMeadow";
+    pg.appendChild(el("h3", "Meadow moments"));
+    var mr=el("div", null, "petbookrow");
+    CFG.STICKERS.forEach(function(S){ var have=q.stickers.indexOf(S.id)>=0, c=el("div", null, "petslot petslot-sticker"+(have?"":" petslot-locked")); c.setAttribute("data-sticker", S.id);
+      var im=el("img"); im.src=base+S.art+".webp"; im.alt=have?S.label:"Still to come"; c.appendChild(im); c.appendChild(el("b", have?S.label:"?")); mr.appendChild(c); });
+    pg.appendChild(mr); w.appendChild(pg);
+  }
   var back=btn("Back", "petBookBack", "petbtn petquiet"); back.onclick=onBack; w.appendChild(back);
   return w;
 }
@@ -754,13 +1045,14 @@ function moment(o){
   var say=el("p", "", "petsay"); say.id="petSay"; say.setAttribute("aria-live","polite"); card.appendChild(say);
   var acts=el("div", null, "petacts"); acts.id="petActs"; card.appendChild(acts);
   document.body.appendChild(ov);
-  var closeAt=setTimeout(function(){ bye(true); }, budget), closed=false;
+  var closeAt=setTimeout(function(){ bye(true); }, budget), closed=false, shownCer=false, play=null, R=null;
   function persist(){ o.save(s); }
   function head(){ stg.textContent=CFG.STAGES[P.stage]; nm.textContent=P.stage==="egg"?"":displayName(P); }
   function show(pose, wear){ stage.innerHTML=""; stage.appendChild(figure(base, P, pose, wear)); head(); }
   function line(t){ say.textContent=t; }
   function actions(list){ acts.innerHTML=""; list.forEach(function(b){ acts.appendChild(b); }); }
   function bye(auto){ if(closed) return; closed=true; clearTimeout(closeAt);
+    if(play==="offered" || play==="playing"){ C.noteSkip(P, Date.now()); play="skipped"; } // neutral: nothing is said
     show(P.stage==="baby"?"cheer":null); line("Bye for now!"); actions([]); ov.classList.add("petbye");
     setTimeout(function(){ finish(); }, auto?1200:900); }
   function finish(){ try{ ov.parentNode.removeChild(ov); }catch(e){} open=null; P.seen=Date.now();
@@ -774,20 +1066,72 @@ function moment(o){
   // 2) celebrate + praise (about what she did)
   function celebrate(pre){ show(P.stage==="baby"?"cheer":null); line((pre?pre+" ":"")+C.praise(o.sum)); stage.firstChild.classList.add("pethop");
     var c=P.queue.length ? nextStep() : null;
-    if(c) actions([c, byeBtn()]); else dress(); }
+    if(c) actions([c, byeBtn()]); else after(); }
   function nextStep(){ var q=P.queue[0]; var label=q.t==="gift"?"Open the gift":q.t==="family"?"Someone new!":"What's happening?";
     var b=btn(label, "petNext"); b.onclick=ceremony; return b; }
   // 3) one ceremony (hatch, growth, family member or gift)
-  function ceremony(){
+  function ceremony(){ shownCer=true;
     if(P.queue[0] && P.queue[0].t==="hatch"){ show(); line("Your egg is wobbling…"); stage.firstChild.classList.add("petwobble");
       var t=btn("Tap the egg", "petHatch"); t.onclick=function(){ var q=C.nextCeremony(P); persist(); show("cheer"); stage.firstChild.classList.add("pethatch"); line(C.ceremonyLine(q,P)+" Hello!"); naming(); };
       actions([t]); return; }
-    var q=C.nextCeremony(P); persist(); if(!q){ dress(); return; }
-    if(q.t==="child"||q.t==="grown"){ show(null); line(C.ceremonyLine(q,P)); stage.firstChild.classList.add("petgrow"); actions([bookBtn(function(){ dress(); }), contBtn()]); return; }
-    if(q.t==="family"){ line(C.ceremonyLine(q,P)); actions([bookBtn(function(){ dress(); }), contBtn()]); return; }
-    if(q.t==="gift"){ line(C.ceremonyLine(q,P)); P.wear=q.id; persist(); show(null); actions([contBtn()]); return; }
+    var q=C.nextCeremony(P); persist(); if(!q){ after(); return; }
+    if(q.t==="child"||q.t==="grown"){ show(null); line(C.ceremonyLine(q,P)); stage.firstChild.classList.add("petgrow"); actions([bookBtn(function(){ after(); }), contBtn()]); return; }
+    if(q.t==="family"){ line(C.ceremonyLine(q,P)); actions([bookBtn(function(){ after(); }), contBtn()]); return; }
+    if(q.t==="gift"){ line(C.ceremonyLine(q,P)); C.wearOutfit(P, q.id); persist(); show(null); actions([contBtn()]); return; }
   }
-  function contBtn(){ var b=btn("OK", "petOk"); b.onclick=dress; return b; }
+  function contBtn(){ var b=btn("OK", "petOk"); b.onclick=after; return b; }
+  /* ---- "Guess the bar": one play choice, one round, bonus gear. Only after a finished Lesson (o.play), at most once
+     per lesson session, never on the egg. Skipping is neutral. No clock and no score on screen. ---- */
+  function after(){
+    var pl=o.play;
+    if(play===null && pl && C.canOffer(P, {on:s.on, mode:"lesson", game:pl.game, sid:pl.sid, budgetSec:budget/1000, ceremony:shownCer})){
+      C.noteOffer(P, pl.sid, Date.now()); play="offered"; persist(); offer(); return; }
+    dress(); }
+  function offer(){
+    // the praise (or ceremony line) stays in the bubble; the question sits with the buttons
+    var q=el("p", "Play a little round with "+(P.name || "your "+CFG.FAMILY.replace(/s$/,""))+"?", "petofferq"); q.id="petOfferQ";
+    var yes=btn("Play", "petPlay"), no=btn("No thanks", "petNoThanks", "petbtn petquiet");
+    yes.onclick=round;
+    no.onclick=function(){ C.noteSkip(P, Date.now()); play="skipped"; persist(); line(""); dress(); };
+    actions([q, yes, no, byeBtn()]);
+  }
+  function round(){
+    play="playing";
+    // the round needs room: the moment may run on to its 120 s cap (never past it); it still closes by itself
+    var spent=Date.now()-t0, end=Math.min(CFG.MAX_S*1000, Math.max(budget, spent+90000));
+    clearTimeout(closeAt); closeAt=setTimeout(function(){ bye(true); }, Math.max(1000, end-spent));
+    R=C.makeRound(o.play.game, Math.random, Date.now());
+    card.classList.add("petplaying"); show(null); line(R.ask);
+    var box=el("div", null, "petround"); box.id="petRound";
+    var st=el("p", R.story, "petstory"); st.id="petStory"; box.appendChild(st);
+    var sc=scaleOf(R.models), opts=el("div", null, "petopts");
+    R.models.forEach(function(m, i){ var b=btn(null, "petOpt-"+i, "petopt"); b.setAttribute("aria-label", "Bars "+"ABC".charAt(i));
+      b.appendChild(el("span", "ABC".charAt(i), "petopttag")); b.appendChild(drawModel(m, sc));
+      b.onclick=function(){ tap(i, b); }; opts.appendChild(b); });
+    box.appendChild(opts);
+    actions([box, byeBtn()]);
+    function tap(i, b){
+      var res=C.roundGuess(R, i, Date.now()); if(!res.real) return; // too soon or already tried: ignored, nothing logged
+      if(res.right){ b.classList.add("petopt-right"); lock(); show(P.stage==="baby"?"cheer":null); stage.firstChild.classList.add("pethop"); line(R.praise);
+        actions([box, okBtn()]); return; }
+      b.classList.add("petopt-no"); b.disabled=true;
+      if(!res.end){ line("Not yet. "+R.pointer); return; }
+      // a second "Not yet": the matching model as a picture only (no answer), and the round ends kindly
+      box.innerHTML=""; box.appendChild(st);
+      var rv=el("div", null, "petreveal"); rv.id="petReveal"; rv.appendChild(drawModel(R.models[R.right], sc)); box.appendChild(rv);
+      line("Let's look at the bars together."); actions([box, okBtn()]);
+    }
+    function lock(){ Array.prototype.forEach.call(opts.children, function(x){ x.disabled=true; }); }
+    function okBtn(){ var b=btn("OK", "petRoundOk"); b.onclick=reward; return b; }
+  }
+  function reward(){
+    var res=C.finishRound(P, R, Date.now(), {items:o.play.items, firstRight:o.play.firstRight}) || {}; play="done"; persist();
+    card.classList.remove("petplaying"); show(null); stage.firstChild.classList.add("pethop");
+    if(res.gear) line("Thank you for playing! Bonus gear: the "+C.gearOf(res.gear).label.toLowerCase()+".");
+    else if(res.sticker) line("Thank you for playing! A meadow moment for the "+CFG.BOOK+": "+C.stickerOf(res.sticker).label.toLowerCase()+".");
+    else line("Thank you for playing with me!");
+    var b=btn("OK", "petGearOk"); b.onclick=function(){ line(""); dress(); }; actions([b]);
+  }
   // naming + colour (only at hatching). The name stays on this iPad only.
   function naming(){
     var f=el("form", null, "petform"); f.id="petNameForm";
@@ -812,22 +1156,26 @@ function moment(o){
   // 4) at most one dress-up choice, then bye
   function dress(){
     show(null);
-    if(P.stage==="egg" || !P.outfits.length){ actions([bookBtn(function(){ dress(); }), byeBtn()]); return; }
+    var gear=C.playOf(P).gear;
+    if(P.stage==="egg" || (!P.outfits.length && !gear.length)){ actions([bookBtn(function(){ dress(); }), byeBtn()]); return; }
     var row=el("div", null, "petoutfits"); row.id="petOutfits";
-    var none=btn("No outfit", "petWear-none", "petbtn petquiet petwear"); none.onclick=function(){ P.wear=null; persist(); show(null); finishDress(); };
+    var none=btn("No outfit", "petWear-none", "petbtn petquiet petwear"); none.onclick=function(){ P.wear=null; C.playOf(P).wear=null; persist(); show(null); finishDress(); };
     P.outfits.forEach(function(id){ var O=C.outfit(id), b=btn(O.label, "petWear-"+id, "petbtn petwear"); b.setAttribute("aria-pressed", String(P.wear===id));
-      b.onclick=function(){ P.wear=id; persist(); show(null); finishDress(); }; row.appendChild(b); });
+      b.onclick=function(){ C.wearOutfit(P, id); persist(); show(null); finishDress(); }; row.appendChild(b); });
+    gear.forEach(function(id){ var G=C.gearOf(id); if(!G) return; var b=btn(G.label, "petWear-"+id, "petbtn petwear petweargear"); b.setAttribute("aria-pressed", String(C.playOf(P).wear===id));
+      b.onclick=function(){ C.wearGear(P, id); persist(); show(null); finishDress(); }; row.appendChild(b); });
     row.appendChild(none);
     function finishDress(){ line("Looking good!"); actions([bookBtn(function(){ show(null); actions([byeBtn()]); }), byeBtn()]); }
     if(!say.textContent) line("Pick an outfit, if you like.");
     actions([row, bookBtn(function(){ dress(); }), byeBtn()]);
   }
-  open={close:function(){ bye(false); }};
+  open={close:function(){ bye(false); }, round:function(){ return R; }};
   persist();
   if(P.stage!=="egg" && md==="asleep") wake(celebrate); else if(P.stage==="egg") { line(C.praise(o.sum)); show(); var b=nextStep(); actions(b?[b]:[byeBtn()]); } else celebrate();
   return true;
 }
-return {moment:moment, book:book, figure:figure, isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(); }};
+return {moment:moment, book:book, figure:figure, drawModel:drawModel, gearSvg:gearSvg, isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(); },
+  round:function(){ return open && open.round ? open.round() : null; }}; // round(): read-only look for the tests
 })();
 
 /* Pet pilot hooks on a game page. Wraps MathHistory at runtime (the game engines are not changed). Collects evidence
@@ -843,7 +1191,9 @@ function who(){ var n=""; try{ n=localStorage.getItem("mathgames.player")||""; }
 var provider=null, run=null, item=null;
 function mode(){ var st=null; try{ st=provider && provider(); }catch(e){} var m=st && st.mode; return m==="practice"||m==="review"?m:"lesson"; }
 function newItem(){ item={t0:Date.now(), checks:[], miss:false, realMiss:false, nyNoted:false}; }
-function newRun(){ run={mode:mode(), t0:Date.now(), counted:false, sum:{kind:null, fixes:0, gf:0, spaced:0, real:0, notYets:0, items:0, nyItems:0, fxItems:0}}; run.sum.kind=run.mode; newItem(); }
+function newRun(){ run={mode:mode(), t0:Date.now(), counted:false, sid:"", sum:{kind:null, fixes:0, gf:0, spaced:0, real:0, notYets:0, items:0, firstTry:0, nyItems:0, fxItems:0}}; run.sum.kind=run.mode; newItem(); }
+// the lesson session id (MathHistory.key() is "<session id>:<problems done>" while a round is on screen)
+function sid(){ var k=null; try{ k=typeof H.key==="function" ? H.key() : null; }catch(e){} return k ? String(k).replace(/:\d+$/,"") : ""; }
 function g(){ return window.__game || null; }
 function typed(){ var G=g(), u=G && G.ui; if(!u) return ""; return (u.who?u.who+":":"")+String(u.typed==null?"":u.typed); }
 // every answer check (capture phase, before the game handles it): what was entered and when
@@ -869,7 +1219,7 @@ H.miss=function(tag){
 };
 H.item=function(ok, roundOver){
   var active=H.active && H.active();
-  try{ if(active && item && run) noteItem(!!ok, !!roundOver); }catch(e){}
+  try{ if(active && item && run){ run.sid=sid()||run.sid; noteItem(!!ok, !!roundOver); } }catch(e){}
   return _item.apply(H, arguments);
 };
 function noteItem(ok, roundOver){
@@ -877,7 +1227,7 @@ function noteItem(ok, roundOver){
   var key=C.itemKey(G && G.problem);
   var firstReal=item.checks.length>=1 && C.realGuess(item.checks[0].v, item.checks[0].t-item.t0, []);
   var r=C.noteItem(P, {game:GAME, mode:run.mode, key:key, ok:ok, realMiss:item.realMiss, realFirst:ok && firstReal, now:now});
-  var S=run.sum; S.items++; if(r.fix) S.fixes++; if(r.gf) S.gf++; if(r.spaced) S.spaced++; if(r.real) S.real++;
+  var S=run.sum; S.items++; if(ok && !item.miss) S.firstTry++; if(r.fix) S.fixes++; if(r.gf) S.gf++; if(r.spaced) S.spaced++; if(r.real) S.real++;
   sessionSide(s);
   if(item.miss){ S.nyItems++; S.fxItems++; var W=C.week(s, now); (s.on?W.on:W.off).fx++; }
   if(roundOver){
@@ -886,10 +1236,11 @@ function noteItem(ok, roundOver){
     if(run.mode==="review"){ var acc=s.revAcc||{fixes:0,gf:0,spaced:0,real:0,notYets:0,mathSec:0}; ["fixes","gf","spaced","real","notYets"].forEach(function(k){ acc[k]+=S[k]; }); acc.mathSec+=mathSec;
       acc.kind="review"; acc.player=who(); acc.at=now; s.pending=acc; s.revAcc=null; }
     C.advance(P, now); save(s);
-    if(run.mode==="lesson" && s.on) later(S, mathSec);
+    // a finished Lesson may offer one "Guess the bar" round (same game); it is keyed by this lesson session
+    if(run.mode==="lesson" && s.on) later(S, mathSec, {sid:run.sid, game:GAME, items:S.items, firstRight:S.firstTry});
   } else {
     if(run.mode==="review"){ var a=s.revAcc||{fixes:0,gf:0,spaced:0,real:0,notYets:0,mathSec:0}; ["fixes","gf","spaced","real","notYets"].forEach(function(k){ a[k]+=S[k]; }); a.mathSec+=(now-run.t0)/1000; s.revAcc=a;
-      run.sum={kind:"review", fixes:0, gf:0, spaced:0, real:0, notYets:0, items:0, nyItems:0, fxItems:0}; run.t0=now; }
+      run.sum={kind:"review", fixes:0, gf:0, spaced:0, real:0, notYets:0, items:0, firstTry:0, nyItems:0, fxItems:0}; run.t0=now; }
     C.advance(P, now); save(s);
   }
   newItem();
@@ -906,9 +1257,9 @@ H.record=function(o){
     } } }catch(e){}
   return r;
 };
-function later(sum, mathSec){
+function later(sum, mathSec, play){
   setTimeout(function(){ var s=load(); if(!s.on || MathPetUI.isOpen()) return;
-    MathPetUI.moment({store:s, save:save, player:who(), base:BASE, sum:sum, mathSec:mathSec}); }, 700);
+    MathPetUI.moment({store:s, save:save, player:who(), base:BASE, sum:sum, mathSec:mathSec, play:play||null}); }, 700);
 }
 newRun();
 window.MathPetGame={load:load, game:GAME};
