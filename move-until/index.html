@@ -579,6 +579,47 @@ return {gameId:GAME_ID, key:KEY,
 .petbookpage{border-top:2px dashed #e4e0ff;margin-top:12px;padding-top:4px}
 @media (prefers-reduced-motion:reduce){.petopt-right{box-shadow:none}}
 .petofferq{flex-basis:100%;margin:0;text-align:center;font-size:20px;font-weight:700;color:#2c2457;background:#ffffffd9;border-radius:14px;padding:8px 12px}
+/* ---- home corner (#petHomeCorner) + home sheet (#petHome): mood Happy / Bored / Sad. Cues sit BESIDE the pet, never on its head ---- */
+.pethome{display:flex;align-items:center;gap:12px;max-width:520px;margin:8px auto 12px;padding:8px 14px 8px 8px;box-sizing:border-box;min-height:120px;max-height:160px;overflow:hidden;background:#eef8e6;border:2px solid #d6eec6;border-radius:20px;box-shadow:0 3px 10px #0001;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.pethome:focus-visible{outline:4px solid #7c6cf0;outline-offset:2px}
+.pethome[aria-disabled="true"]{cursor:default;opacity:.85}
+.pethomefigwrap{position:relative;flex:none;width:138px;height:124px;display:flex;align-items:flex-end;justify-content:flex-start}
+.pethomemover{width:104px;display:flex;align-items:flex-end;justify-content:center}
+.pethomefigwrap .petfig{width:100px;max-width:100%}
+.pethomefigwrap .petfig-egg{width:78px}
+.pethomefigwrap .petimg{max-height:118px;filter:drop-shadow(0 4px 3px #0003)}
+.pethomefigwrap .petzz{font-size:22px}
+.pethomecue{position:absolute;right:0;top:38%;width:32px;pointer-events:none}
+.pethomecue svg{display:block;width:100%;height:auto}
+.pethomecue-sad{width:20px;top:46%;right:6px}
+.petdroop{transform:translateY(5px) rotate(-3deg) scale(.96);transform-origin:50% 100%}
+.petcalm{transform:rotate(2deg);transform-origin:50% 100%}
+.pethomeinfo{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
+.pethometop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.pethomename{font-size:20px;font-weight:800;color:#3a2f8f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.pethomestage{font-size:14px;font-weight:800;color:#4b3fd6;background:#fff;border-radius:999px;padding:2px 10px}
+.petmood{font-size:14px;font-weight:800;border-radius:999px;padding:2px 10px;color:#2c2457}
+.petmood-happy{background:#c9efc0}.petmood-bored{background:#fbefa8}.petmood-sad{background:#cfe4f7}
+.pethomeline{margin:0;font-size:16px;line-height:1.3;color:#2c2457;font-weight:700}
+.pethomesmall{font-size:14px;color:#555;font-weight:600}
+.pethomecard .pettop{flex-wrap:wrap}
+.pethomecard .petmood{font-size:17px;padding:4px 14px;box-shadow:0 2px 6px #0002}
+.pethomefigbtn{display:flex;justify-content:center;align-items:flex-end;margin:8px auto 4px;padding:0;border:0;background:none;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
+.pethomecard .pethomefigwrap{width:240px;height:230px}
+.pethomecard .pethomemover{width:190px}
+.pethomecard .pethomefigwrap .petfig{width:180px}
+.pethomecard .pethomefigwrap .petfig-egg{width:140px}
+.pethomecard .pethomefigwrap .petimg{max-height:220px}
+.pethomecard .pethomecue{width:48px}.pethomecard .pethomecue-sad{width:30px;right:10px}
+.pethomesheetline{margin:2px auto;max-width:92%;font-size:17px;font-weight:700;color:#2c2457;background:#ffffffd9;border-radius:12px;padding:4px 10px;display:table}
+.pethomesheetline.pethomesmall{font-size:15px;color:#444}
+.pethomeoutfits{margin:10px 0}
+.pethomecard .petacts{margin-top:8px}
+.petcard.petbookon>.pethomebody{display:none}
+.pethomewave{animation:pethomewave .7s ease-in-out 2;transform-origin:50% 100%}
+.petwobble1{animation:petwob 1.2s ease-in-out 1}
+@keyframes pethomewave{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-5deg)}70%{transform:translateY(-6px) rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.pethomewave,.petwobble1,.pethome .pethop,.pethomecard .pethop{animation:none}}
 </style>
 <script>
 /* ===== Pet pilot (Curlings), pure logic. Local only: one localStorage key, mathgames.pet.v1. No network, no speech. =====
@@ -593,7 +634,9 @@ var CFG={
   MIN_GUESS_MS:2000,                 // a real guess is entered at least ~2 s after the question appeared
   REFIX_DAYS:14,                     // an item can count again after 14 days
   SPACED_DAYS:7,                     // coming back to an item after 7+ days
-  AWAY_H:6,                          // asleep after 6 hours away (never sad)
+  AWAY_H:6,                          // the end moment only: asleep after 6 hours away, then a calm wake-up
+  MOOD:{BORED_H:24, SAD_H:48},       // home corner mood by hours since the last maths: Happy, Bored, Sad (parent decision 11 Dec 2026)
+  HOME_MAX_S:600,                    // pet time counted for one home-sheet opening, at most 10 min
   BUDGET:0.12, MIN_S:30, MAX_S:120,  // the end moment: 12% of the maths time, 30-120 s
   STEADY_ITEMS:8, STEADY_DAYS:2, CHILD_GAMES:3, CHILD_FIX:1, CHILD_GUESS:10,
   MAX_ITEMS:2500,
@@ -622,14 +665,17 @@ function own(o,k){ return Object.prototype.hasOwnProperty.call(o,k); }
 
 function freshPet(now){ return {stage:"egg", born:now, name:"", colour:"mint", named:false, branch:null, family:[], steady:{},
   outfits:[], wear:null, play:null, items:{}, games:{}, topics:{}, fixes:0, gf:0, lessons:0, tests:{}, testIds:[], spaced:0,
-  queue:[], seen:now, away:false}; }
+  queue:[], seen:now, lastMathAt:now, away:false}; }
 function freshStore(){ return {v:1, on:true, players:{}, stats:{weeks:{}, opens:{}}, pending:null}; }
 function normal(s){ if(!s || typeof s!=="object" || s.v!==1) s=freshStore();
   if(typeof s.on!=="boolean") s.on=true; if(!s.players || typeof s.players!=="object") s.players={};
   if(!s.stats || typeof s.stats!=="object") s.stats={weeks:{}, opens:{}}; if(!s.stats.weeks) s.stats.weeks={}; if(!s.stats.opens) s.stats.opens={};
-  for(var n in s.players){ if(own(s.players,n) && s.players[n] && typeof s.players[n]==="object") playOf(s.players[n]); } // older saves: fill the play part
+  for(var n in s.players){ if(own(s.players,n) && s.players[n] && typeof s.players[n]==="object") fillPet(s.players[n]); } // older saves: fill the new parts
   return s; }
-function pet(s, player, now){ var n=clean(player)||"Player"; if(!own(s.players,n) || !s.players[n] || typeof s.players[n]!=="object") s.players[n]=freshPet(now); playOf(s.players[n]); return s.players[n]; }
+function pet(s, player, now){ var n=clean(player)||"Player"; if(!own(s.players,n) || !s.players[n] || typeof s.players[n]!=="object") s.players[n]=freshPet(now); fillPet(s.players[n]); return s.players[n]; }
+function num(v){ return typeof v==="number" && isFinite(v) && v>0; }
+/* older saves: the play part, and the time of the last maths (from "seen", then "born") */
+function fillPet(P){ playOf(P); if(!num(P.lastMathAt)) P.lastMathAt=num(P.seen) ? P.seen : num(P.born) ? P.born : null; return P; }
 
 /* ---- the guess rule: a value actually entered, at least MIN_GUESS_MS after the question appeared, not blank,
    not the same value as the two before it (no button-mashing one number) ---- */
@@ -707,6 +753,48 @@ function nextCeremony(P){
 }
 /* hatching is shown before anything else, even if a gift was queued in the same run */
 function mood(P, now){ if(P.stage==="egg") return "egg"; return (now-(P.seen||now))>=CFG.AWAY_H*3600000 ? "asleep" : "happy"; }
+/* ---- home corner mood (Happy / Bored / Sad) by the time since the last maths. Only finishing maths sets lastMathAt,
+   so finishing maths makes the pet Happy again. Mood never changes the stage, outfits, gear, stickers or any evidence. ---- */
+function noteMath(P, now){ if(P && num(now)) P.lastMathAt=num(P.lastMathAt) ? Math.max(P.lastMathAt, now) : now; }
+function lastMath(P){ return !P ? null : num(P.lastMathAt) ? P.lastMathAt : num(P.seen) ? P.seen : num(P.born) ? P.born : null; }
+function hoursSince(P, now){ var t=lastMath(P); return t==null || !(now>t) ? 0 : (now-t)/3600000; }
+function moodOf(P, now){ if(!P || P.stage==="egg") return "happy";
+  var h=hoursSince(P, now); return h>=CFG.MOOD.SAD_H ? "sad" : h>=CFG.MOOD.BORED_H ? "bored" : "happy"; }
+CFG.MOOD_LABEL={happy:"Happy", bored:"Bored", sad:"Sad"};
+CFG.MOOD_LINES={
+  happy:["I'm so happy! Thank you for doing maths with me.", "What a nice day in the meadow!", "I love it when we work things out together."],
+  bored:["I'm a bit bored. Want to do some maths together?"],
+  sad:["I missed doing maths with you. Finish a maths exercise to cheer me up!"]};
+CFG.MOOD_TAP={ // kind replies to a pat; they never say the mood is fixed
+  happy:["Hee hee! That tickles.", "Thank you for the pat!", "Hop, hop! I like playing with you."],
+  bored:["Thank you for the pat. Some maths together would be fun.", "That was nice. Shall we try a maths exercise?"],
+  sad:["Thank you for the pat. A maths exercise would cheer me up.", "That helps a little. Maths together would cheer me up."]};
+CFG.EGG_LINES=["Finish a Lesson to hatch your egg.", "The egg is warm and cosy.", "Something is wriggling inside!"];
+function moodLine(m, i){ var a=CFG.MOOD_LINES[m]||CFG.MOOD_LINES.happy; return a[Math.abs(i|0)%a.length]; }
+function tapLine(m, i){ var a=CFG.MOOD_TAP[m]||CFG.MOOD_TAP.happy; return a[Math.abs(i|0)%a.length]; }
+/* honest growth steps for the home corner, from the same rules advance() uses */
+function realCount(P){ return realItems(P); }
+function topicSteps(P, tp){ var t=topicStat(P, tp); return Math.min(t.items, CFG.STEADY_ITEMS)+Math.min(t.days, CFG.STEADY_DAYS)+(t.test?1:0); }
+function growthSteps(P){
+  var TOT=CFG.STEADY_ITEMS+CFG.STEADY_DAYS+1, queued=function(t){ return (P.queue||[]).some(function(q){ return q.t===t; }); };
+  if(P.stage==="egg") return {from:"egg", to:"baby", done:Math.min(P.lessons|0, 1), total:1, ready:queued("hatch")};
+  if(P.stage==="baby"){
+    var a=Math.min(Object.keys(P.games||{}).length, CFG.CHILD_GAMES)+Math.min(P.fixes|0, CFG.CHILD_FIX), at=CFG.CHILD_GAMES+CFG.CHILD_FIX;
+    var b=Math.min(realCount(P), CFG.CHILD_GUESS), bt=CFG.CHILD_GUESS, ready=queued("child") || a>=at || b>=bt;
+    return a/at>=b/bt ? {from:"baby", to:"child", done:a, total:at, ready:ready} : {from:"baby", to:"child", done:b, total:bt, ready:ready}; }
+  var best=0, tps=Object.keys(CFG.TOPICS);
+  if(P.stage==="child"){ tps.forEach(function(tp){ best=Math.max(best, topicSteps(P, tp)); });
+    return {from:"child", to:"grown", done:best, total:TOT, ready:queued("grown") || best>=TOT}; }
+  var left=tps.filter(function(tp){ return (P.family||[]).indexOf(CFG.TOPICS[tp].form)<0; });
+  if(!left.length) return {from:"grown", to:null, done:0, total:0, ready:false, all:true};
+  left.forEach(function(tp){ best=Math.max(best, topicSteps(P, tp)); });
+  return {from:"grown", to:"family", done:best, total:TOT, ready:queued("family") || best>=TOT}; }
+function stepsText(G){
+  if(G.all) return "All three friends are in the "+CFG.BOOK+".";
+  var to=G.to==="family" ? "Next friend for the "+CFG.BOOK : CFG.STAGES[G.from]+" → "+CFG.STAGES[G.to];
+  if(G.from==="egg") return G.ready ? "Your egg is ready to hatch after your next maths." : "Finish a Lesson to hatch your egg.";
+  return to+": "+(G.ready ? "all steps done, it happens after your next maths." : G.done+" of "+G.total+" steps"); }
+function collection(P){ var q=playOf(P); return {outfits:(P.outfits||[]).length, outfitsAll:CFG.OUTFITS.length, gear:q.gear.length, gearAll:CFG.GEAR.length, stickers:q.stickers.length, stickersAll:CFG.STICKERS.length}; }
 function budgetSec(mathSec, ceremony){ var b=Math.round(CFG.BUDGET*(mathSec||0)); b=Math.max(CFG.MIN_S, Math.min(CFG.MAX_S, b));
   return ceremony && (ceremony.t==="hatch"||ceremony.t==="grown"||ceremony.t==="child") ? CFG.MAX_S : b; }
 
@@ -910,7 +998,8 @@ var TEMPLATES={
 CFG.BAR_GAMES=Object.keys(TEMPLATES);
 return {CFG:CFG, DAY:DAY, ymd:ymd, weekStart:weekStart, clean:clean, cleanName:cleanName, freshStore:freshStore, normal:normal, pet:pet,
   realGuess:realGuess, noteItem:noteItem, testDone:testDone, advance:advance, nextCeremony:nextCeremony, topicStat:topicStat, steadyNow:steadyNow,
-  mood:mood, budgetSec:budgetSec, praise:praise, ceremonyLine:ceremonyLine, outfit:outfit,
+  mood:mood, moodOf:moodOf, noteMath:noteMath, lastMath:lastMath, hoursSince:hoursSince, moodLine:moodLine, tapLine:tapLine,
+  growthSteps:growthSteps, stepsText:stepsText, collection:collection, fillPet:fillPet, budgetSec:budgetSec, praise:praise, ceremonyLine:ceremonyLine, outfit:outfit,
   week:week, noteSession:noteSession, notePetTime:notePetTime, noteOpen:noteOpen, rate:rate,
   playOf:playOf, playWeek:playWeek, canOffer:canOffer, noteOffer:noteOffer, noteSkip:noteSkip, makeRound:makeRound, roundGuess:roundGuess, finishRound:finishRound,
   playRates:playRates, gearOf:gearOf, stickerOf:stickerOf, wearOutfit:wearOutfit, wearGear:wearGear, modelLabels:labels, templates:TEMPLATES, itemKey:function(p){ return hash(stableKey(p)); }};
@@ -1252,6 +1341,7 @@ function noteItem(ok, roundOver){
   var key=C.itemKey(G && G.problem);
   var firstReal=item.checks.length>=1 && C.realGuess(item.checks[0].v, item.checks[0].t-item.t0, []);
   var r=C.noteItem(P, {game:GAME, mode:run.mode, key:key, ok:ok, realMiss:item.realMiss, realFirst:ok && firstReal, now:now});
+  C.noteMath(P, now); // home corner mood: maths finished (any mode, pet on or off). Saved with the rest below.
   var S=run.sum; S.items++; if(ok && !item.miss) S.firstTry++; if(r.fix) S.fixes++; if(r.gf) S.gf++; if(r.spaced) S.spaced++; if(r.real) S.real++;
   sessionSide(s);
   if(item.miss){ S.nyItems++; S.fxItems++; var W=C.week(s, now); (s.on?W.on:W.off).fx++; }
@@ -1273,13 +1363,14 @@ function noteItem(ok, roundOver){
 // a finished "Test yourself" (mode "test", every question answered): counted once per test run
 H.record=function(o){
   var r=_record.apply(H, arguments);
-  try{ if(o && o.mode==="test" && o.total>0 && o.done>=o.total){
+  try{ if(o && o.mode==="test" && o.done>0){
     var s=load(), now=Date.now(), P=C.pet(s, who(), now);
-    if(C.testDone(P, GAME, o.id)){
+    C.noteMath(P, now); // a Test question answered: maths finished (home corner mood)
+    if(o.total>0 && o.done>=o.total && C.testDone(P, GAME, o.id)){
       var W=C.week(s, now); (s.on?W.on:W.off).sess++; var ms=Math.max(0,(now-(o.t0||now))/1000); W.mathSec+=Math.round(ms);
       C.advance(P, now); save(s);
       if(s.on) later({kind:"test", fixes:0, gf:0, spaced:0, real:1, notYets:0}, ms);
-    } } }catch(e){}
+    } else save(s); } }catch(e){}
   return r;
 };
 function later(sum, mathSec, play){
