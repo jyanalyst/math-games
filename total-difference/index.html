@@ -671,6 +671,25 @@ return {gameId:GAME_ID, key:KEY,
 .petwobble1{animation:petwob 1.2s ease-in-out 1}
 @keyframes pethomewave{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-5deg)}70%{transform:translateY(-6px) rotate(5deg)}}
 @media (prefers-reduced-motion:reduce){.pethomewave,.petwobble1,.pethome .pethop,.pethomecard .pethop{animation:none}}
+/* ---- fitted sets (Rare / Epic / Legendary): one separate picture of the pet in the set, worn instead of the base art.
+   No tint or colour filter on the set art (only the drop-shadow of .petimg). Pills: white bold text on blue, purple, gold. ---- */
+.petsetpill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800;line-height:1.3;color:#fff;text-shadow:0 1px 1px #0005;white-space:nowrap;vertical-align:middle}
+.petset-rare{background:#3d7fe0}.petset-epic{background:#8a5cd6}.petset-legendary{background:#b8860b}
+.petstagebox{position:relative}
+.petsetbadge{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:20px;padding:5px 18px;box-shadow:0 2px 6px #0003}
+.petwearset{display:inline-flex;align-items:center;gap:6px}
+.petwearset .petsetpill{font-size:13px}
+.petslot-set .petsetpill{margin-bottom:4px}
+.pethomecard .pethometop .petsetpill,.pethomecard .pettop .petsetpill{font-size:17px;padding:4px 14px;box-shadow:0 2px 6px #0002}
+.pethomesets{margin:10px auto 4px;max-width:96%;background:#ffffffd9;border-radius:16px;padding:6px 10px 10px;box-sizing:border-box}
+.pethomesetshead{margin:2px 0 6px;color:#4b3fd6;font-size:19px}
+.pethomesetcards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pethomesetcard{flex:1 1 150px;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#f4f1ff;border-radius:14px;padding:8px;box-sizing:border-box}
+.pethomesettop{display:flex;flex-direction:column;align-items:center;gap:3px}
+.pethomesetname{color:#3a2f8f;font-size:16px}
+.pethomesetbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;font-size:16px}
+.pethomesetthumb{display:block;width:72px;height:72px;object-fit:contain}
+.pethomesetprog{margin:0;font-size:15px;font-weight:700;color:#444;line-height:1.3}
 </style>
 <script>
 /* ===== Pet pilot (Curlings), pure logic. Local only: one localStorage key, mathgames.pet.v1. No network, no speech. =====
@@ -704,7 +723,11 @@ var CFG={
     {id:"crown-flowers", label:"Flower crown", how:"for growing into a Child"},
     {id:"glasses-gold", label:"Gold glasses", how:"for finishing a Test"},
     {id:"backpack-explorer", label:"Explorer backpack", how:"for trying new topics or coming back to old ones"},
-    {id:"bow-pink", label:"Pink bow", how:"for growing up"}]
+    {id:"bow-pink", label:"Pink bow", how:"for growing up"}],
+  // three matched fitted sets: a separate drawing of the pet wearing the set (fit-<id>-<form>.webp), worn instead of the base art
+  SETS:[{id:"rare", tier:"Rare", label:"Meadow Explorer", need:{lessons:3, fixes:2}},
+    {id:"epic", tier:"Epic", label:"Starlight Knight", need:{lessons:8, tests:1}},
+    {id:"legendary", tier:"Legendary", label:"Sunbeam Royal", need:{lessons:15, tests:3, fixes:5}}]
 };
 CFG.BOOK=CFG.FAMILY.replace(/s$/,"")+" Book";
 function p2(n){ return (n<10?"0":"")+n; }
@@ -716,7 +739,7 @@ function own(o,k){ return Object.prototype.hasOwnProperty.call(o,k); }
 
 function freshPet(now){ return {stage:"egg", born:now, name:"", colour:"mint", named:false, branch:null, family:[], steady:{},
   outfits:[], wear:null, play:null, items:{}, games:{}, topics:{}, fixes:0, gf:0, lessons:0, tests:{}, testIds:[], spaced:0,
-  queue:[], seen:now, lastMathAt:now, away:false}; }
+  queue:[], seen:now, lastMathAt:now, away:false, sets:[], setWear:null, testsDone:0}; }
 function freshStore(){ return {v:1, on:true, players:{}, stats:{weeks:{}, opens:{}}, pending:null}; }
 function normal(s){ if(!s || typeof s!=="object" || s.v!==1) s=freshStore();
   if(typeof s.on!=="boolean") s.on=true; if(!s.players || typeof s.players!=="object") s.players={};
@@ -726,7 +749,17 @@ function normal(s){ if(!s || typeof s!=="object" || s.v!==1) s=freshStore();
 function pet(s, player, now){ var n=clean(player)||"Player"; if(!own(s.players,n) || !s.players[n] || typeof s.players[n]!=="object") s.players[n]=freshPet(now); fillPet(s.players[n]); return s.players[n]; }
 function num(v){ return typeof v==="number" && isFinite(v) && v>0; }
 /* older saves: the play part, and the time of the last maths (from "seen", then "born") */
-function fillPet(P){ playOf(P); if(!num(P.lastMathAt)) P.lastMathAt=num(P.seen) ? P.seen : num(P.born) ? P.born : null; return P; }
+function fillPet(P){ playOf(P); if(!num(P.lastMathAt)) P.lastMathAt=num(P.seen) ? P.seen : num(P.born) ? P.born : null; fillSets(P); return P; }
+/* older saves: the fitted sets (unknown ids dropped), the set worn (only an unlocked one), and the count of finished Tests.
+   testsDone is filled from the Test ids kept (at most 40) or the topics with a Test, and is never lowered. */
+function fillSets(P){
+  var have=Array.isArray(P.sets) ? P.sets : [], out=[];
+  for(var i=0;i<have.length;i++){ if(setOf(have[i]) && out.indexOf(have[i])<0) out.push(have[i]); }
+  P.sets=out;
+  if(P.setWear==null || out.indexOf(P.setWear)<0) P.setWear=null;
+  var ids=Array.isArray(P.testIds) ? P.testIds.length : 0, tps=P.tests && typeof P.tests==="object" ? Object.keys(P.tests).length : 0;
+  var td=typeof P.testsDone==="number" && isFinite(P.testsDone) && P.testsDone>0 ? Math.floor(P.testsDone) : 0;
+  P.testsDone=Math.max(td, ids, tps); }
 
 /* ---- the guess rule: a value actually entered, at least MIN_GUESS_MS after the question appeared, not blank,
    not the same value as the two before it (no button-mashing one number) ---- */
@@ -756,7 +789,7 @@ function trim(P){ var ks=Object.keys(P.items); if(ks.length<=CFG.MAX_ITEMS) retu
   ks.sort(function(a,b){ return (P.items[a].last||0)-(P.items[b].last||0); });
   for(var i=0;i<ks.length-CFG.MAX_ITEMS;i++) delete P.items[ks[i]]; }
 function testDone(P, game, id){ if(id && P.testIds.indexOf(id)>=0) return false; if(id){ P.testIds.push(id); if(P.testIds.length>40) P.testIds.shift(); }
-  var tp=CFG.TOPIC_OF[game]; if(tp) P.tests[tp]=1; P.games[game]=1; if(tp) P.topics[tp]=1; return true; }
+  var tp=CFG.TOPIC_OF[game]; if(tp) P.tests[tp]=1; P.games[game]=1; if(tp) P.topics[tp]=1; P.testsDone=(P.testsDone|0)+1; return true; }
 
 /* ---- milestones (no decay, no going back) ---- */
 function topicStat(P, tp){ var n=0, days={};
@@ -785,9 +818,11 @@ function advance(P, now){
     if(Object.keys(P.tests).length>=1) unlock(P,"glasses-gold");
     if(P.spaced>=1 || Object.keys(P.topics).length>=3) unlock(P,"backpack-explorer");
     if(stage==="grown"||queued("grown")) unlock(P,"bow-pink");
+    CFG.SETS.forEach(function(S){ var sets=P.sets||(P.sets=[]);
+      if(sets.indexOf(S.id)<0 && !P.queue.some(function(q){ return q.t==="set" && q.id===S.id; }) && setProgress(P, S.id).ready) P.queue.push({t:"set", id:S.id}); });
   }
-  // keep the order calm and sensible: hatch, growth, family, then gifts
-  var rank={hatch:0, child:1, grown:2, family:3, gift:4};
+  // keep the order calm and sensible: hatch, growth, family, fitted sets, then gifts
+  var rank={hatch:0, child:1, grown:2, family:3, set:4, gift:5};
   P.queue.sort(function(a,b){ return rank[a.t]-rank[b.t]; });
   return P.queue.length-before;
 }
@@ -799,7 +834,8 @@ function nextCeremony(P){
   else if(q.t==="child"){ if(P.stage!=="baby") return nextCeremony(P); P.stage="child"; }
   else if(q.t==="grown"){ if(P.stage!=="child") return nextCeremony(P); P.stage="grown"; P.branch=q.form; if(P.family.indexOf(q.form)<0) P.family.push(q.form); }
   else if(q.t==="family"){ if(P.family.indexOf(q.form)>=0) return nextCeremony(P); P.family.push(q.form); }
-  else if(q.t==="gift"){ if(P.outfits.indexOf(q.id)>=0) return nextCeremony(P); P.outfits.push(q.id); if(!P.wear) P.wear=q.id; }
+  else if(q.t==="set"){ if(!setOf(q.id) || (P.sets||[]).indexOf(q.id)>=0) return nextCeremony(P); if(!Array.isArray(P.sets)) P.sets=[]; P.sets.push(q.id); wearSet(P, q.id); }
+  else if(q.t==="gift"){ if(P.outfits.indexOf(q.id)>=0) return nextCeremony(P); P.outfits.push(q.id); if(!P.wear && !P.setWear) P.wear=q.id; } // a worn set stays on
   return q;
 }
 /* hatching is shown before anything else, even if a gift was queued in the same run */
@@ -845,7 +881,31 @@ function stepsText(G){
   var to=G.to==="family" ? "Next friend for the "+CFG.BOOK : CFG.STAGES[G.from]+" → "+CFG.STAGES[G.to];
   if(G.from==="egg") return G.ready ? "Your egg is ready to hatch after your next maths." : "Finish a Lesson to hatch your egg.";
   return to+": "+(G.ready ? "all steps done, it happens after your next maths." : G.done+" of "+G.total+" steps"); }
-function collection(P){ var q=playOf(P); return {outfits:(P.outfits||[]).length, outfitsAll:CFG.OUTFITS.length, gear:q.gear.length, gearAll:CFG.GEAR.length, stickers:q.stickers.length, stickersAll:CFG.STICKERS.length}; }
+function collection(P){ var q=playOf(P); return {outfits:(P.outfits||[]).length, outfitsAll:CFG.OUTFITS.length, gear:q.gear.length, gearAll:CFG.GEAR.length, stickers:q.stickers.length, stickersAll:CFG.STICKERS.length,
+  sets:(P.sets||[]).length, setsAll:CFG.SETS.length}; }
+/* ---- fitted sets: honest progress from the same counters advance() uses (finished Lessons, fixed "Not yet"s, finished Tests) ---- */
+var SET_PART={lessons:["Lesson","Lessons"], tests:["Test","Tests"], fixes:["fix","fixes"]};
+function setOf(id){ for(var i=0;i<CFG.SETS.length;i++) if(CFG.SETS[i].id===id) return CFG.SETS[i]; return null; }
+function setHave(P, k){ var v=k==="lessons" ? P.lessons : k==="fixes" ? P.fixes : k==="tests" ? P.testsDone : 0; return typeof v==="number" && isFinite(v) && v>0 ? Math.floor(v) : 0; }
+function setProgress(P, id){ var S=setOf(id); if(!S) return null;
+  var parts=Object.keys(S.need).map(function(k){ return {k:k, have:Math.min(setHave(P,k), S.need[k]), need:S.need[k]}; });
+  var met=parts.every(function(p){ return p.have>=p.need; }), done=(P.sets||[]).indexOf(id)>=0;
+  return {id:id, done:done, parts:parts, ready:met && !done}; }
+function setText(G){ if(!G) return ""; if(G.done) return "In the "+CFG.BOOK+".";
+  if(G.ready) return "Ready! It arrives after your next maths.";
+  return G.parts.map(function(p){ return p.have+" of "+p.need+" "+SET_PART[p.k][p.need===1?0:1]; }).join(" \u00b7 "); }
+function setHow(id){ var S=setOf(id); if(!S) return "";
+  var bits=Object.keys(S.need).map(function(k){ var n=S.need[k];
+    return k==="fixes" ? n+" fixed \u201cNot yet\u201d"+(n===1?"":"s") : n+" "+SET_PART[k][n===1?0:1]; });
+  return "For "+(bits.length>1 ? bits.slice(0,-1).join(", ")+" and "+bits[bits.length-1] : bits[0]); }
+function setForm(P){ return P.stage==="baby" ? "baby" : P.stage==="child" ? "child" : P.stage==="grown" ? (P.branch||"sumi") : null; }
+function setArt(P, id){ if(!P || !setOf(id)) return null; var f=setForm(P); return f ? "fit-"+id+"-"+f : null; }
+function setWorn(P){ return P && P.stage!=="egg" && P.setWear && setOf(P.setWear) && (P.sets||[]).indexOf(P.setWear)>=0 ? P.setWear : null; }
+/* one look at a time: a set, or the base art with an outfit and/or gear. Only an unlocked set can be worn; null takes it off. */
+function wearSet(P, id){ if(id==null){ P.setWear=null; return true; }
+  if(!setOf(id) || (P.sets||[]).indexOf(id)<0) return false;
+  P.setWear=id; P.wear=null; playOf(P).wear=null; return true; }
+function wearNone(P){ P.wear=null; playOf(P).wear=null; P.setWear=null; }
 function budgetSec(mathSec, ceremony){ var b=Math.round(CFG.BUDGET*(mathSec||0)); b=Math.max(CFG.MIN_S, Math.min(CFG.MAX_S, b));
   return ceremony && (ceremony.t==="hatch"||ceremony.t==="grown"||ceremony.t==="child") ? CFG.MAX_S : b; }
 
@@ -868,6 +928,7 @@ function ceremonyLine(q, P){
   if(q.t==="grown") return nm+" grew up into "+CFG.FORMS[q.form].name+"!";
   if(q.t==="family") return CFG.FORMS[q.form].name+" joined the "+CFG.BOOK+"!";
   if(q.t==="gift"){ var o=outfit(q.id); return "A gift: the "+o.label.toLowerCase()+", "+o.how+"."; }
+  if(q.t==="set"){ var S=setOf(q.id); if(!S) return ""; return (/^[AEIOU]/.test(S.tier)?"An ":"A ")+S.tier+" set: the "+S.label+"! It fits "+(P.name || "your "+CFG.FAMILY.replace(/s$/,""))+" just right."; }
   return "";
 }
 function outfit(id){ for(var i=0;i<CFG.OUTFITS.length;i++) if(CFG.OUTFITS[i].id===id) return CFG.OUTFITS[i]; return null; }
@@ -921,9 +982,9 @@ function noteSkip(P, now){ playWeek(P, now).skipped++; }
 function gearOf(id){ for(var i=0;i<CFG.GEAR.length;i++) if(CFG.GEAR[i].id===id) return CFG.GEAR[i]; return null; }
 function stickerOf(id){ for(var i=0;i<CFG.STICKERS.length;i++) if(CFG.STICKERS[i].id===id) return CFG.STICKERS[i]; return null; }
 /* wearing: a growth outfit and a gear piece can be worn together unless they sit on the same spot; then the last chosen wins */
-function wearOutfit(P, id){ var q=playOf(P); P.wear=id||null; var g=gearOf(q.wear);
+function wearOutfit(P, id){ var q=playOf(P); P.wear=id||null; var g=gearOf(q.wear); if(id) P.setWear=null;
   if(id && g && g.spot===CFG.OUTFIT_SPOT[id]) q.wear=null; }
-function wearGear(P, id){ var q=playOf(P), g=gearOf(id); q.wear=g?id:null;
+function wearGear(P, id){ var q=playOf(P), g=gearOf(id); q.wear=g?id:null; if(g) P.setWear=null;
   if(g && P.wear && CFG.OUTFIT_SPOT[P.wear]===g.spot) P.wear=null; }
 
 /* ---- a round ---- */
@@ -956,7 +1017,7 @@ function finishRound(P, R, now, lesson){
   var q=playOf(P), W=playWeek(P, now);
   W.played++; W.attempts+=R.attempts; if(R.firstRight) W.firstRight++;
   W.lessonItems+=Math.max(0, lesson.items|0); W.lessonFirstRight+=Math.max(0, lesson.firstRight|0);
-  for(var i=0;i<CFG.GEAR.length;i++){ var g=CFG.GEAR[i].id; if(q.gear.indexOf(g)<0){ q.gear.push(g); wearGear(P, g); return {gear:g}; } }
+  for(var i=0;i<CFG.GEAR.length;i++){ var g=CFG.GEAR[i].id; if(q.gear.indexOf(g)<0){ q.gear.push(g); if(!P.setWear) wearGear(P, g); return {gear:g}; } } // a worn set stays on
   for(var k=0;k<CFG.STICKERS.length;k++){ var s=CFG.STICKERS[k].id; if(q.stickers.indexOf(s)<0){ q.stickers.push(s); return {sticker:s}; } }
   return {}; }
 function playRates(W){ W=W||{}; return {played:W.offered ? Math.round(100*W.played/W.offered) : null,
@@ -1053,7 +1114,8 @@ return {CFG:CFG, DAY:DAY, ymd:ymd, weekStart:weekStart, clean:clean, cleanName:c
   growthSteps:growthSteps, stepsText:stepsText, collection:collection, fillPet:fillPet, budgetSec:budgetSec, praise:praise, ceremonyLine:ceremonyLine, outfit:outfit,
   week:week, noteSession:noteSession, notePetTime:notePetTime, noteOpen:noteOpen, rate:rate,
   playOf:playOf, playWeek:playWeek, canOffer:canOffer, noteOffer:noteOffer, noteSkip:noteSkip, makeRound:makeRound, roundGuess:roundGuess, finishRound:finishRound,
-  playRates:playRates, gearOf:gearOf, stickerOf:stickerOf, wearOutfit:wearOutfit, wearGear:wearGear, modelLabels:labels, templates:TEMPLATES, itemKey:function(p){ return hash(stableKey(p)); }};
+  playRates:playRates, gearOf:gearOf, stickerOf:stickerOf, wearOutfit:wearOutfit, wearGear:wearGear,
+  setOf:setOf, setProgress:setProgress, setText:setText, setHow:setHow, setArt:setArt, setWorn:setWorn, wearSet:wearSet, wearNone:wearNone, modelLabels:labels, templates:TEMPLATES, itemKey:function(p){ return hash(stableKey(p)); }};
 });
 
 /* Pet pilot UI: the end-of-session moment and the Curling Book. Text bubbles only (no speech, no sound), no clock on
@@ -1136,7 +1198,18 @@ function art(P, pose){
   if(pose==="cheer") return {file:"cheer-"+P.colour, a:"cheer"};
   return {file:"baby-"+P.colour, a:"baby"};
 }
-function figure(base, P, pose, wear, gear){
+/* figure(base, P, pose, wear, gear, setId): a worn fitted set (or an explicit setId) is ONE picture of the pet in the set,
+   drawn instead of the base art, with nothing placed on it. An explicit wear/gear override (a preview) shows the base art. */
+function setFigure(base, P, pose, id){
+  var file=C.setArt(P, id), f=el("div", null, "petfig petfig-set petfig-"+(P.stage==="grown" ? (P.branch||"sumi") : P.stage)+(pose==="sleep"?" petasleep":""));
+  f.setAttribute("data-art", file); f.setAttribute("data-set", id);
+  var img=el("img", null, "petimg"); img.src=base+file+".webp"; img.alt=""; img.draggable=false; f.appendChild(img);
+  if(pose==="sleep") f.appendChild(el("span","💤","petzz"));
+  return f;
+}
+function figure(base, P, pose, wear, gear, setId){
+  var sid=setId!==undefined ? setId : (wear===undefined && gear===undefined ? C.setWorn(P) : null);
+  if(sid && P.stage!=="egg" && C.setArt(P, sid)) return setFigure(base, P, pose, sid);
   var A=art(P, pose), f=el("div", null, "petfig petfig-"+A.a+(pose==="sleep"?" petasleep":"")); f.setAttribute("data-art", A.file);
   var img=el("img", null, "petimg"); img.src=base+A.file+".webp"; img.alt=""; img.draggable=false; f.appendChild(img);
   var w=wear===undefined?P.wear:wear, an=ANCH[A.a];
@@ -1155,6 +1228,8 @@ function figure(base, P, pose, wear, gear){
   return f;
 }
 function displayName(P){ return P.name || ("Your "+CFG.FAMILY.replace(/s$/,"")); }
+/* the rarity pill: Rare (blue), Epic (purple), Legendary (gold) */
+function setPill(id, cls, elId){ var S=C.setOf(id), p=el("span", S?S.tier:"", "petsetpill petset-"+id+(cls?" "+cls:"")); if(elId) p.id=elId; p.setAttribute("data-set", id); return p; }
 
 /* ---- the Curling Book: the family (grown-up forms) + the outfits she has. Silhouettes for what is still to come. ---- */
 function book(base, P, onBack){
@@ -1173,6 +1248,13 @@ function book(base, P, onBack){
     var im=el("img"); im.src=base+"acc-"+o.id+".webp"; im.alt=have?o.label:"Not found yet"; c.appendChild(im);
     c.appendChild(el("b", have?o.label:"?")); c.appendChild(el("span", o.how.replace(/^for /,"For "), "petsmall")); out.appendChild(c); });
   w.appendChild(out);
+  w.appendChild(el("h3", "Fitted Sets"));
+  var sr=el("div", null, "petbookrow"); sr.id="petBookSets";
+  CFG.SETS.forEach(function(S){ var have=(P.sets||[]).indexOf(S.id)>=0, c=el("div", null, "petslot petslot-set"+(have?"":" petslot-locked")); c.setAttribute("data-set", S.id);
+    c.appendChild(setPill(S.id));
+    var im=el("img"); im.src=base+(C.setArt(P, S.id) || "fit-"+S.id+"-baby")+".webp"; im.alt=have?S.label:"Not found yet"; c.appendChild(im);
+    c.appendChild(el("b", have?S.label:"?")); c.appendChild(el("span", C.setHow(S.id), "petsmall")); sr.appendChild(c); });
+  w.appendChild(sr);
   var q=C.playOf(P);
   if(q.gear.length || q.stickers.length){
     w.appendChild(el("h3", "Bonus gear"));
@@ -1213,7 +1295,7 @@ function moment(o){
   var closeAt=setTimeout(function(){ bye(true); }, budget), closed=false, shownCer=false, play=null, R=null;
   function persist(){ o.save(s); }
   function head(){ stg.textContent=CFG.STAGES[P.stage]; nm.textContent=P.stage==="egg"?"":displayName(P); }
-  function show(pose, wear){ stage.innerHTML=""; stage.appendChild(figure(base, P, pose, wear)); head(); }
+  function show(pose, wear, setId){ stage.innerHTML=""; stage.appendChild(figure(base, P, pose, wear, undefined, setId)); head(); }
   function line(t){ say.textContent=t; }
   function actions(list){ acts.innerHTML=""; list.forEach(function(b){ acts.appendChild(b); }); }
   function bye(auto){ if(closed) return; closed=true; clearTimeout(closeAt);
@@ -1232,7 +1314,7 @@ function moment(o){
   function celebrate(pre){ show(P.stage==="baby"?"cheer":null); line((pre?pre+" ":"")+C.praise(o.sum)); stage.firstChild.classList.add("pethop");
     var c=P.queue.length ? nextStep() : null;
     if(c) actions([c, byeBtn()]); else after(); }
-  function nextStep(){ var q=P.queue[0]; var label=q.t==="gift"?"Open the gift":q.t==="family"?"Someone new!":"What's happening?";
+  function nextStep(){ var q=P.queue[0]; var label=q.t==="gift"?"Open the gift":q.t==="family"?"Someone new!":q.t==="set"?"A special set!":"What's happening?";
     var b=btn(label, "petNext"); b.onclick=ceremony; return b; }
   // 3) one ceremony (hatch, growth, family member or gift)
   function ceremony(){ shownCer=true;
@@ -1242,7 +1324,11 @@ function moment(o){
     var q=C.nextCeremony(P); persist(); if(!q){ after(); return; }
     if(q.t==="child"||q.t==="grown"){ show(null); line(C.ceremonyLine(q,P)); stage.firstChild.classList.add("petgrow"); actions([bookBtn(function(){ after(); }), contBtn()]); return; }
     if(q.t==="family"){ line(C.ceremonyLine(q,P)); actions([bookBtn(function(){ after(); }), contBtn()]); return; }
-    if(q.t==="gift"){ line(C.ceremonyLine(q,P)); C.wearOutfit(P, q.id); persist(); show(null); actions([contBtn()]); return; }
+    if(q.t==="set"){ show(null, undefined, q.id); stage.firstChild.classList.add("petgrow"); stage.appendChild(setPill(q.id, "petsetbadge", "petSetBadge"));
+      line(C.ceremonyLine(q,P)); actions([bookBtn(function(){ after(); }), contBtn()]); return; }
+    if(q.t==="gift"){ line(C.ceremonyLine(q,P));
+      if(C.setWorn(P)){ show(null, q.id); actions([contBtn()]); return; } // a set is worn: show the gift once, the set stays on
+      C.wearOutfit(P, q.id); persist(); show(null); actions([contBtn()]); return; }
   }
   function contBtn(){ var b=btn("OK", "petOk"); b.onclick=after; return b; }
   /* ---- "Guess the bar": one play choice, one round, bonus gear. Only after a finished Lesson (o.play), at most once
@@ -1322,13 +1408,17 @@ function moment(o){
   function dress(){
     show(null);
     var gear=C.playOf(P).gear;
-    if(P.stage==="egg" || (!P.outfits.length && !gear.length)){ actions([bookBtn(function(){ dress(); }), byeBtn()]); return; }
+    var sets=P.sets||[];
+    if(P.stage==="egg" || (!P.outfits.length && !gear.length && !sets.length)){ actions([bookBtn(function(){ dress(); }), byeBtn()]); return; }
     var row=el("div", null, "petoutfits"); row.id="petOutfits";
-    var none=btn("No outfit", "petWear-none", "petbtn petquiet petwear"); none.onclick=function(){ P.wear=null; C.playOf(P).wear=null; persist(); show(null); finishDress(); };
+    var none=btn("No outfit", "petWear-none", "petbtn petquiet petwear"); none.onclick=function(){ C.wearNone(P); persist(); show(null); finishDress(); };
     P.outfits.forEach(function(id){ var O=C.outfit(id), b=btn(O.label, "petWear-"+id, "petbtn petwear"); b.setAttribute("aria-pressed", String(P.wear===id));
       b.onclick=function(){ C.wearOutfit(P, id); persist(); show(null); finishDress(); }; row.appendChild(b); });
     gear.forEach(function(id){ var G=C.gearOf(id); if(!G) return; var b=btn(G.label, "petWear-"+id, "petbtn petwear petweargear"); b.setAttribute("aria-pressed", String(C.playOf(P).wear===id));
       b.onclick=function(){ C.wearGear(P, id); persist(); show(null); finishDress(); }; row.appendChild(b); });
+    sets.forEach(function(id){ var S=C.setOf(id); if(!S) return; var b=btn(null, "petWear-set-"+id, "petbtn petwear petwearset"); b.setAttribute("aria-pressed", String(P.setWear===id));
+      b.appendChild(setPill(id)); b.appendChild(document.createTextNode(" "+S.label));
+      b.onclick=function(){ C.wearSet(P, id); persist(); show(null); finishDress(); }; row.appendChild(b); });
     row.appendChild(none);
     function finishDress(){ line("Looking good!"); actions([bookBtn(function(){ show(null); actions([byeBtn()]); }), byeBtn()]); }
     if(!say.textContent) line("Pick an outfit, if you like.");
@@ -1339,7 +1429,7 @@ function moment(o){
   if(P.stage!=="egg" && md==="asleep") wake(celebrate); else if(P.stage==="egg") { line(C.praise(o.sum)); show(); var b=nextStep(); actions(b?[b]:[byeBtn()]); } else celebrate();
   return true;
 }
-return {moment:moment, book:book, figure:figure, drawModel:drawModel, gearSvg:gearSvg, isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(); },
+return {moment:moment, book:book, figure:figure, setPill:setPill, drawModel:drawModel, gearSvg:gearSvg, isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(); },
   round:function(){ return open && open.round ? open.round() : null; }}; // round(): read-only look for the tests
 })();
 
