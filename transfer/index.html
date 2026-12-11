@@ -220,9 +220,9 @@ a.revlesson{display:inline-block;margin:8px 0;font-weight:700;color:#4b3fd6}
    Times are Singapore (+08:00). */
 var MathReview=(function(){
 "use strict";
-var GAMES=["transfer","move-until","times-as-many","packed-left","total-difference","boxes-needed","more-or-fewer","time-line","money-steps","area-perimeter","mass-volume"];
-var TITLES={"transfer":"Moving Between Groups","move-until":"Move Until…","times-as-many":"Times as Many","packed-left":"Packed with Some Left","total-difference":"Total and Difference","boxes-needed":"Boxes Needed?","more-or-fewer":"More, Fewer, Altogether","time-line":"Time Jumps","money-steps":"Money Steps","area-perimeter":"Inside and Around","mass-volume":"Mass and Volume","times-tables":"Times Tables 6, 7, 8"};
-var TOPICS=[{id:"add-subtract",name:"Whole numbers: adding and taking away",games:["transfer","total-difference","more-or-fewer"]},{id:"multiply-divide",name:"Multiplication and division",games:["times-as-many","move-until","packed-left","boxes-needed","times-tables"]},{id:"money",name:"Money",games:["money-steps"]},{id:"length-mass-volume",name:"Length, mass and volume",games:["mass-volume"]},{id:"time",name:"Time",games:["time-line"]},{id:"area-perimeter",name:"Area and perimeter",games:["area-perimeter"]}];
+var GAMES=["transfer","move-until","times-as-many","packed-left","total-difference","boxes-needed","more-or-fewer","time-line","money-steps","area-perimeter","mass-volume","fractions-compare"];
+var TITLES={"transfer":"Moving Between Groups","move-until":"Move Until…","times-as-many":"Times as Many","packed-left":"Packed with Some Left","total-difference":"Total and Difference","boxes-needed":"Boxes Needed?","more-or-fewer":"More, Fewer, Altogether","time-line":"Time Jumps","money-steps":"Money Steps","area-perimeter":"Inside and Around","mass-volume":"Mass and Volume","fractions-compare":"Comparing Fractions","times-tables":"Times Tables 6, 7, 8"};
+var TOPICS=[{id:"add-subtract",name:"Whole numbers: adding and taking away",games:["transfer","total-difference","more-or-fewer"]},{id:"multiply-divide",name:"Multiplication and division",games:["times-as-many","move-until","packed-left","boxes-needed","times-tables"]},{id:"fractions",name:"Fractions",games:["fractions-compare"]},{id:"money",name:"Money",games:["money-steps"]},{id:"length-mass-volume",name:"Length, mass and volume",games:["mass-volume"]},{id:"time",name:"Time",games:["time-line"]},{id:"area-perimeter",name:"Area and perimeter",games:["area-perimeter"]}];
 var RKEY="mathgames.review.v1", HKEY="mathgames.history.v1", PKEY="mathgames.player", REW="mathgames.rewards.v1", TKEY="mathgames.tables.v1";
 var ISO=/^(\d{4})-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00$/;
 var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -637,7 +637,8 @@ var CFG={
   COLOURS:[["mint","Mint"],["sky","Sky"],["lilac","Lilac"],["peach","Peach"],["butter","Butter"],["rose","Rose"]],
   TOPIC_OF:{"transfer":"add","total-difference":"add","more-or-fewer":"add","money-steps":"add",
     "times-as-many":"mul","move-until":"mul","packed-left":"mul","boxes-needed":"mul","times-tables":"mul",
-    "time-line":"meas","area-perimeter":"meas","mass-volume":"meas"},
+    "time-line":"meas","area-perimeter":"meas","mass-volume":"meas",
+    "fractions-compare":"mul"},  // fractions sit with the "Times and sharing" family (equal parts = sharing equally)
   TOPICS:{add:{label:"Adding and taking away", form:"sumi"}, mul:{label:"Times and sharing", form:"tiko"}, meas:{label:"Measures and shapes", form:"meri"}},
   FORMS:{sumi:{name:"Sumi", topic:"add"}, tiko:{name:"Tiko", topic:"mul"}, meri:{name:"Meri", topic:"meas"}},
   STAGES:{egg:"Egg", baby:"Baby", child:"Child", grown:"Grown-up"},
@@ -947,7 +948,7 @@ function finishRound(P, R, now, lesson){
 function playRates(W){ W=W||{}; return {played:W.offered ? Math.round(100*W.played/W.offered) : null,
   game:W.played ? Math.round(100*W.firstRight/W.played) : null, lesson:W.lessonItems ? Math.round(100*W.lessonFirstRight/W.lessonItems) : null}; }
 
-/* ---- 11 bar templates, one per lesson game. Small numbers in the style of each lesson. models[0] is the match.
+/* ---- 12 bar templates, one per lesson game. Small numbers in the style of each lesson. models[0] is the match.
    A model: {rows:[{name, segs:[{u, k, lab}]}], side} (bars), {grid:{w,h,mode,lw,lh}} (rectangles) or {line:{u, marks}} (time).
    Kinds: main, b (second colour), unit, extra, gain, hole (taken away), left (left over), part (a part-filled box). ---- */
 function seg(u, k, lab){ var s={u:u, k:k||"main"}; if(lab!=null) s.lab=lab; return s; }
@@ -1029,7 +1030,18 @@ var TEMPLATES={
     return {story:"A rectangle is "+w+" cm long and "+h+" cm wide.", ask:area?"Which picture shows its area?":"Which picture shows its perimeter?",
       pointer:area?"Area is the squares inside. Look at the squares.":"Perimeter is the way all around the edge.",
       praise:area?"You looked at the squares inside.":"You followed the edge all the way around.",
-      answers:[w*h, 2*(w+h)], models:area?[g(w,h,"area"), g(w,h,"perim"), g(w+1,h,"area")]:[g(w,h,"perim"), g(w,h,"area"), g(w,h,"half")]}; }
+      answers:[w*h, 2*(w+h)], models:area?[g(w,h,"area"), g(w,h,"perim"), g(w+1,h,"area")]:[g(w,h,"perim"), g(w,h,"area"), g(w,h,"half")]}; },
+  "fractions-compare":function(r){ // two fractions of the SAME whole: equal-length bars, each cut into equal parts and shaded
+    var PAIRS=[[[3,4],[2,3]],[[3,4],[5,8]],[[2,3],[5,6]],[[3,5],[7,10]],[[1,2],[5,8]],[[5,6],[3,4]],[[1,2],[2,3]],[[3,8],[1,4]]];
+    var q=PAIRS[r(0,PAIRS.length-1)], a=q[0], b=q[1], g=function(x,y){ return y?g(y,x%y):x; }, D=a[1]*b[1]/g(a[1],b[1]);
+    var bar=function(f,k,len){ var u=len/f[1], s=units(f[0],u,null,k); s.push(seg((f[1]-f[0])*u,"extra")); return s; }; // the part not shaded: the rest of the same whole
+    var A=a[0]+"/"+a[1], B=b[0]+"/"+b[1];
+    return {story:"Two strips of paper are the same length. "+A+" of the first strip is coloured and "+B+" of the second strip is coloured.", ask:"Which bars show "+A+" and "+B+" of the same whole?",
+      pointer:"Both strips are the same whole, so the bars are the same length. Then look at which part is shaded on each bar.", praise:"You kept the wholes the same length and shaded equal parts.",
+      answers:[], models:[
+        {rows:[{name:A, segs:bar(a,"unit",D)}, {name:B, segs:bar(b,"ub",D)}]},
+        {rows:[{name:A, segs:bar(a,"unit",a[1])}, {name:B, segs:bar(b,"ub",b[1])}]},
+        {rows:[{name:A, segs:bar(b,"unit",D)}, {name:B, segs:bar(a,"ub",D)}]}]}; } // the answer is a picture: no label is a hidden number
 };
 CFG.BAR_GAMES=Object.keys(TEMPLATES);
 return {CFG:CFG, DAY:DAY, ymd:ymd, weekStart:weekStart, clean:clean, cleanName:cleanName, freshStore:freshStore, normal:normal, pet:pet,
@@ -1508,10 +1520,12 @@ html.ckopen, html.ckopen body{overflow:hidden}
 #ckNote{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:65;background:#fff7d6;color:#5a3d00;border-radius:999px;padding:8px 18px;font:600 17px system-ui,-apple-system,sans-serif;box-shadow:0 3px 10px #0002;pointer-events:none}
 .ckhead .ckpts{font-size:14px;font-weight:600;color:#7a6a3a;background:#fbf6e6;padding:3px 10px}
 #ckOverlay .ckpad .sepkey{font-weight:800;color:#4b3fd6}
+#ckOverlay .ckpad .fkey{font-size:32px;font-weight:900;color:#4b3fd6}
+#ckOverlay .ckbox .frac{font-size:.8em}
 </style>
 <script>
 var CHECKUP_GAME = "transfer", CHECKUP_TITLE = "Moving Between Groups";
-var CHECKUP_MASTERY = {"transfer": "You can now solve moving-between-groups problems: when some move from one group to the other, both bars change.", "move-until": "You can now solve move-until problems: how many to give so two people have the same, or one has twice as many.", "times-as-many": "You can now solve times-as-many problems: find 1 unit first, then the bigger group or the total.", "packed-left": "You can now solve packed-with-some-left problems: equal groups, plus the ones left over.", "total-difference": "You can now solve total-and-difference problems: take away the difference first, then share by 2.", "boxes-needed": "You can now solve boxes-needed problems: you can tell when the ones left over need one more box.", "more-or-fewer": "You can now solve more, fewer and altogether problems: find the missing bar, then put both bars together.", "time-line": "You can now solve time problems: jump to the o'clock time to find a start time, an end time or how long.", "money-steps": "You can now solve money problems with steps: find the money spent first, then the change.", "area-perimeter": "You can now solve area and perimeter problems for rectangles and squares.", "mass-volume": "You can now solve capacity and mass problems: change ℓ into mℓ (or kg into g), and check your answer by working backwards."};
+var CHECKUP_MASTERY = {"transfer": "You can now solve moving-between-groups problems: when some move from one group to the other, both bars change.", "move-until": "You can now solve move-until problems: how many to give so two people have the same, or one has twice as many.", "times-as-many": "You can now solve times-as-many problems: find 1 unit first, then the bigger group or the total.", "packed-left": "You can now solve packed-with-some-left problems: equal groups, plus the ones left over.", "total-difference": "You can now solve total-and-difference problems: take away the difference first, then share by 2.", "boxes-needed": "You can now solve boxes-needed problems: you can tell when the ones left over need one more box.", "more-or-fewer": "You can now solve more, fewer and altogether problems: find the missing bar, then put both bars together.", "time-line": "You can now solve time problems: jump to the o'clock time to find a start time, an end time or how long.", "money-steps": "You can now solve money problems with steps: find the money spent first, then the change.", "area-perimeter": "You can now solve area and perimeter problems for rectangles and squares.", "mass-volume": "You can now solve capacity and mass problems: change ℓ into mℓ (or kg into g), and check your answer by working backwards.", "fractions-compare": "You can now compare fractions: make equal parts with the same denominator, then compare."};
 var CHECKUP_CLIPS = {"All three right on the first try earns this game's badge.": "../audio-shared/luna-a56ad4bc803bd7d1598c.mp3", "All three were right on the first try. This badge is yours.": "../audio-shared/luna-b9e0d2385b6fdfd49ff1.mp3", "Both children change: one gives and one gets. Find both numbers after the move.": "../audio-shared/luna-a1fcc43b0be05fe331f1.mp3", "Box A gives some away, so its bar gets shorter. Is the gap bigger or smaller now?": "../audio-shared/luna-78d8a847af1bab97c2fd.mp3", "Choose the unit too.": "../audio-shared/luna-e0f87138b663113269c4.mp3", "Go back to the lesson to see this step again. Then come back to your test.": "../audio-shared/luna-d243230ec73c6036a189.mp3", "Here is a new one like it, with new numbers.": "../audio-shared/luna-ee8d78dbbd600f4a8732.mp3", "Here is the worked solution. Read why each line is there.": "../audio-shared/luna-18bc8eb7c465099be4e4.mp3", "Moving takes some away from Box A AND gives them to Box B. The gap changes on both sides.": "../audio-shared/luna-b31f44e59659c523cd33.mp3", "Not yet.": "../audio-shared/luna-46438371960f0974b3c1.mp3", "Read the question again, then check your working one line at a time. What does the question ask for?": "../audio-shared/luna-1e0641e53b60a409f7b1.mp3", "Test yourself. Three questions, like in your exam.": "../audio-shared/luna-e191ad6df1b5c914b2ba.mp3", "That is how many each tray had at FIRST. The question asks about Tray A in the END.": "../audio-shared/luna-f9bde3dd47e0bbd0142b.mp3", "That is how many one child has in the end. The question asks how many MORE.": "../audio-shared/luna-467c14d5d30d2f933c4c.mp3", "That is the gap in the end. The question asks how many cookies are on Tray A.": "../audio-shared/luna-90b1c3e6640111a76323.mp3", "That was the gap BEFORE the move. Find how many each has after the move.": "../audio-shared/luna-7a9f9b1e2af780990f0c.mp3", "The gap does change when some are moved. Watch what happens to both bars.": "../audio-shared/luna-52781df1421c3bacd8f1.mp3", "Tray B GOT the cookies, so to go back to the start, take them away from Tray B.": "../audio-shared/luna-e69c0bdaa859c17c6b12.mp3", "Type the time with the minutes last, like 4 1 5 for 4:15. Then choose am or pm.": "../audio-shared/luna-3c6e60c989a4d339fdaa.mp3", "Type your answer on the number pad.": "../audio-shared/luna-fd60e3511af6a13d9e9c.mp3", "Welcome back to your test.": "../audio-shared/luna-77458fcf31dd84c283f5.mp3", "Write the cents with two digits, like this: 4 dollars 50 cents is 4.50.": "../audio-shared/luna-78afde4392ecccc0e0ce.mp3", "Write your working and draw the model on your paper. Then type your answer.": "../audio-shared/luna-6a25eab3ed260e0429e1.mp3", "Yes, that's right this time. Check your paper against the worked solution.": "../audio-shared/luna-a742319dfb746f0c24b7.mp3", "Yes, that's right. Now check your paper against the worked solution.": "../audio-shared/luna-06fc12c7b957de6d0408.mp3", "You can now solve moving-between-groups problems: when some move from one group to the other, both bars change.": "../audio-shared/luna-84c86b741a92aacee359.mp3", "You finished the check-up. Every question is done.": "../audio-shared/luna-a3dfa006dbc9408c8008.mp3"};
 /* Check-up ("Test yourself") question-bank helpers. Shared by every game's bank file.
    Original stories and numbers only (modelled on the TYPE of free P3 sample-paper questions; no exam text). */
@@ -1529,7 +1543,24 @@ var CK = (function(){
   // the answer as it is written on the answer line
   // grams or millilitres -> "1 kg 66 g" / "1 \u2113 775 m\u2113" (two-unit answers, P3 exam style)
   function two(v,big,small){ var L=Math.floor(v/1000), r=v%1000; return (L?L+" "+big:"")+(L&&r?" ":"")+(r||!L?r+" "+small:""); }
-  function ansText(p){ return p.type==="two" ? two(p.answer,p.big,p.small) : p.type==="money" ? money(p.answer, /\$\d+\.\d\d/.test(p.ans)) : (p.type==="time" ? clock(p.answer) : String(p.answer)); }
+  function ansText(p){ if(p.type==="fraction") return frac.text(p.answer); return p.type==="two" ? two(p.answer,p.big,p.small) : p.type==="money" ? money(p.answer, /\$\d+\.\d\d/.test(p.ans)) : (p.type==="time" ? clock(p.answer) : String(p.answer)); }
+  // fractions (type "fraction", Comparing Fractions): written "a/b", stored as numerator*1000 + denominator, compared by
+  // value with whole numbers only (a*d = c*b). The format lines are the same words as in the game, so they share one recording.
+  var frac={
+    MSG:{noBar:"Type a fraction: the numerator, the / key, then the denominator.", noDen:"Now type the denominator after the / key.",
+      noNum:"Type the numerator first, then the / key, then the denominator.", zero:"The numerator and the denominator cannot be 0. Check your fraction.",
+      big:"In this game the numerator is smaller than the denominator. Type the numerator first, then the denominator."},
+    text:function(c){ return Math.floor(c/1000)+"/"+(c%1000); },
+    // {msg} for an entry that is not a fraction yet; else {v}: the answer when equal in value (only the exact simplest form when
+    // p.simplest), the listed wrong value it equals, or what she typed. notSimplest: equal, but not in simplest form.
+    check:function(t,p){ var M=frac.MSG, m=/^(\d*)\/(\d*)$/.exec(String(t));
+      if(!m) return {msg:M.noBar}; if(m[1]==="") return {msg:M.noNum}; if(m[2]==="") return {msg:M.noDen};
+      var n=+m[1], d=+m[2]; if(!n || !d) return {msg:M.zero}; if(n>=d) return {msg:M.big};
+      var a=[Math.floor(p.answer/1000), p.answer%1000];
+      if(n*a[1]===a[0]*d) return (p.simplest && !(n===a[0] && d===a[1])) ? {v:n*1000+d, notSimplest:true} : {v:p.answer};
+      for(var i=0;i<(p.wrongs||[]).length;i++){ var w=p.wrongs[i][0], wn=Math.floor(w/1000), wd=w%1000; if(wd>0 && n*wd===wn*d) return {v:w}; }
+      return {v:n*1000+d}; }
+  };
   // a problem may be used when its question text does not show the answer and it has a wrong value we can diagnose
   function usable(p, q){
     if(!p || !(p.answer>0) || Math.floor(p.answer)!==p.answer) return false;
@@ -1546,7 +1577,7 @@ var CK = (function(){
     var p=first?q.fixed[0]:a[Math.floor(Math.random()*a.length)];
     return JSON.parse(JSON.stringify(p));
   }
-  return {MI:MI,TI:TI,DI:DI,pl:pl,money:money,clock:clock,hm:hm,ansText:ansText,two:two,usable:usable,gen:gen};
+  return {MI:MI,TI:TI,DI:DI,pl:pl,money:money,clock:clock,hm:hm,ansText:ansText,two:two,usable:usable,gen:gen,frac:frac};
 })();
 /* Fixed, original question bank. No runtime quantity generation. */
 CHECKUP_BANK["transfer"]={
@@ -2670,6 +2701,11 @@ var SAY={
 };
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+// a fractions bank (BK.frac) shows every "a/b" stacked with the game's one formatter (window.MathFrac); every other bank: plain text
+var FR=!!BK.frac;
+function tx(s){ return (FR && window.MathFrac && MathFrac.html) ? MathFrac.html(String(s)) : esc(s); }
+function isFrac(){ return run && run.p && run.p.type==="fraction"; }
+function typedHTML(){ return (isFrac() && window.MathFrac && MathFrac.typed) ? MathFrac.typed(run.typed) : esc(showTyped()); }
 function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function jget(k,d){ try{ var v=JSON.parse(get(k)||"null"); return v==null?d:v; }catch(e){ return d; } }
@@ -2759,6 +2795,7 @@ function showTyped(){
 function parse(){
   var t=run.typed, p=run.p;
   if(t==="") return {msg:SAY.type};
+  if(p.type==="fraction") return CK.frac.check(t,p);
   if(p.type==="two"){ var w=/^(\d+)\.(\d{1,3})$/.exec(t);
     if(/^\d+$/.test(t) && +t===p.answer) return {v:-1, a:-1, b:-1, bs:"", whole:true}; // the right amount, all in the small unit: marked, with a pointer
     if(/^\d+$/.test(t)) return {msg:"The question asks for "+p.big+" and "+p.small+". Type the "+p.big+", tap the "+p.big+" key, then type the "+p.small+". 1000 "+p.small+" make 1 "+p.big+"."};
@@ -2791,6 +2828,7 @@ function check(){
   if(numberRight && !unitRight){ d = p.type==="time" ? (Q.diag.ampm||null) : (Q.unitMsg||null); }
   // two units (kg and g, \u2113 and m\u2113): the right digits split the wrong way -> point to the unit-change line
   if(!d && p.type==="two" && r.whole && Q.diag.whole) d=Q.diag.whole;
+  if(!d && r.notSimplest && Q.diag.notSimplest) d=Q.diag.notSimplest; // equal in value, but the question asks for the simplest form
   if(!d && p.type==="two" && Q.diag.split){ var A=Math.floor(p.answer/1000), Rr=p.answer%1000;
     if(r.a*100+r.b===p.answer || r.a*10+r.b===p.answer || (String(r.a)+r.bs)===String(p.answer) || (r.a===Rr && r.b===A) || (r.a===A && r.b*10===Rr) || (r.a===A && r.b===Rr*10 && r.b<1000)) d=Q.diag.split; }
   if(!d){ var v=(p.type==="time")?r.v:r.v; for(var i=0;i<p.wrongs.length;i++){ var w=p.wrongs[i]; if(w[0]===v || (p.type==="time" && w[0]%720===r.raw && !Q.diag.ampm)){ d=Q.diag[w[1]]; break; } } }
@@ -2814,7 +2852,7 @@ function head(){
 function paperQ(){
   var Q=q(), p=run.p;
   var h='<div class="ckpaper"><div class="ckqhead"><b>Question '+(run.slot+1)+' of '+QS.length+'</b>'+(run.attempt>1?' <span class="cknew">New numbers</span>':'')+'<span class="ckmarks">['+Q.marks+' marks]</span></div>';
-  h+='<p class="cktext" id="ckText"><span class="cknum">'+(run.slot+1)+'.</span> '+esc(p.text)+'</p>';
+  h+='<p class="cktext" id="ckText"><span class="cknum">'+(run.slot+1)+'.</span> '+tx(p.text)+'</p>';
   if(Q.kind==="work"){ var R=run.res[run.slot];
     h+='<div class="ckwork">✏️ Show your working clearly. Write your working and draw the model on your paper.</div>';
     // optional: ticking it earns 1 star for the working, once per question (a new try at the same question keeps the tick)
@@ -2827,21 +2865,21 @@ function ansLine(active){
   var p=run.p, ch=unitChoices();
   var pre = p.type==="money" ? '<span class="ckpre">$</span>' : '';
   var post = (!needsUnit() && p.unit) ? '<span class="ckpost">'+esc(p.unit)+'</span>' : '';
-  var h='<div class="ckans"><span class="ckanslab">Ans:</span>'+pre+'<span class="ckbox" id="ckBox">'+(esc(showTyped())||"&nbsp;")+'</span>'+post;
+  var h='<div class="ckans"><span class="ckanslab">Ans:</span>'+pre+'<span class="ckbox" id="ckBox">'+(typedHTML()||"&nbsp;")+'</span>'+post;
   if(needsUnit()) h+='<span class="ckunits" role="group" aria-label="unit">'+ch.map(function(u){ return '<button type="button" class="ckunit'+(run.unit===u?' on':'')+'" data-u="'+esc(u)+'"'+(active?'':' disabled')+'>'+esc(u)+'</button>'; }).join("")+'</span>';
   h+='</div>';
   return h;
 }
 function pad(){
-  var dot=run.p.type==="money", sep=run.p.type==="two";
+  var dot=run.p.type==="money", sep=run.p.type==="two", fr=run.p.type==="fraction";
   return '<div class="ckpad">'+[1,2,3,4,5,6,7,8,9].map(function(k){ return '<button type="button" data-ck="'+k+'">'+k+'</button>'; }).join("")+
-    (sep?'<button type="button" data-ck="." class="sepkey" aria-label="'+esc(run.p.big)+'">'+esc(run.p.big)+'</button>':dot?'<button type="button" data-ck="." aria-label="point">.</button>':'<button type="button" data-ck="clr">C</button>')+'<button type="button" data-ck="0">0</button><button type="button" data-ck="del" aria-label="delete">⌫</button></div>';
+    (fr?'<button type="button" data-ck="/" class="fkey" id="ckFrac" aria-label="fraction bar">/</button>':sep?'<button type="button" data-ck="." class="sepkey" aria-label="'+esc(run.p.big)+'">'+esc(run.p.big)+'</button>':dot?'<button type="button" data-ck="." aria-label="point">.</button>':'<button type="button" data-ck="clr">C</button>')+'<button type="button" data-ck="0">0</button><button type="button" data-ck="del" aria-label="delete">⌫</button></div>';
 }
 function solution(){
   var p=run.p, h='<div class="cksol" id="ckSol"><h3>Worked solution</h3><table class="cklines"><thead><tr><th></th><th>Working</th><th>Why this line?</th></tr></thead><tbody>';
-  p.lines.forEach(function(L,i){ h+='<tr><td class="ckln">'+(i+1)+'</td><td><div class="ckeq">'+(L[0]?esc(L[0]):'')+'</div><div class="ckst">'+esc(L[1])+'</div></td><td class="ckwhy">'+esc(L[2])+'</td></tr>'; });
-  h+='<tr class="ckansrow"><td class="ckln">Ans</td><td><div class="ckst"><b>'+esc(p.ans)+'</b></div></td><td class="ckwhy">The answer sentence uses words from the question and the unit, so the marker knows what your number means.</td></tr>';
-  h+='<tr><td class="ckln">Check</td><td><div class="ckeq">'+esc(p.check[0])+' ✓</div></td><td class="ckwhy">'+esc(p.check[1])+'</td></tr>';
+  p.lines.forEach(function(L,i){ h+='<tr><td class="ckln">'+(i+1)+'</td><td><div class="ckeq">'+(L[0]?tx(L[0]):'')+'</div><div class="ckst">'+tx(L[1])+'</div></td><td class="ckwhy">'+tx(L[2])+'</td></tr>'; });
+  h+='<tr class="ckansrow"><td class="ckln">Ans</td><td><div class="ckst"><b>'+tx(p.ans)+'</b></div></td><td class="ckwhy">The answer sentence uses words from the question and the unit, so the marker knows what your number means.</td></tr>';
+  h+='<tr><td class="ckln">Check</td><td><div class="ckeq">'+tx(p.check[0])+' ✓</div></td><td class="ckwhy">'+tx(p.check[1])+'</td></tr>';
   h+='</tbody></table></div>';
   return h;
 }
@@ -2858,16 +2896,16 @@ function draw(){
       '<ul class="ckrules"><li>⭐⭐ for each question right on the first try</li><li>⭐ for a question right on a new try</li><li>⭐ for writing your working on paper (questions 2 and 3)</li><li>+'+STAR_FINISH+' ⭐ for finishing the test</li><li>🏅 the Test badge for all 3 right on the first try</li></ul>'+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckStart">Start the test ▶</button><button type="button" class="ckbtn ghost" id="ckLater">Not now</button></div></div>';
   } else if(run.phase==="q"){
-    h+=paperQ()+ansLine(true)+pad()+'<div class="ckfb'+(run.fb?' '+run.fb.cls:'')+'" id="ckFb">'+(run.fb?esc(run.fb.msg):'')+'</div>'+
+    h+=paperQ()+ansLine(true)+pad()+'<div class="ckfb'+(run.fb?' '+run.fb.cls:'')+'" id="ckFb">'+(run.fb?tx(run.fb.msg):'')+'</div>'+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckCheck">Check ✓</button></div></div>';
   } else if(run.phase==="right"){
     var R=run.res[run.slot];
-    h+=paperQ()+ansLine(false)+'<div class="ckfb ok" id="ckFb">✅ Yes! <b>'+esc(ansShown())+'</b> answers the question. <span class="ckearn">+'+starsTxt(R.stars)+'</span></div>'+solution()+
+    h+=paperQ()+ansLine(false)+'<div class="ckfb ok" id="ckFb">✅ Yes! <b>'+tx(ansShown())+'</b> answers the question. <span class="ckearn">+'+starsTxt(R.stars)+'</span></div>'+solution()+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckNext">'+(run.slot<QS.length-1?'Next question ➡️':'See my result ➡️')+'</button></div></div>';
   } else if(run.phase==="wrong"){
     var L=LS[run.diag.go]||LS[q().go];
-    h+=paperQ()+ansLine(false)+'<div class="ckfb try" id="ckFb"><b>Not yet.</b> '+esc(run.diag.msg)+'</div>'+
-      '<div class="cklesson"><button type="button" class="ckbtn blue" id="ckLesson">📘 Go back to the lesson</button><span class="ckll" id="ckLessonLabel">'+esc(L.label)+'</span></div>'+
+    h+=paperQ()+ansLine(false)+'<div class="ckfb try" id="ckFb"><b>Not yet.</b> '+tx(run.diag.msg)+'</div>'+
+      '<div class="cklesson"><button type="button" class="ckbtn blue" id="ckLesson">📘 Go back to the lesson</button><span class="ckll" id="ckLessonLabel">'+tx(L.label)+'</span></div>'+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckRetry">🔁 Try a new one like it</button>'+
       (run.sol?'':'<button type="button" class="ckbtn ghost" id="ckShowSol">👀 See the worked solution</button>')+
       '<button type="button" class="ckbtn ghost" id="ckSkip">'+(run.slot<QS.length-1?'Next question ➡️':'Finish the test ➡️')+'</button></div>'+
@@ -2894,9 +2932,10 @@ function bind(){
   if($("ckLater")) $("ckLater").onclick=close;
   o.querySelectorAll("[data-ck]").forEach(function(b){ b.onclick=function(){ var k=b.getAttribute("data-ck"), lim=(run.p.type==="money"||run.p.type==="two")?7:(run.p.type==="time"?4:5);
     if(k==="del") run.typed=run.typed.slice(0,-1); else if(k==="clr") run.typed="";
+    else if(k==="/"){ if(run.p.type==="fraction" && run.typed.indexOf("/")<0 && run.typed.length<lim) run.typed+="/"; }
     else if(k==="."){ if(run.typed.indexOf(".")<0 && run.typed.length<lim) run.typed=(run.typed===""?"0":run.typed)+"."; }
     else if(run.typed.length<lim) run.typed=(run.typed==="0"?"":run.typed)+k;
-    $("ckBox").innerHTML=esc(showTyped())||"&nbsp;"; save(); }; });
+    $("ckBox").innerHTML=typedHTML()||"&nbsp;"; save(); }; });
   o.querySelectorAll("[data-u]").forEach(function(b){ b.onclick=function(){ run.unit=b.getAttribute("data-u"); o.querySelectorAll("[data-u]").forEach(function(x){ x.classList.toggle("on", x===b); }); save(); }; });
   if($("ckCheck")) $("ckCheck").onclick=check;
   if($("ckNext")) $("ckNext").onclick=next;
@@ -2990,7 +3029,7 @@ window.addEventListener("pagehide", function(){ if(run && !run.done){ save(); hi
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden" && run && !run.done){ save(); history(false); } });
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", drawBtn); else drawBtn();
 function solutionLines(p){var a=[];p.lines.forEach(function(l){a.push(l[0]+". "+l[1]+" Why this line? "+l[2]);});a.push(p.ans);if(p.check)a.push("Check. "+p.check[0]+". "+p.check[1]);return a;}
-function allLunaLines(){var a=Object.keys(SAY).map(function(k){return SAY[k];});a.push(CAN);QS.forEach(function(q){Object.keys(q.diag||{}).forEach(function(k){a.push(q.diag[k][0]);});if(q.unitMsg)a.push(q.unitMsg[0]);q.fixed.forEach(function(p){a.push(p.text,"Yes! "+CK.ansText(p)+(p.unit&&p.type!=="time"&&p.type!=="money"&&p.type!=="two"?" "+p.unit:"")+" answers the question.");a=a.concat(solutionLines(p));});});return a;}
+function allLunaLines(){var a=Object.keys(SAY).map(function(k){return SAY[k];});a.push(CAN);QS.forEach(function(q){Object.keys(q.diag||{}).forEach(function(k){a.push(q.diag[k][0]);});if(q.unitMsg)a.push(q.unitMsg[0]);q.fixed.forEach(function(p){if(p.type==="fraction")Object.keys(CK.frac.MSG).forEach(function(k){a.push(CK.frac.MSG[k]);});a.push(p.text,"Yes! "+CK.ansText(p)+(p.unit&&p.type!=="time"&&p.type!=="money"&&p.type!=="two"?" "+p.unit:"")+" answers the question.");a=a.concat(solutionLines(p));});});return a;}
 return {allLunaLines:allLunaLines,SAY:SAY, start:start, unlock:unlock, unlocked:unlocked, get open(){ return open; }, get run(){ return run; }, rewards:rewards, QS:QS, LS:LS, slug:SLUG, can:CAN, showView:showView, paperStar:paperStar};
 })();
 </script>

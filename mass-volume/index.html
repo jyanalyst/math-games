@@ -231,6 +231,32 @@
   .csstep p,.csstep .csh{text-align:center}
   .cspad button{min-width:48px;min-height:46px;font:inherit;font-size:22px;font-weight:700;border-radius:12px;border:2px solid #cfe9d5;background:#fff;cursor:pointer}
   .pad .sepkey{font-weight:800;color:#4b3fd6}
+  /* fractions (Comparing Fractions): stacked a/b everywhere, the "/" pad key, and the fraction bars (G.render) */
+  .frac{position:relative;display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .14em;font-size:.9em;font-weight:inherit}
+  .frac .fn{border-bottom:2px solid currentColor;padding:0 .18em 1px;min-width:.7em;text-align:center}
+  .frac .fd{padding:1px .18em 0;min-width:.7em;text-align:center}
+  .frac .fsl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .story .frac,.question .frac{font-size:.85em}
+  .ansbox .frac{font-size:.78em}
+  .pad .fkey,.cspad .fkey{font-size:34px;font-weight:900;color:#4b3fd6;background:#efeaff}
+  .fc{position:relative;padding:6px 0 4px}
+  .fc-empty{text-align:center}
+  .fc-row{display:flex;align-items:center;gap:8px;min-height:46px;margin:2px 0;border-radius:10px}
+  .fc-row.fc-e{margin-bottom:10px}
+  .fc-lab{width:76px;flex:none;text-align:right;font-weight:800;font-size:20px;color:#2b2b3a}
+  .fc-e .fc-lab{color:#8a5a00}
+  .fc-track{position:relative;height:38px;flex:none;border:3px solid #4b3fc4;border-radius:6px;background:#fff;box-sizing:content-box}
+  .fc-e .fc-track{height:30px;border-color:#b06f00}
+  .fc-track.ghost{border-style:dashed;border-color:#a99ff0;background:transparent}
+  .fc-part{position:absolute;top:0;bottom:0;box-sizing:border-box;border-right:2px solid #4b3fc4}
+  .fc-part:last-child{border-right:none}
+  .fc-part.on{background:#7c6cf0}
+  .fc-e .fc-part{border-right-color:#b06f00}
+  .fc-e .fc-part.on{background:repeating-linear-gradient(135deg,#f2a541 0 8px,#f7c98a 8px 16px)}
+  .fc-row.hl .fc-track{box-shadow:0 0 0 5px #ffd84d,0 0 16px 5px rgba(255,190,0,.7)}
+  .fc-row.fc-best .fc-lab{background:#e6f7ea;border-radius:10px;box-shadow:0 0 0 3px #4caf50}
+  .fc-guide{position:absolute;top:2px;bottom:2px;width:0;border-left:2px dashed rgba(43,43,58,.35);pointer-events:none}
+  .fc-guide.hl{border-left-color:#d99a00;border-left-width:3px}
 </style>
 </head>
 <body>
@@ -296,9 +322,9 @@ a.revlesson{display:inline-block;margin:8px 0;font-weight:700;color:#4b3fd6}
    Times are Singapore (+08:00). */
 var MathReview=(function(){
 "use strict";
-var GAMES=["transfer","move-until","times-as-many","packed-left","total-difference","boxes-needed","more-or-fewer","time-line","money-steps","area-perimeter","mass-volume"];
-var TITLES={"transfer":"Moving Between Groups","move-until":"Move Until…","times-as-many":"Times as Many","packed-left":"Packed with Some Left","total-difference":"Total and Difference","boxes-needed":"Boxes Needed?","more-or-fewer":"More, Fewer, Altogether","time-line":"Time Jumps","money-steps":"Money Steps","area-perimeter":"Inside and Around","mass-volume":"Mass and Volume","times-tables":"Times Tables 6, 7, 8"};
-var TOPICS=[{id:"add-subtract",name:"Whole numbers: adding and taking away",games:["transfer","total-difference","more-or-fewer"]},{id:"multiply-divide",name:"Multiplication and division",games:["times-as-many","move-until","packed-left","boxes-needed","times-tables"]},{id:"money",name:"Money",games:["money-steps"]},{id:"length-mass-volume",name:"Length, mass and volume",games:["mass-volume"]},{id:"time",name:"Time",games:["time-line"]},{id:"area-perimeter",name:"Area and perimeter",games:["area-perimeter"]}];
+var GAMES=["transfer","move-until","times-as-many","packed-left","total-difference","boxes-needed","more-or-fewer","time-line","money-steps","area-perimeter","mass-volume","fractions-compare"];
+var TITLES={"transfer":"Moving Between Groups","move-until":"Move Until…","times-as-many":"Times as Many","packed-left":"Packed with Some Left","total-difference":"Total and Difference","boxes-needed":"Boxes Needed?","more-or-fewer":"More, Fewer, Altogether","time-line":"Time Jumps","money-steps":"Money Steps","area-perimeter":"Inside and Around","mass-volume":"Mass and Volume","fractions-compare":"Comparing Fractions","times-tables":"Times Tables 6, 7, 8"};
+var TOPICS=[{id:"add-subtract",name:"Whole numbers: adding and taking away",games:["transfer","total-difference","more-or-fewer"]},{id:"multiply-divide",name:"Multiplication and division",games:["times-as-many","move-until","packed-left","boxes-needed","times-tables"]},{id:"fractions",name:"Fractions",games:["fractions-compare"]},{id:"money",name:"Money",games:["money-steps"]},{id:"length-mass-volume",name:"Length, mass and volume",games:["mass-volume"]},{id:"time",name:"Time",games:["time-line"]},{id:"area-perimeter",name:"Area and perimeter",games:["area-perimeter"]}];
 var RKEY="mathgames.review.v1", HKEY="mathgames.history.v1", PKEY="mathgames.player", REW="mathgames.rewards.v1", TKEY="mathgames.tables.v1";
 var ISO=/^(\d{4})-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00$/;
 var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -713,7 +739,8 @@ var CFG={
   COLOURS:[["mint","Mint"],["sky","Sky"],["lilac","Lilac"],["peach","Peach"],["butter","Butter"],["rose","Rose"]],
   TOPIC_OF:{"transfer":"add","total-difference":"add","more-or-fewer":"add","money-steps":"add",
     "times-as-many":"mul","move-until":"mul","packed-left":"mul","boxes-needed":"mul","times-tables":"mul",
-    "time-line":"meas","area-perimeter":"meas","mass-volume":"meas"},
+    "time-line":"meas","area-perimeter":"meas","mass-volume":"meas",
+    "fractions-compare":"mul"},  // fractions sit with the "Times and sharing" family (equal parts = sharing equally)
   TOPICS:{add:{label:"Adding and taking away", form:"sumi"}, mul:{label:"Times and sharing", form:"tiko"}, meas:{label:"Measures and shapes", form:"meri"}},
   FORMS:{sumi:{name:"Sumi", topic:"add"}, tiko:{name:"Tiko", topic:"mul"}, meri:{name:"Meri", topic:"meas"}},
   STAGES:{egg:"Egg", baby:"Baby", child:"Child", grown:"Grown-up"},
@@ -1023,7 +1050,7 @@ function finishRound(P, R, now, lesson){
 function playRates(W){ W=W||{}; return {played:W.offered ? Math.round(100*W.played/W.offered) : null,
   game:W.played ? Math.round(100*W.firstRight/W.played) : null, lesson:W.lessonItems ? Math.round(100*W.lessonFirstRight/W.lessonItems) : null}; }
 
-/* ---- 11 bar templates, one per lesson game. Small numbers in the style of each lesson. models[0] is the match.
+/* ---- 12 bar templates, one per lesson game. Small numbers in the style of each lesson. models[0] is the match.
    A model: {rows:[{name, segs:[{u, k, lab}]}], side} (bars), {grid:{w,h,mode,lw,lh}} (rectangles) or {line:{u, marks}} (time).
    Kinds: main, b (second colour), unit, extra, gain, hole (taken away), left (left over), part (a part-filled box). ---- */
 function seg(u, k, lab){ var s={u:u, k:k||"main"}; if(lab!=null) s.lab=lab; return s; }
@@ -1105,7 +1132,18 @@ var TEMPLATES={
     return {story:"A rectangle is "+w+" cm long and "+h+" cm wide.", ask:area?"Which picture shows its area?":"Which picture shows its perimeter?",
       pointer:area?"Area is the squares inside. Look at the squares.":"Perimeter is the way all around the edge.",
       praise:area?"You looked at the squares inside.":"You followed the edge all the way around.",
-      answers:[w*h, 2*(w+h)], models:area?[g(w,h,"area"), g(w,h,"perim"), g(w+1,h,"area")]:[g(w,h,"perim"), g(w,h,"area"), g(w,h,"half")]}; }
+      answers:[w*h, 2*(w+h)], models:area?[g(w,h,"area"), g(w,h,"perim"), g(w+1,h,"area")]:[g(w,h,"perim"), g(w,h,"area"), g(w,h,"half")]}; },
+  "fractions-compare":function(r){ // two fractions of the SAME whole: equal-length bars, each cut into equal parts and shaded
+    var PAIRS=[[[3,4],[2,3]],[[3,4],[5,8]],[[2,3],[5,6]],[[3,5],[7,10]],[[1,2],[5,8]],[[5,6],[3,4]],[[1,2],[2,3]],[[3,8],[1,4]]];
+    var q=PAIRS[r(0,PAIRS.length-1)], a=q[0], b=q[1], g=function(x,y){ return y?g(y,x%y):x; }, D=a[1]*b[1]/g(a[1],b[1]);
+    var bar=function(f,k,len){ var u=len/f[1], s=units(f[0],u,null,k); s.push(seg((f[1]-f[0])*u,"extra")); return s; }; // the part not shaded: the rest of the same whole
+    var A=a[0]+"/"+a[1], B=b[0]+"/"+b[1];
+    return {story:"Two strips of paper are the same length. "+A+" of the first strip is coloured and "+B+" of the second strip is coloured.", ask:"Which bars show "+A+" and "+B+" of the same whole?",
+      pointer:"Both strips are the same whole, so the bars are the same length. Then look at which part is shaded on each bar.", praise:"You kept the wholes the same length and shaded equal parts.",
+      answers:[], models:[
+        {rows:[{name:A, segs:bar(a,"unit",D)}, {name:B, segs:bar(b,"ub",D)}]},
+        {rows:[{name:A, segs:bar(a,"unit",a[1])}, {name:B, segs:bar(b,"ub",b[1])}]},
+        {rows:[{name:A, segs:bar(b,"unit",D)}, {name:B, segs:bar(a,"ub",D)}]}]}; } // the answer is a picture: no label is a hidden number
 };
 CFG.BAR_GAMES=Object.keys(TEMPLATES);
 return {CFG:CFG, DAY:DAY, ymd:ymd, weekStart:weekStart, clean:clean, cleanName:cleanName, freshStore:freshStore, normal:normal, pet:pet,
@@ -1584,10 +1622,12 @@ html.ckopen, html.ckopen body{overflow:hidden}
 #ckNote{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:65;background:#fff7d6;color:#5a3d00;border-radius:999px;padding:8px 18px;font:600 17px system-ui,-apple-system,sans-serif;box-shadow:0 3px 10px #0002;pointer-events:none}
 .ckhead .ckpts{font-size:14px;font-weight:600;color:#7a6a3a;background:#fbf6e6;padding:3px 10px}
 #ckOverlay .ckpad .sepkey{font-weight:800;color:#4b3fd6}
+#ckOverlay .ckpad .fkey{font-size:32px;font-weight:900;color:#4b3fd6}
+#ckOverlay .ckbox .frac{font-size:.8em}
 </style>
 <script>
 var CHECKUP_GAME = "mass-volume", CHECKUP_TITLE = "Mass and Volume";
-var CHECKUP_MASTERY = {"transfer": "You can now solve moving-between-groups problems: when some move from one group to the other, both bars change.", "move-until": "You can now solve move-until problems: how many to give so two people have the same, or one has twice as many.", "times-as-many": "You can now solve times-as-many problems: find 1 unit first, then the bigger group or the total.", "packed-left": "You can now solve packed-with-some-left problems: equal groups, plus the ones left over.", "total-difference": "You can now solve total-and-difference problems: take away the difference first, then share by 2.", "boxes-needed": "You can now solve boxes-needed problems: you can tell when the ones left over need one more box.", "more-or-fewer": "You can now solve more, fewer and altogether problems: find the missing bar, then put both bars together.", "time-line": "You can now solve time problems: jump to the o'clock time to find a start time, an end time or how long.", "money-steps": "You can now solve money problems with steps: find the money spent first, then the change.", "area-perimeter": "You can now solve area and perimeter problems for rectangles and squares.", "mass-volume": "You can now solve capacity and mass problems: change ℓ into mℓ (or kg into g), and check your answer by working backwards."};
+var CHECKUP_MASTERY = {"transfer": "You can now solve moving-between-groups problems: when some move from one group to the other, both bars change.", "move-until": "You can now solve move-until problems: how many to give so two people have the same, or one has twice as many.", "times-as-many": "You can now solve times-as-many problems: find 1 unit first, then the bigger group or the total.", "packed-left": "You can now solve packed-with-some-left problems: equal groups, plus the ones left over.", "total-difference": "You can now solve total-and-difference problems: take away the difference first, then share by 2.", "boxes-needed": "You can now solve boxes-needed problems: you can tell when the ones left over need one more box.", "more-or-fewer": "You can now solve more, fewer and altogether problems: find the missing bar, then put both bars together.", "time-line": "You can now solve time problems: jump to the o'clock time to find a start time, an end time or how long.", "money-steps": "You can now solve money problems with steps: find the money spent first, then the change.", "area-perimeter": "You can now solve area and perimeter problems for rectangles and squares.", "mass-volume": "You can now solve capacity and mass problems: change ℓ into mℓ (or kg into g), and check your answer by working backwards.", "fractions-compare": "You can now compare fractions: make equal parts with the same denominator, then compare."};
 var CHECKUP_CLIPS = {"All three right on the first try earns this game's badge.": "../audio-shared/luna-a56ad4bc803bd7d1598c.mp3", "All three were right on the first try. This badge is yours.": "../audio-shared/luna-b9e0d2385b6fdfd49ff1.mp3", "Box Q is the LIGHTER one: divide to find it, do not multiply.": "../audio-shared/luna-d9b347371d832ad3ee78.mp3", "Change the litres into mℓ first: 1 ℓ = 1000 mℓ.": "../audio-shared/luna-2aa50fc8249b9d976544.mp3", "Check how you changed the units: 1 kg = 1000 g. Take the whole kilograms out of the grams, and the grams left over stay as g.": "../audio-shared/luna-4e8d4fd10b0c0c63da72.mp3", "Check how you changed the units: 1 ℓ = 1000 mℓ. Take the whole litres out of the mℓ, and the mℓ left over stay as mℓ.": "../audio-shared/luna-ff2fa1d0d9dbdba68675.mp3", "Choose the unit too.": "../audio-shared/luna-e0f87138b663113269c4.mp3", "Count the days again: Monday to Friday is 5 days.": "../audio-shared/luna-1595ebdaa9cd726666e0.mp3", "Did you add all three boxes? Count the lightest one too.": "../audio-shared/luna-537fd1ed735d5b9f1734.mp3", "Go back to the lesson to see this step again. Then come back to your test.": "../audio-shared/luna-d243230ec73c6036a189.mp3", "Here is a new one like it, with new numbers.": "../audio-shared/luna-ee8d78dbbd600f4a8732.mp3", "Here is the worked solution. Read why each line is there.": "../audio-shared/luna-18bc8eb7c465099be4e4.mp3", "Not yet.": "../audio-shared/luna-46438371960f0974b3c1.mp3", "Read the question again, then check your working one line at a time. What does the question ask for?": "../audio-shared/luna-1e0641e53b60a409f7b1.mp3", "Test yourself. Three questions, like in your exam.": "../audio-shared/luna-e191ad6df1b5c914b2ba.mp3", "That is one box. The question asks for the total of all three.": "../audio-shared/luna-646349d8e65be115e95b.mp3", "That is the water poured in. The question asks how much MORE fills the jug.": "../audio-shared/luna-9373dc651bacd11014da.mp3", "That is what was used from Monday to Friday. The question asks how much was LEFT.": "../audio-shared/luna-597532c07f6ff9915d83.mp3", "Two amounts were poured in. Add both before you take away.": "../audio-shared/luna-007984243caab12b290a.mp3", "Type the time with the minutes last, like 4 1 5 for 4:15. Then choose am or pm.": "../audio-shared/luna-3c6e60c989a4d339fdaa.mp3", "Type your answer on the number pad.": "../audio-shared/luna-fd60e3511af6a13d9e9c.mp3", "Welcome back to your test.": "../audio-shared/luna-77458fcf31dd84c283f5.mp3", "Write the cents with two digits, like this: 4 dollars 50 cents is 4.50.": "../audio-shared/luna-78afde4392ecccc0e0ce.mp3", "Write your working and draw the model on your paper. Then type your answer.": "../audio-shared/luna-6a25eab3ed260e0429e1.mp3", "Yes, that's right this time. Check your paper against the worked solution.": "../audio-shared/luna-a742319dfb746f0c24b7.mp3", "Yes, that's right. Now check your paper against the worked solution.": "../audio-shared/luna-06fc12c7b957de6d0408.mp3", "You can now solve capacity and mass problems: change ℓ into mℓ (or kg into g), and check your answer by working backwards.": "../audio-shared/luna-ec0f69e8ab1c39f72cd8.mp3", "You finished the check-up. Every question is done.": "../audio-shared/luna-a3dfa006dbc9408c8008.mp3", "Your grams are right, but the question asks for kg and g. Change the grams into kg and g: 1000 g = 1 kg.": "../audio-shared/luna-bce9b3bf53b235f52b91.mp3", "Your mℓ are right, but the question asks for ℓ and mℓ. Change the mℓ into ℓ and mℓ: 1000 mℓ = 1 ℓ.": "../audio-shared/luna-29ca4176048b3dd7996b.mp3", "Your number is right. Check the unit: the working is in mℓ.": "../audio-shared/luna-7b1709d682ef576233e1.mp3"};
 /* Check-up ("Test yourself") question-bank helpers. Shared by every game's bank file.
    Original stories and numbers only (modelled on the TYPE of free P3 sample-paper questions; no exam text). */
@@ -1605,7 +1645,24 @@ var CK = (function(){
   // the answer as it is written on the answer line
   // grams or millilitres -> "1 kg 66 g" / "1 \u2113 775 m\u2113" (two-unit answers, P3 exam style)
   function two(v,big,small){ var L=Math.floor(v/1000), r=v%1000; return (L?L+" "+big:"")+(L&&r?" ":"")+(r||!L?r+" "+small:""); }
-  function ansText(p){ return p.type==="two" ? two(p.answer,p.big,p.small) : p.type==="money" ? money(p.answer, /\$\d+\.\d\d/.test(p.ans)) : (p.type==="time" ? clock(p.answer) : String(p.answer)); }
+  function ansText(p){ if(p.type==="fraction") return frac.text(p.answer); return p.type==="two" ? two(p.answer,p.big,p.small) : p.type==="money" ? money(p.answer, /\$\d+\.\d\d/.test(p.ans)) : (p.type==="time" ? clock(p.answer) : String(p.answer)); }
+  // fractions (type "fraction", Comparing Fractions): written "a/b", stored as numerator*1000 + denominator, compared by
+  // value with whole numbers only (a*d = c*b). The format lines are the same words as in the game, so they share one recording.
+  var frac={
+    MSG:{noBar:"Type a fraction: the numerator, the / key, then the denominator.", noDen:"Now type the denominator after the / key.",
+      noNum:"Type the numerator first, then the / key, then the denominator.", zero:"The numerator and the denominator cannot be 0. Check your fraction.",
+      big:"In this game the numerator is smaller than the denominator. Type the numerator first, then the denominator."},
+    text:function(c){ return Math.floor(c/1000)+"/"+(c%1000); },
+    // {msg} for an entry that is not a fraction yet; else {v}: the answer when equal in value (only the exact simplest form when
+    // p.simplest), the listed wrong value it equals, or what she typed. notSimplest: equal, but not in simplest form.
+    check:function(t,p){ var M=frac.MSG, m=/^(\d*)\/(\d*)$/.exec(String(t));
+      if(!m) return {msg:M.noBar}; if(m[1]==="") return {msg:M.noNum}; if(m[2]==="") return {msg:M.noDen};
+      var n=+m[1], d=+m[2]; if(!n || !d) return {msg:M.zero}; if(n>=d) return {msg:M.big};
+      var a=[Math.floor(p.answer/1000), p.answer%1000];
+      if(n*a[1]===a[0]*d) return (p.simplest && !(n===a[0] && d===a[1])) ? {v:n*1000+d, notSimplest:true} : {v:p.answer};
+      for(var i=0;i<(p.wrongs||[]).length;i++){ var w=p.wrongs[i][0], wn=Math.floor(w/1000), wd=w%1000; if(wd>0 && n*wd===wn*d) return {v:w}; }
+      return {v:n*1000+d}; }
+  };
   // a problem may be used when its question text does not show the answer and it has a wrong value we can diagnose
   function usable(p, q){
     if(!p || !(p.answer>0) || Math.floor(p.answer)!==p.answer) return false;
@@ -1622,7 +1679,7 @@ var CK = (function(){
     var p=first?q.fixed[0]:a[Math.floor(Math.random()*a.length)];
     return JSON.parse(JSON.stringify(p));
   }
-  return {MI:MI,TI:TI,DI:DI,pl:pl,money:money,clock:clock,hm:hm,ansText:ansText,two:two,usable:usable,gen:gen};
+  return {MI:MI,TI:TI,DI:DI,pl:pl,money:money,clock:clock,hm:hm,ansText:ansText,two:two,usable:usable,gen:gen,frac:frac};
 })();
 /* Fixed, original question bank. No runtime quantity generation. */
 CHECKUP_BANK["mass-volume"]={
@@ -2926,6 +2983,11 @@ var SAY={
 };
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+// a fractions bank (BK.frac) shows every "a/b" stacked with the game's one formatter (window.MathFrac); every other bank: plain text
+var FR=!!BK.frac;
+function tx(s){ return (FR && window.MathFrac && MathFrac.html) ? MathFrac.html(String(s)) : esc(s); }
+function isFrac(){ return run && run.p && run.p.type==="fraction"; }
+function typedHTML(){ return (isFrac() && window.MathFrac && MathFrac.typed) ? MathFrac.typed(run.typed) : esc(showTyped()); }
 function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function jget(k,d){ try{ var v=JSON.parse(get(k)||"null"); return v==null?d:v; }catch(e){ return d; } }
@@ -3015,6 +3077,7 @@ function showTyped(){
 function parse(){
   var t=run.typed, p=run.p;
   if(t==="") return {msg:SAY.type};
+  if(p.type==="fraction") return CK.frac.check(t,p);
   if(p.type==="two"){ var w=/^(\d+)\.(\d{1,3})$/.exec(t);
     if(/^\d+$/.test(t) && +t===p.answer) return {v:-1, a:-1, b:-1, bs:"", whole:true}; // the right amount, all in the small unit: marked, with a pointer
     if(/^\d+$/.test(t)) return {msg:"The question asks for "+p.big+" and "+p.small+". Type the "+p.big+", tap the "+p.big+" key, then type the "+p.small+". 1000 "+p.small+" make 1 "+p.big+"."};
@@ -3047,6 +3110,7 @@ function check(){
   if(numberRight && !unitRight){ d = p.type==="time" ? (Q.diag.ampm||null) : (Q.unitMsg||null); }
   // two units (kg and g, \u2113 and m\u2113): the right digits split the wrong way -> point to the unit-change line
   if(!d && p.type==="two" && r.whole && Q.diag.whole) d=Q.diag.whole;
+  if(!d && r.notSimplest && Q.diag.notSimplest) d=Q.diag.notSimplest; // equal in value, but the question asks for the simplest form
   if(!d && p.type==="two" && Q.diag.split){ var A=Math.floor(p.answer/1000), Rr=p.answer%1000;
     if(r.a*100+r.b===p.answer || r.a*10+r.b===p.answer || (String(r.a)+r.bs)===String(p.answer) || (r.a===Rr && r.b===A) || (r.a===A && r.b*10===Rr) || (r.a===A && r.b===Rr*10 && r.b<1000)) d=Q.diag.split; }
   if(!d){ var v=(p.type==="time")?r.v:r.v; for(var i=0;i<p.wrongs.length;i++){ var w=p.wrongs[i]; if(w[0]===v || (p.type==="time" && w[0]%720===r.raw && !Q.diag.ampm)){ d=Q.diag[w[1]]; break; } } }
@@ -3070,7 +3134,7 @@ function head(){
 function paperQ(){
   var Q=q(), p=run.p;
   var h='<div class="ckpaper"><div class="ckqhead"><b>Question '+(run.slot+1)+' of '+QS.length+'</b>'+(run.attempt>1?' <span class="cknew">New numbers</span>':'')+'<span class="ckmarks">['+Q.marks+' marks]</span></div>';
-  h+='<p class="cktext" id="ckText"><span class="cknum">'+(run.slot+1)+'.</span> '+esc(p.text)+'</p>';
+  h+='<p class="cktext" id="ckText"><span class="cknum">'+(run.slot+1)+'.</span> '+tx(p.text)+'</p>';
   if(Q.kind==="work"){ var R=run.res[run.slot];
     h+='<div class="ckwork">✏️ Show your working clearly. Write your working and draw the model on your paper.</div>';
     // optional: ticking it earns 1 star for the working, once per question (a new try at the same question keeps the tick)
@@ -3083,21 +3147,21 @@ function ansLine(active){
   var p=run.p, ch=unitChoices();
   var pre = p.type==="money" ? '<span class="ckpre">$</span>' : '';
   var post = (!needsUnit() && p.unit) ? '<span class="ckpost">'+esc(p.unit)+'</span>' : '';
-  var h='<div class="ckans"><span class="ckanslab">Ans:</span>'+pre+'<span class="ckbox" id="ckBox">'+(esc(showTyped())||"&nbsp;")+'</span>'+post;
+  var h='<div class="ckans"><span class="ckanslab">Ans:</span>'+pre+'<span class="ckbox" id="ckBox">'+(typedHTML()||"&nbsp;")+'</span>'+post;
   if(needsUnit()) h+='<span class="ckunits" role="group" aria-label="unit">'+ch.map(function(u){ return '<button type="button" class="ckunit'+(run.unit===u?' on':'')+'" data-u="'+esc(u)+'"'+(active?'':' disabled')+'>'+esc(u)+'</button>'; }).join("")+'</span>';
   h+='</div>';
   return h;
 }
 function pad(){
-  var dot=run.p.type==="money", sep=run.p.type==="two";
+  var dot=run.p.type==="money", sep=run.p.type==="two", fr=run.p.type==="fraction";
   return '<div class="ckpad">'+[1,2,3,4,5,6,7,8,9].map(function(k){ return '<button type="button" data-ck="'+k+'">'+k+'</button>'; }).join("")+
-    (sep?'<button type="button" data-ck="." class="sepkey" aria-label="'+esc(run.p.big)+'">'+esc(run.p.big)+'</button>':dot?'<button type="button" data-ck="." aria-label="point">.</button>':'<button type="button" data-ck="clr">C</button>')+'<button type="button" data-ck="0">0</button><button type="button" data-ck="del" aria-label="delete">⌫</button></div>';
+    (fr?'<button type="button" data-ck="/" class="fkey" id="ckFrac" aria-label="fraction bar">/</button>':sep?'<button type="button" data-ck="." class="sepkey" aria-label="'+esc(run.p.big)+'">'+esc(run.p.big)+'</button>':dot?'<button type="button" data-ck="." aria-label="point">.</button>':'<button type="button" data-ck="clr">C</button>')+'<button type="button" data-ck="0">0</button><button type="button" data-ck="del" aria-label="delete">⌫</button></div>';
 }
 function solution(){
   var p=run.p, h='<div class="cksol" id="ckSol"><h3>Worked solution</h3><table class="cklines"><thead><tr><th></th><th>Working</th><th>Why this line?</th></tr></thead><tbody>';
-  p.lines.forEach(function(L,i){ h+='<tr><td class="ckln">'+(i+1)+'</td><td><div class="ckeq">'+(L[0]?esc(L[0]):'')+'</div><div class="ckst">'+esc(L[1])+'</div></td><td class="ckwhy">'+esc(L[2])+'</td></tr>'; });
-  h+='<tr class="ckansrow"><td class="ckln">Ans</td><td><div class="ckst"><b>'+esc(p.ans)+'</b></div></td><td class="ckwhy">The answer sentence uses words from the question and the unit, so the marker knows what your number means.</td></tr>';
-  h+='<tr><td class="ckln">Check</td><td><div class="ckeq">'+esc(p.check[0])+' ✓</div></td><td class="ckwhy">'+esc(p.check[1])+'</td></tr>';
+  p.lines.forEach(function(L,i){ h+='<tr><td class="ckln">'+(i+1)+'</td><td><div class="ckeq">'+(L[0]?tx(L[0]):'')+'</div><div class="ckst">'+tx(L[1])+'</div></td><td class="ckwhy">'+tx(L[2])+'</td></tr>'; });
+  h+='<tr class="ckansrow"><td class="ckln">Ans</td><td><div class="ckst"><b>'+tx(p.ans)+'</b></div></td><td class="ckwhy">The answer sentence uses words from the question and the unit, so the marker knows what your number means.</td></tr>';
+  h+='<tr><td class="ckln">Check</td><td><div class="ckeq">'+tx(p.check[0])+' ✓</div></td><td class="ckwhy">'+tx(p.check[1])+'</td></tr>';
   h+='</tbody></table></div>';
   return h;
 }
@@ -3114,16 +3178,16 @@ function draw(){
       '<ul class="ckrules"><li>⭐⭐ for each question right on the first try</li><li>⭐ for a question right on a new try</li><li>⭐ for writing your working on paper (questions 2 and 3)</li><li>+'+STAR_FINISH+' ⭐ for finishing the test</li><li>🏅 the Test badge for all 3 right on the first try</li></ul>'+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckStart">Start the test ▶</button><button type="button" class="ckbtn ghost" id="ckLater">Not now</button></div></div>';
   } else if(run.phase==="q"){
-    h+=paperQ()+ansLine(true)+pad()+'<div class="ckfb'+(run.fb?' '+run.fb.cls:'')+'" id="ckFb">'+(run.fb?esc(run.fb.msg):'')+'</div>'+
+    h+=paperQ()+ansLine(true)+pad()+'<div class="ckfb'+(run.fb?' '+run.fb.cls:'')+'" id="ckFb">'+(run.fb?tx(run.fb.msg):'')+'</div>'+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckCheck">Check ✓</button></div></div>';
   } else if(run.phase==="right"){
     var R=run.res[run.slot];
-    h+=paperQ()+ansLine(false)+'<div class="ckfb ok" id="ckFb">✅ Yes! <b>'+esc(ansShown())+'</b> answers the question. <span class="ckearn">+'+starsTxt(R.stars)+'</span></div>'+solution()+
+    h+=paperQ()+ansLine(false)+'<div class="ckfb ok" id="ckFb">✅ Yes! <b>'+tx(ansShown())+'</b> answers the question. <span class="ckearn">+'+starsTxt(R.stars)+'</span></div>'+solution()+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckNext">'+(run.slot<QS.length-1?'Next question ➡️':'See my result ➡️')+'</button></div></div>';
   } else if(run.phase==="wrong"){
     var L=LS[run.diag.go]||LS[q().go];
-    h+=paperQ()+ansLine(false)+'<div class="ckfb try" id="ckFb"><b>Not yet.</b> '+esc(run.diag.msg)+'</div>'+
-      '<div class="cklesson"><button type="button" class="ckbtn blue" id="ckLesson">📘 Go back to the lesson</button><span class="ckll" id="ckLessonLabel">'+esc(L.label)+'</span></div>'+
+    h+=paperQ()+ansLine(false)+'<div class="ckfb try" id="ckFb"><b>Not yet.</b> '+tx(run.diag.msg)+'</div>'+
+      '<div class="cklesson"><button type="button" class="ckbtn blue" id="ckLesson">📘 Go back to the lesson</button><span class="ckll" id="ckLessonLabel">'+tx(L.label)+'</span></div>'+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckRetry">🔁 Try a new one like it</button>'+
       (run.sol?'':'<button type="button" class="ckbtn ghost" id="ckShowSol">👀 See the worked solution</button>')+
       '<button type="button" class="ckbtn ghost" id="ckSkip">'+(run.slot<QS.length-1?'Next question ➡️':'Finish the test ➡️')+'</button></div>'+
@@ -3150,9 +3214,10 @@ function bind(){
   if($("ckLater")) $("ckLater").onclick=close;
   o.querySelectorAll("[data-ck]").forEach(function(b){ b.onclick=function(){ var k=b.getAttribute("data-ck"), lim=(run.p.type==="money"||run.p.type==="two")?7:(run.p.type==="time"?4:5);
     if(k==="del") run.typed=run.typed.slice(0,-1); else if(k==="clr") run.typed="";
+    else if(k==="/"){ if(run.p.type==="fraction" && run.typed.indexOf("/")<0 && run.typed.length<lim) run.typed+="/"; }
     else if(k==="."){ if(run.typed.indexOf(".")<0 && run.typed.length<lim) run.typed=(run.typed===""?"0":run.typed)+"."; }
     else if(run.typed.length<lim) run.typed=(run.typed==="0"?"":run.typed)+k;
-    $("ckBox").innerHTML=esc(showTyped())||"&nbsp;"; save(); }; });
+    $("ckBox").innerHTML=typedHTML()||"&nbsp;"; save(); }; });
   o.querySelectorAll("[data-u]").forEach(function(b){ b.onclick=function(){ run.unit=b.getAttribute("data-u"); o.querySelectorAll("[data-u]").forEach(function(x){ x.classList.toggle("on", x===b); }); save(); }; });
   if($("ckCheck")) $("ckCheck").onclick=check;
   if($("ckNext")) $("ckNext").onclick=next;
@@ -3246,7 +3311,7 @@ window.addEventListener("pagehide", function(){ if(run && !run.done){ save(); hi
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden" && run && !run.done){ save(); history(false); } });
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", drawBtn); else drawBtn();
 function solutionLines(p){var a=[];p.lines.forEach(function(l){a.push(l[0]+". "+l[1]+" Why this line? "+l[2]);});a.push(p.ans);if(p.check)a.push("Check. "+p.check[0]+". "+p.check[1]);return a;}
-function allLunaLines(){var a=Object.keys(SAY).map(function(k){return SAY[k];});a.push(CAN);QS.forEach(function(q){Object.keys(q.diag||{}).forEach(function(k){a.push(q.diag[k][0]);});if(q.unitMsg)a.push(q.unitMsg[0]);q.fixed.forEach(function(p){a.push(p.text,"Yes! "+CK.ansText(p)+(p.unit&&p.type!=="time"&&p.type!=="money"&&p.type!=="two"?" "+p.unit:"")+" answers the question.");a=a.concat(solutionLines(p));});});return a;}
+function allLunaLines(){var a=Object.keys(SAY).map(function(k){return SAY[k];});a.push(CAN);QS.forEach(function(q){Object.keys(q.diag||{}).forEach(function(k){a.push(q.diag[k][0]);});if(q.unitMsg)a.push(q.unitMsg[0]);q.fixed.forEach(function(p){if(p.type==="fraction")Object.keys(CK.frac.MSG).forEach(function(k){a.push(CK.frac.MSG[k]);});a.push(p.text,"Yes! "+CK.ansText(p)+(p.unit&&p.type!=="time"&&p.type!=="money"&&p.type!=="two"?" "+p.unit:"")+" answers the question.");a=a.concat(solutionLines(p));});});return a;}
 return {allLunaLines:allLunaLines,SAY:SAY, start:start, unlock:unlock, unlocked:unlocked, get open(){ return open; }, get run(){ return run; }, rewards:rewards, QS:QS, LS:LS, slug:SLUG, can:CAN, showView:showView, paperStar:paperStar};
 })();
 </script>
@@ -3732,7 +3797,7 @@ function ansText(p){ return G.answerText ? G.answerText(p) : String(p.answer); }
 // every line the child sees before the answer must not give the answer away
 function revealOK(p){
   var a=p.answer, story=NUMS(G.story(p)+" "+G.question(p),p);
-  if(!G.answerText && story.indexOf(a)>=0) return true;
+  if((!G.answerText || (G.answerChoice && G.answerChoice(p))) && story.indexOf(a)>=0) return true;
   var texts=G.hints(p).concat(G.wrongCandidates(p).filter(function(v){return v!==a;}).map(function(v){return G.wrongMsg(p,v);}));
   G.build(p).forEach(function(s){ texts.push(s.ask); (s.choices||[]).forEach(function(c){ if(c[2]) texts.push(c[2]); }); if(s.low) texts.push(s.low,s.high); });
   var g=G.guess(p,0), g2=G.guess(p,1); texts.push(g.q,g2.q);
@@ -3783,17 +3848,18 @@ var WS = {
   write:"Now write it on your paper. Copy each line, then tick each box when it is on your paper.",
   ticked:"All ticked. Every line is on your paper."
 };
-function wSay(t){ return String(t).replace(/ R /g," remainder ").replace(/ \u2212 /g," take away ").replace(/ \+ /g," plus ").replace(/ \u00d7 /g," times ").replace(/ \u00f7 /g," divided by ").replace(/ = /g," is "); }
+function wSay(t){ if(G.wSay) return G.wSay(t); return String(t).replace(/ R /g," remainder ").replace(/ \u2212 /g," take away ").replace(/ \+ /g," plus ").replace(/ \u00d7 /g," times ").replace(/ \u00f7 /g," divided by ").replace(/ = /g," is "); }
+var EVX=G.evalExpr||evalExpr; // a game may value its own lines (fractions: exact reduced values, statements true/false)
 function workingPlan(p){
   var lines=[], salt=(p.answer||0)+(p.salt||0);
   var api={
     line:function(o){
-      var okv=evalExpr(o.ok), ch=[{t:o.ok,ok:true}], seen={}; seen[o.ok]=1;
-      o.wrong.forEach(function(w){ if(!w || ch.length>=3 || seen[w[0]]) return; var v=evalExpr(w[0]); if(v===okv || v===null) return; seen[w[0]]=1; ch.push({t:w[0],nudge:w[1]}); });
+      var okv=EVX(o.ok), ch=[{t:o.ok,ok:true}], seen={}; seen[o.ok]=1;
+      o.wrong.forEach(function(w){ if(!w || ch.length>=3 || seen[w[0]]) return; var v=EVX(w[0]); if(v===okv || v===null) return; seen[w[0]]=1; ch.push({t:w[0],nudge:w[1]}); });
       var rr=(salt+lines.length)%ch.length; ch=ch.slice(rr).concat(ch.slice(0,rr));
       var res = o.res!=null ? o.res : okv, rem=null;
       if(o.rem){ var pr=o.ok.split(" "); rem={a:+pr[0], b:+pr[2], q:Math.floor(+pr[0]/+pr[2]), r:(+pr[0])%(+pr[2])}; res=rem.q+" R "+rem.r; }
-      var L={key:"l"+(lines.length+1), eq:o.ok+" = "+res, stmt:o.stmt, ask:o.ask, why:o.why, choices:ch, hl:o.hl, tag:o.tag};
+      var L={key:"l"+(lines.length+1), eq:(o.eq!=null?o.eq:o.ok+" = "+res), stmt:o.stmt, ask:o.ask, why:o.why, choices:ch, hl:o.hl, tag:o.tag};
       if(o.check){ L.key="check"; L.check=true; }
       if(rem) L.rem=rem;
       if(o.conv) L.conv=true; // a change of unit after the last sum (1140 mℓ = 1 ℓ 140 mℓ)
@@ -3812,7 +3878,7 @@ function workingPlan(p){
   };
   var meta=G.plan(p, api) || {};
   return {lines:lines, unit:meta.unit,
-    checklist:[G.checkDraw,"Each number sentence, worked out, with a short statement","An answer sentence with the unit ("+(meta.unitLabel||meta.unit)+")","I checked my answer"]};
+    checklist:[G.checkDraw,"Each number sentence, worked out, with a short statement",meta.ansCheck||("An answer sentence with the unit ("+(meta.unitLabel||meta.unit)+")"),"I checked my answer"]};
 }
 // every calculation line is right, every line has 3 different choices, and no wrong choice gives the same number
 function planOK(p){
@@ -3822,6 +3888,7 @@ function planOK(p){
     if(L.choices.length!==3 || L.choices.filter(function(c){return c.ok;}).length!==1) return false;
     var ts={}; L.choices.forEach(function(c){ ts[c.t]=1; }); if(Object.keys(ts).length!==3) return false;
     if(L.answer) return G.answerText ? L.stmt.indexOf(ansText(p))>=0 : NUMS(L.stmt,p).indexOf(p.answer)>=0;
+    if(G.lineOK) return G.lineOK(L,p);
     if(L.rem){ var m=/^(\d+) \u00f7 (\d+) = (\d+) R (\d+)$/.exec(L.eq); if(!m) return false; var A=+m[1], B=+m[2], Q=+m[3], Rr=+m[4];
       if(Q*B+Rr!==A || Rr<=0 || Rr>=B || Q<=0 || numsIn(L.stmt).indexOf(Q)<0) return false;
       return L.choices.every(function(c){ return c.ok || evalExpr(c.t)!==A/B; }); }
@@ -3870,6 +3937,8 @@ function guessNote(){
 /* ---------- DOM ---------- */
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function tx(s){ return G.fmtHTML ? G.fmtHTML(String(s)) : esc(s); } // game text on screen (fractions: stacked a/b)
+function setText(el,t){ if(G.fmtHTML) el.innerHTML=tx(t); else el.textContent=t; }
 function hideReviewChrome(){ ["modeBtn","smallToggle","resetBtn"].forEach(function(id){ var e=$(id); if(e) e.style.display="none"; }); }
 function renderHeader(){
   if(isReview()){
@@ -3885,7 +3954,7 @@ function renderHeader(){
 }
 var PHASES=[["predict","1 Guess"],["build","2 Draw"],["answer","3 Answer"],["working","4 Working"]];
 function renderStory(){
-  $("story").textContent=G.story(P); $("question").textContent=G.question(P);
+  setText($("story"),G.story(P)); setText($("question"),G.question(P));
   var order=PHASES.map(function(x){return x[0];}), ci=(cur.phase==="life"?order.length:order.indexOf(cur.phase));
   $("steps").innerHTML=PHASES.map(function(n,i){return '<span class="'+(i===ci?"on":(i<ci?"past":""))+'">'+n[1]+'</span>';}).join("");
 }
@@ -3930,21 +3999,22 @@ var CK_SAY={intro:"Want a star? Check your answer by working backwards. Work out
   no:"Not yet. Work it again on your paper, one step at a time, then type what you get.", type:"Type the number you get on the small number pad.", later:"That's fine. You can check it later."};
 function ckLine(){ var ls=cur.plan.lines; for(var i=ls.length-1;i>=0;i--) if(ls[i].check) return ls[i]; return null; }
 function ckStart(){ var L=ckLine(); if(!L) return null; var ok=L.choices.filter(function(c){ return c.ok; })[0], rhs=L.eq.split(" = ")[1];
-  return {state:"open", typed:"", fb:null, tries:0, expr:ok.t, rhs:rhs, money:/^\$/.test(rhs), target:evalExpr(rhs), stmt:L.stmt}; }
-function ckVal(t,c){ if(c.money){ var m=/^(\d+)(?:\.(\d\d))?$/.exec(t); return m ? (+m[1])*100+(m[2]?+m[2]:0) : null; } return /^\d+$/.test(t) ? parseInt(t,10) : null; }
+  return {state:"open", typed:"", fb:null, tries:0, expr:ok.t, rhs:rhs, money:/^\$/.test(rhs), target:G.ckParse?G.ckParse(rhs):evalExpr(rhs), stmt:L.stmt}; }
+function ckVal(t,c){ if(G.ckParse) return G.ckParse(t); if(c.money){ var m=/^(\d+)(?:\.(\d\d))?$/.exec(t); return m ? (+m[1])*100+(m[2]?+m[2]:0) : null; } return /^\d+$/.test(t) ? parseInt(t,10) : null; }
+function ckShow(c){ return G.typedHTML ? G.typedHTML(c.typed,P) : (c.money&&c.typed?'$':'')+esc(c.typed); }
 function ckHTML(){ var c=cur.ck;
   if(c.state==="closed") return '<div class="csstep small" id="csStep"><button class="ghost" id="csOpen">✅ Check my answer (⭐)</button></div>';
-  if(c.state==="done") return '<div class="csstep done" id="csStep"><b>✅ Checked:</b> '+esc(c.expr)+' = '+esc(c.rhs)+' ⭐</div>';
-  var keys=[1,2,3,4,5,6,7,8,9,0].map(function(k){ return '<button data-cs="'+k+'">'+k+'</button>'; }).join("")+(c.money?'<button data-cs=".">.</button>':'')+'<button data-cs="del" aria-label="delete">⌫</button>';
+  if(c.state==="done") return '<div class="csstep done" id="csStep"><b>✅ Checked:</b> '+tx(c.expr)+' = '+tx(c.rhs)+' ⭐</div>';
+  var keys=[1,2,3,4,5,6,7,8,9,0].map(function(k){ return '<button data-cs="'+k+'">'+k+'</button>'; }).join("")+(c.money?'<button data-cs=".">.</button>':'')+(fracPad()?'<button data-cs="/" class="fkey" id="csFrac" aria-label="fraction bar">/</button>':'')+'<button data-cs="del" aria-label="delete">⌫</button>';
   return '<div class="csstep" id="csStep"><div class="csh">✅ Check your answer <span class="muted">(if you like, ⭐ 1 star)</span></div>'+
-    '<p>Work backwards on your paper: <b class="csexpr" id="csExpr">'+esc(c.expr)+' = ?</b></p>'+
-    '<div class="csrow"><span class="ansbox" id="csBox">'+(c.money&&c.typed?'$':'')+(esc(c.typed)||'&nbsp;')+'</span><button class="big green" id="csGo">Check it ✓</button><button class="ghost" id="csLater">Not now</button></div>'+
-    '<div class="cspad">'+keys+'</div><div class="feedback'+(c.fb?' '+c.fb.cls:'')+'" id="csFb">'+(c.fb?esc(c.fb.msg):'')+'</div></div>'; }
+    '<p>Work backwards on your paper: <b class="csexpr" id="csExpr">'+tx(c.expr)+' = ?</b></p>'+
+    '<div class="csrow"><span class="ansbox" id="csBox">'+(ckShow(c)||'&nbsp;')+'</span><button class="big green" id="csGo">Check it ✓</button><button class="ghost" id="csLater">Not now</button></div>'+
+    '<div class="cspad">'+keys+'</div><div class="feedback'+(c.fb?' '+c.fb.cls:'')+'" id="csFb">'+(c.fb?tx(c.fb.msg):'')+'</div></div>'; }
 function ckKey(){ var c=cur.ck; return "check:"+((MathHistory.key && MathHistory.key()) || ((S.lesson?"L":"P")+S.round+":"+S.idx+":"+P.answer)); }
 function bindCk(){ var c=cur && cur.ck, box=$("csslot")||$("barbtns"); if(!c || !box) return;
   box.querySelectorAll("[data-cs]").forEach(function(b){ b.onclick=function(){ var k=b.getAttribute("data-cs");
-    if(k==="del") c.typed=c.typed.slice(0,-1); else if(k==="."){ if(c.typed.indexOf(".")<0 && c.typed.length<6) c.typed=(c.typed||"0")+"."; } else if(c.typed.length<7) c.typed=(c.typed==="0"?"":c.typed)+k;
-    $("csBox").innerHTML=(c.money&&c.typed?'$':'')+(esc(c.typed)||'&nbsp;'); }; });
+    if(k==="del") c.typed=c.typed.slice(0,-1); else if(k==="/"){ if(fracPad() && c.typed.indexOf("/")<0 && c.typed.length<6) c.typed+="/"; } else if(k==="."){ if(c.typed.indexOf(".")<0 && c.typed.length<6) c.typed=(c.typed||"0")+"."; } else if(c.typed.length<7) c.typed=(c.typed==="0"?"":c.typed)+k;
+    $("csBox").innerHTML=ckShow(c)||'&nbsp;'; }; });
   if($("csGo")) $("csGo").onclick=function(){ var v=ckVal(c.typed,c);
     if(v===null){ c.fb={cls:"try",msg:CK_SAY.type}; renderBarBtns(); tell(CK_SAY.type); return; }
     if(v===c.target){ c.state="done"; c.fb=null; renderBarBtns(); if(S.results[S.idx]) S.results[S.idx].checked=true;
@@ -3959,26 +4029,26 @@ function bindCk(){ var c=cur && cur.ck, box=$("csslot")||$("barbtns"); if(!c || 
 function renderPanel(){
   var el=$("panel"), h="";
   if(cur.phase==="predict"){
-    h+='<h2>1. Make a guess</h2><p>'+esc(cur.guess.q)+' There is no wrong guess!</p>';
-    h+='<div class="choices">'+cur.guess.choices.map(function(c){return '<button class="choice" data-pred="'+esc(c[0])+'">'+esc(c[1])+'</button>';}).join("")+'</div>';
+    h+='<h2>1. Make a guess</h2><p>'+tx(cur.guess.q)+' There is no wrong guess!</p>';
+    h+='<div class="choices">'+cur.guess.choices.map(function(c){return '<button class="choice" data-pred="'+esc(c[0])+'">'+tx(c[1])+'</button>';}).join("")+'</div>';
   } else if(cur.phase==="build"){
     var steps=G.build(P), s=steps[cur.b];
-    h+='<h2>2. Draw the model ✏️</h2>'+(cur.b===0&&cur.prediction?'<p class="muted">'+esc(guessNote())+'</p>':'');
-    h+='<p class="wask" id="bask">'+esc(s.ask)+'</p>';
+    h+='<h2>2. Draw the model ✏️</h2>'+(cur.b===0&&cur.prediction?'<p class="muted">'+tx(guessNote())+'</p>':'');
+    h+='<p class="wask" id="bask">'+tx(s.ask)+'</p>';
     if(s.type==="count"){
       h+='<div class="cntrow"><button class="ghost" id="cMinus" aria-label="take one away">− 1</button><span class="ansbox" id="cnt">'+cur.count+'</span><button class="ghost" id="cPlus" aria-label="add one">+ 1 '+esc(s.unitName||"unit")+'</button></div>';
       h+='<div class="rowbtns"><button class="big green" id="cDone">That\'s right ✓</button></div>';
     } else {
-      h+='<div class="choices wchoices sent">'+s.choices.map(function(c,i){ return '<button class="choice'+(cur.bfb&&cur.bfb.i===i?' no':'')+'" data-bc="'+i+'">'+esc(c[1])+'</button>'; }).join('')+'</div>';
+      h+='<div class="choices wchoices sent">'+s.choices.map(function(c,i){ return '<button class="choice'+(cur.bfb&&cur.bfb.i===i?' no':'')+'" data-bc="'+i+'">'+tx(c[1])+'</button>'; }).join('')+'</div>';
     }
-    h+='<div class="feedback'+(cur.bfb?' try':'')+'" id="bfb">'+(cur.bfb?esc(cur.bfb.msg):'')+'</div>';
+    h+='<div class="feedback'+(cur.bfb?' try':'')+'" id="bfb">'+(cur.bfb?tx(cur.bfb.msg):'')+'</div>';
     h+='<p class="muted">Step '+(cur.b+1)+' of '+steps.length+'</p>';
   } else if(cur.phase==="answer"){
     var al=G.answerLine(P);
     h+='<h2>3. Your answer</h2>';
-    h+='<div class="ansline"><span>'+esc(al[0])+'</span><span class="ansbox" id="ansbox">'+(esc(typedShow())||"&nbsp;")+'</span><span>'+esc(al[1])+'</span></div>';
-    h+='<div class="pad">'+[1,2,3,4,5,6,7,8,9].map(function(k){return '<button data-k="'+k+'">'+k+'</button>';}).join("")+(dotPad()?'<button data-k="." aria-label="'+(padSep()?esc(padSep()):'point')+'"'+(padSep()?' class="sepkey"':'')+'>'+(padSep()?esc(padSep()):'.')+'</button><button data-k="0">0</button><button data-k="del" aria-label="delete">⌫</button><button data-k="clr" class="padwide">C</button>':'<button data-k="del" aria-label="delete">⌫</button><button data-k="0">0</button><button data-k="clr">C</button>')+'</div>';
-    h+='<div class="feedback'+(cur.fb?' '+cur.fb.cls:'')+'" id="feedback">'+(cur.fb?esc(cur.fb.msg):'')+'</div>';
+    h+='<div class="ansline"><span>'+tx(al[0])+'</span><span class="ansbox" id="ansbox">'+(typedHTML()||"&nbsp;")+'</span><span>'+tx(al[1])+'</span></div>';
+    h+='<div class="pad">'+[1,2,3,4,5,6,7,8,9].map(function(k){return '<button data-k="'+k+'">'+k+'</button>';}).join("")+(fracPad()?'<button data-k="/" class="fkey" id="padFrac" aria-label="fraction bar">/</button><button data-k="0">0</button><button data-k="del" aria-label="delete">⌫</button><button data-k="clr" class="padwide">C</button>':dotPad()?'<button data-k="." aria-label="'+(padSep()?esc(padSep()):'point')+'"'+(padSep()?' class="sepkey"':'')+'>'+(padSep()?esc(padSep()):'.')+'</button><button data-k="0">0</button><button data-k="del" aria-label="delete">⌫</button><button data-k="clr" class="padwide">C</button>':'<button data-k="del" aria-label="delete">⌫</button><button data-k="0">0</button><button data-k="clr">C</button>')+'</div>';
+    h+='<div class="feedback'+(cur.fb?' '+cur.fb.cls:'')+'" id="feedback">'+(cur.fb?tx(cur.fb.msg):'')+'</div>';
     h+=hintHTML();
     h+='<div class="rowbtns"><button class="big green" id="checkBtn">Check ✓</button>'+(cur.hints<3?'<button class="ghost" id="hintBtn">Hint '+(cur.hints+1)+' of 3</button>':'')+'</div>';
     if(isReview() && cur.tries>0) h+='<a class="revlesson" id="revLesson" href="./">See the lesson</a>';
@@ -3992,9 +4062,11 @@ function renderPanel(){
 function dotPad(){ return !!(G.decimalPad && G.decimalPad(P)); }
 function padSep(){ return G.padSep ? G.padSep(P) : null; }
 function typedShow(){ return G.fmtTyped ? G.fmtTyped(cur.typed, P) : cur.typed; }
+function fracPad(){ return !!(G.fracPad && G.fracPad(P)); }
+function typedHTML(){ return G.typedHTML ? G.typedHTML(cur.typed, P) : esc(typedShow()); }
 function hintList(p){ return G.hints(p||P); }
-function hintHTML(){ var h="", hs=hintList(); for(var i=0;i<cur.hints;i++) h+='<div class="hint">💡 '+esc(hs[i])+'</div>'; return h; }
-function feedback(cls,msg){ cur.fb={cls:cls,msg:msg}; var f=$("feedback"); f.className="feedback "+cls; f.innerHTML=esc(msg); }
+function hintHTML(){ var h="", hs=hintList(); for(var i=0;i<cur.hints;i++) h+='<div class="hint">💡 '+tx(hs[i])+'</div>'; return h; }
+function feedback(cls,msg){ cur.fb={cls:cls,msg:msg}; var f=$("feedback"); f.className="feedback "+cls; f.innerHTML=tx(msg); }
 /* feedback rule (25 Oct 2026): a wrong step says "Not yet" plus a pointer to the next thing to check */
 function notYet(m){ return /^Not yet\b/.test(m) ? m : "Not yet. "+m; }
 function notYetSay(m){ return ["Not yet.", String(m).replace(/^Not yet\.\s*/,"")]; }
@@ -4011,7 +4083,7 @@ function check(){
 }
 /* ---------- life cards ---------- */
 function lifeCard(i){ return G.LIFE[((i%G.LIFE.length)+G.LIFE.length)%G.LIFE.length]; }
-function lifeHTML(L){ return '<div class="life" id="lifeCard"><div class="lemoji">'+L.emoji+'</div><h3>Where do we use this in real life?</h3><p class="center" style="font-weight:700;margin:0">'+esc(L.title)+'</p><p>'+esc(L.text)+'</p><p class="rule">'+esc(L.rule)+'</p></div>'; }
+function lifeHTML(L){ return '<div class="life" id="lifeCard"><div class="lemoji">'+L.emoji+'</div><h3>Where do we use this in real life?</h3><p class="center" style="font-weight:700;margin:0">'+esc(L.title)+'</p><p>'+tx(L.text)+'</p><p class="rule">'+tx(L.rule)+'</p></div>'; }
 
 /* ---------- working step UI (same pattern as Games 1 and 3) ---------- */
 var FAST_FROM=3;
@@ -4030,25 +4102,25 @@ function sheetHTML(upto,on,next,tap){
   var ls=cur.plan.lines, h='<div class="sheet" id="sheet">', tg=tap?'button':'div';
   for(var i=0;i<upto;i++){ var L=ls[i];
     h+='<'+tg+' class="wline'+(on===i?' on':'')+(L.check?' wcheck':'')+'" data-wl="'+i+'" id="wline'+i+'"><span class="wnum">'+wLabel(L,i)+'</span><span class="wbody">'+
-      (L.answer?'<span class="wans">'+esc(L.stmt)+'</span>':'<span class="weq">'+esc(L.eq)+(L.check?' ✓':'')+'</span><span class="wst">'+esc(L.stmt)+'</span>')+'</span></'+tg+'>'; }
+      (L.answer?'<span class="wans">'+tx(L.stmt)+'</span>':'<span class="weq">'+tx(L.eq)+(L.check?' ✓':'')+'</span><span class="wst">'+tx(L.stmt)+'</span>')+'</span></'+tg+'>'; }
   if(next!=null){ var X=ls[next]; h+='<div class="wline next" id="wlineNext"><span class="wnum">'+wLabel(X,next)+'</span><span class="wbody">'+(X.answer?'Answer sentence?':(X.check?'Check?':'Number sentence?'))+'</span></div>'; }
   return h+'</div>';
 }
-function whyHTML(L){ return '<div class="why" id="whyBox"><div class="whyh">🤔 Why this line?</div>'+esc(L.why)+(L.check?'':'<div class="from">Comes from: <b>'+esc(L.tag)+'</b> (glowing on the model)</div>')+'</div>'; }
+function whyHTML(L){ return '<div class="why" id="whyBox"><div class="whyh">🤔 Why this line?</div>'+tx(L.why)+(L.check?'':'<div class="from">Comes from: <b>'+tx(L.tag)+'</b> (glowing on the model)</div>')+'</div>'; }
 function renderWorking(){
   var w=cur.work, ls=cur.plan.lines, h='<h2>4. Write the working ✏️</h2>';
   if(w.stage==="choose"){
     h+='<p>Write the working on your own first, or build it with me line by line?</p><div class="rowbtns"><button class="big green" id="fastBtn">I can do it ✏️</button><button class="ghost" id="teachBtn">Teach me line by line</button></div>';
   } else if(w.stage==="paper"){
     h+='<p class="prompt">'+(w.mode==="memory"?'From memory ✏️':'Your turn ✏️')+'</p><p>'+(w.mode==="memory"?'Draw '+esc(G.drawWhat)+'. Then write:':'On your paper, write:')+'</p>';
-    h+='<ul class="wlist"><li>each number sentence with a short statement</li><li>the answer sentence with the unit</li><li>a check: put the answer back and see if it works</li></ul><p class="muted">The model working stays hidden until you tap the button.</p><div class="rowbtns"><button class="big green" id="wroteBtn">I\'ve written it ✓</button></div>';
+    h+='<ul class="wlist">'+(G.paperItems?G.paperItems.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join(''):'<li>each number sentence with a short statement</li><li>the answer sentence with the unit</li><li>a check: put the answer back and see if it works</li>')+'</ul><p class="muted">The model working stays hidden until you tap the button.</p><div class="rowbtns"><button class="big green" id="wroteBtn">I\'ve written it ✓</button></div>';
   } else if(w.stage==="ask"||w.stage==="why"){
     var shown=w.stage==="why"?w.k+1:w.k;
     if(w.stage==="ask" && w.k===0 && S.idx<2) h+='<p class="muted wintro">Each line: a number sentence, then a short statement. The last lines are the answer sentence and the check.</p>';
     h+=sheetHTML(shown, w.stage==="why"?w.k:null, w.stage==="ask"?w.k:null, false);
     if(w.stage==="ask"){ var L=ls[w.k];
-      h+='<p class="wask" id="wask">'+esc(L.ask)+'</p><div class="choices wchoices'+(L.answer?' sent':'')+'">'+L.choices.map(function(c,i){ return '<button class="choice'+(w.fb&&w.fb.i===i?' no':'')+'" data-wc="'+i+'">'+esc(c.t)+'</button>'; }).join('')+'</div>';
-      h+='<div class="feedback'+(w.fb?' try':'')+'" id="wfb">'+(w.fb?esc(w.fb.msg):'')+'</div>';
+      h+='<p class="wask" id="wask">'+tx(L.ask)+'</p><div class="choices wchoices'+(L.answer?' sent':'')+'">'+L.choices.map(function(c,i){ return '<button class="choice'+(w.fb&&w.fb.i===i?' no':'')+'" data-wc="'+i+'">'+tx(c.t)+'</button>'; }).join('')+'</div>';
+      h+='<div class="feedback'+(w.fb?' try':'')+'" id="wfb">'+(w.fb?tx(w.fb.msg):'')+'</div>';
     } else { h+=whyHTML(ls[w.k]); h+='<div class="rowbtns">'+(w.k<ls.length-1?'<button class="big" id="nextLineBtn">Next line ➡️</button>':'<button class="big green" id="toPaperBtn">Now write it on paper ✏️</button>')+'</div>'; }
   } else if(w.stage==="check"){
     h+='<p class="wintro">'+(w.after==="compare"?'<b>Compare</b> with your paper.':'<b>Now write it on your paper.</b>')+' Tap a line to see why.</p>'+sheetHTML(ls.length,w.open,null,true);
@@ -4064,7 +4136,7 @@ function workCaption(){
   var i=(w.stage==="ask"||w.stage==="why")?w.k:(w.stage==="check"?w.open:-1);
   if(i<0) return finalCaption()+(w.stage==="paper"&&w.mode==="memory"?" Draw it on your paper.":"");
   var L=cur.plan.lines[i];
-  return (L.answer?"The answer sentence":(L.check?"The check line":"Line "+(i+1)))+" comes from <b>"+esc(L.tag)+"</b>. Look for the glow ✨";
+  return (L.answer?"The answer sentence":(L.check?"The check line":"Line "+(i+1)))+" comes from <b>"+tx(L.tag)+"</b>. Look for the glow ✨";
 }
 function workRefresh(){ setCaption(workCaption()); renderBars(); renderPanel(); }
 function bindWorking(el){
@@ -4103,9 +4175,10 @@ function bindPanel(){
   el.querySelectorAll("[data-k]").forEach(function(b){ b.onclick=function(){ var k=b.getAttribute("data-k");
     var lim=dotPad()?7:5;
     if(k==="del") cur.typed=cur.typed.slice(0,-1); else if(k==="clr") cur.typed="";
+    else if(k==="/"){ if(fracPad() && cur.typed.indexOf("/")<0 && cur.typed.length<lim) cur.typed+="/"; }
     else if(k==="."){ if(cur.typed.indexOf(".")<0 && cur.typed.length<lim) cur.typed=(cur.typed===""?"0":cur.typed)+"."; }
     else if(cur.typed.length<lim) cur.typed=(cur.typed==="0"?"":cur.typed)+k;
-    $("ansbox").innerHTML=esc(typedShow())||"&nbsp;"; }; });
+    $("ansbox").innerHTML=typedHTML()||"&nbsp;"; }; });
   if($("hintBtn")) $("hintBtn").onclick=function(){ if(cur.hints<3) MathHistory.hint(); cur.hints=Math.min(3,cur.hints+1); if(cur.hints>=2) cur.hl=G.hintHL(P); renderBars(); renderPanel(); tell("Here's a hint. "+hintList()[cur.hints-1].replace(/___/g,"blank")); };
   if($("checkBtn")) $("checkBtn").onclick=check;
   if($("revLesson")) $("revLesson").onclick=function(e){ e.preventDefault(); try{ localStorage.setItem(MODE_KEY,"lesson"); }catch(err){} location.href="./"; };
@@ -4245,6 +4318,7 @@ function allLunaLines(){
   var plan=workingPlan(p),L=plan.lines.filter(function(x){return x.check;})[0];
   if(L){var ok=L.choices.filter(function(c){return c.ok;})[0];out.push("Yes! "+wSay(ok.t)+" is "+L.eq.split(" = ")[1]+". "+L.stmt+" Your answer checks out.");}
   if(G.formatMsg){["1","1.","1.2","1.234","1.2345","1.00","9999"].forEach(function(v){out.push(G.formatMsg(p,v));});}
+  if(G.extraLines) out=out.concat(G.extraLines(p));
  });
  out.push("Small numbers are on.","Big numbers are back on.");P=saveP;cur=saveCur;return out.filter(Boolean);
 }
