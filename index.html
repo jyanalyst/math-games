@@ -1690,7 +1690,8 @@ function openSheet(){
   var q=C.playOf(P), sets=P.sets||[], row=null, setBox=null;
   var mark=function(){ var bs=card.querySelectorAll("[data-wear]");
     Array.prototype.forEach.call(bs, function(b){ var id=b.getAttribute("data-wear"), set=b.getAttribute("data-set-wear");
-      b.setAttribute("aria-pressed", String(set ? P.setWear===set : id==="none" ? (!P.wear && !q.wear && !P.setWear) : (P.wear===id || q.wear===id))); }); };
+      var on=set ? P.setWear===set : id==="none" ? (!P.wear && !q.wear && !P.setWear) : (P.wear===id || q.wear===id); b.setAttribute("aria-pressed", String(on));
+      var lb=set ? b.querySelector(".pethomesetlbl") : null; if(lb) lb.textContent=on ? "Wearing" : "Wear"; }); };
   var dressed=function(){ save(s); draw(false); mark(); setPillNow(); say.textContent="Looking good!"; drawCorner(); };
   if(saved && P.stage!=="egg" && (P.outfits.length || q.gear.length || sets.length)){
     row=el("div", null, "petoutfits pethomeoutfits"); row.id="petHomeOutfits";
@@ -1710,7 +1711,7 @@ function openSheet(){
       if(G.done){
         var b=btn(null, "petHomeWear-set-"+S.id, "petbtn petwear petquiet pethomesetbtn"); b.setAttribute("data-wear", "set-"+S.id); b.setAttribute("data-set-wear", S.id);
         b.setAttribute("aria-label", "Wear the "+S.label);
-        var im=el("img", null, "pethomesetthumb"); im.src=BASE+C.setArt(P, S.id)+".webp"; im.alt=""; im.draggable=false; b.appendChild(im); b.appendChild(el("span", "Wear"));
+        var im=el("img", null, "pethomesetthumb"); im.src=BASE+C.setArt(P, S.id)+".webp"; im.alt=""; im.draggable=false; b.appendChild(im); b.appendChild(el("span", "Wear", "pethomesetlbl"));
         b.onclick=function(){ C.wearSet(P, P.setWear===S.id ? null : S.id); dressed(); }; // the worn one again: take it off
         c.appendChild(b);
       } else { var pr=el("p", C.setText(G), "pethomesetprog"); pr.id="petHomeSetProg-"+S.id; c.appendChild(pr); }
