@@ -3357,6 +3357,12 @@ function guessQ(){
   return P.kind==="equal" ? "To make them equal, how much must move: the whole gap, half the gap, or double the gap?"
     : "After the move, "+N(P).r+" has 2 units and "+N(P).g+" has 1 unit. How many equal units will the total be?";
 }
+/* choice order (12 Dec 2026): the Guess buttons are shown in a mixed order, fixed by the problem, so the matching guess is not always in the same place.
+   Each button keeps its own value (data-pred), so the guess note is unchanged. Working choices are already rotated by the plan. */
+function choiceHash(t){ var h=2166136261; t=String(t); for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function choiceOrder(n, seed){ var idx=[], i; for(i=0;i<n;i++) idx.push(i); var x=choiceHash(seed)||1;
+  for(i=n-1;i>0;i--){ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; var j=x%(i+1), t=idx[i]; idx[i]=idx[j]; idx[j]=t; } return idx; }
+function guessChoicesShown(){ var cs=guessChoices(); return choiceOrder(cs.length, storyText(P)+"|"+questionText(P)+"|"+cur.guessType).map(function(i){ return cs[i]; }); }
 function guessChoices(){
   if(cur.guessType==="total") return [["more","More"],["less","Less"],["same","The same"]];
   return P.kind==="equal" ? [["whole","The whole gap"],["half","Half the gap"],["double","Double the gap"]] : [["2","2 units"],["3","3 units"],["4","4 units"]];
@@ -3485,7 +3491,7 @@ function renderPanel(){
   var el=$("panel"), h="", n=N(P);
   if(cur.phase==="predict"){
     h+='<h2>1. Make a guess</h2><p>'+esc(guessQ())+' There is no wrong guess!</p>';
-    h+='<div class="choices">'+guessChoices().map(function(c){return '<button class="choice" data-pred="'+c[0]+'">'+esc(c[1])+'</button>';}).join("")+'</div>';
+    h+='<div class="choices">'+guessChoicesShown().map(function(c){return '<button class="choice" data-pred="'+c[0]+'">'+esc(c[1])+'</button>';}).join("")+'</div>';
   } else if(cur.phase==="move"){
     h+='<h2>2. Watch the move</h2><p>Tap the orange <b>Move</b> button. Watch the <b>total bracket</b> on the After model.</p>';
   } else if(cur.phase==="answer"){

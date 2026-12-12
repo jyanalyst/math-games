@@ -3614,12 +3614,25 @@ function bindCk(){ var c=cur && cur.ck, box=$("csslot")||$("barbtns"); if(!c || 
   if($("csOpen")) $("csOpen").onclick=function(){ c.state="open"; renderBarBtns(); tell(CK_SAY.intro); };
 }
 
+/* ---------- choice order (12 Dec 2026): games write the right Draw-the-model choice first, so the shared renderer
+   shows the choices of every "Draw the model" step in a mixed order. The order comes from the problem and the step,
+   so it stays the same on a wrong tap, a hint or a reload, and it is spread over the positions across problems.
+   Each button keeps its own choice (data-bc = its place in the game's list), so checking the tap is unchanged.
+   The Guess buttons are mixed the same way (a guess is never marked wrong, but the matching guess should not sit in one place either). Working choices are already rotated by the plan. ---------- */
+function choiceHash(t){ var h=2166136261; t=String(t); for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function choiceOrder(n, seed){
+  var idx=[], i; for(i=0;i<n;i++) idx.push(i);
+  var x=choiceHash(seed)||1;
+  for(i=n-1;i>0;i--){ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; var j=x%(i+1), t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+  return idx;
+}
+function buildSeed(k){ return (HISTORY_GAME||"")+"|"+G.story(P)+"|"+G.question(P)+"|"+k; }
 /* ---------- panels ---------- */
 function renderPanel(){
   var el=$("panel"), h="";
   if(cur.phase==="predict"){
     h+='<h2>1. Make a guess</h2><p>'+tx(cur.guess.q)+' There is no wrong guess!</p>';
-    h+='<div class="choices">'+cur.guess.choices.map(function(c){return '<button class="choice" data-pred="'+esc(c[0])+'">'+tx(c[1])+'</button>';}).join("")+'</div>';
+    h+='<div class="choices">'+choiceOrder(cur.guess.choices.length, buildSeed("g")).map(function(i){ var c=cur.guess.choices[i]; return '<button class="choice" data-pred="'+esc(c[0])+'">'+tx(c[1])+'</button>'; }).join("")+'</div>';
   } else if(cur.phase==="build"){
     var steps=G.build(P), s=steps[cur.b];
     h+='<h2>2. Draw the model ✏️</h2>'+(cur.b===0&&cur.prediction?'<p class="muted">'+tx(guessNote())+'</p>':'');
@@ -3628,7 +3641,7 @@ function renderPanel(){
       h+='<div class="cntrow"><button class="ghost" id="cMinus" aria-label="take one away">− 1</button><span class="ansbox" id="cnt">'+cur.count+'</span><button class="ghost" id="cPlus" aria-label="add one">+ 1 '+esc(s.unitName||"unit")+'</button></div>';
       h+='<div class="rowbtns"><button class="big green" id="cDone">That\'s right ✓</button></div>';
     } else {
-      h+='<div class="choices wchoices sent">'+s.choices.map(function(c,i){ return '<button class="choice'+(cur.bfb&&cur.bfb.i===i?' no':'')+'" data-bc="'+i+'">'+tx(c[1])+'</button>'; }).join('')+'</div>';
+      h+='<div class="choices wchoices sent">'+choiceOrder(s.choices.length, buildSeed(cur.b)).map(function(i){ var c=s.choices[i]; return '<button class="choice'+(cur.bfb&&cur.bfb.i===i?' no':'')+'" data-bc="'+i+'">'+tx(c[1])+'</button>'; }).join('')+'</div>';
     }
     h+='<div class="feedback'+(cur.bfb?' try':'')+'" id="bfb">'+(cur.bfb?tx(cur.bfb.msg):'')+'</div>';
     h+='<p class="muted">Step '+(cur.b+1)+' of '+steps.length+'</p>';
