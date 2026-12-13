@@ -551,1024 +551,884 @@ return {gameId:GAME_ID, key:KEY,
 })();
 </script>
 <!--HISTORY-END-->
-<!--GAME-PET-START-->
+<!--GAME-HERO-START-->
 <style>
-.petov{position:fixed;inset:0;z-index:9000;background:#2a2350b3;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
-.petcard{position:relative;width:min(640px,100%);max-height:calc(100% - 8px);overflow:auto;border-radius:24px;background:#cfeec0 center/cover no-repeat;box-shadow:0 10px 30px #0004;padding:16px 18px 18px;box-sizing:border-box;text-align:center;font-family:inherit}
-.pettop{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.petstage{background:#fff;color:#4b3fd6;font-weight:800;border-radius:999px;padding:4px 14px;font-size:18px;box-shadow:0 2px 6px #0002}
-.petname{background:#fffd;color:#3a2f8f;font-weight:800;border-radius:12px;padding:4px 12px;font-size:20px}
-.petname:empty{display:none}
-.petstagebox{height:330px;display:flex;align-items:flex-end;justify-content:center;margin:6px 0 4px}
-.petfig{position:relative;width:250px;max-width:70%;}
-.petfig-sleep{width:300px}.petfig-tiko,.petfig-meri{width:275px}
-.petimg{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;filter:drop-shadow(0 8px 6px #0003);user-select:none;-webkit-user-select:none}
-.petacc{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(0 2px 2px #0003)}
-.petacc-behind{z-index:-1}
-.petfig{isolation:isolate}
-.petzz{position:absolute;right:-6%;top:-4%;font-size:42px}
-.petsay{position:relative;display:inline-block;background:#fff;border-radius:18px;padding:12px 18px;margin:6px auto 12px;font-size:21px;line-height:1.35;color:#2c2457;max-width:92%;box-shadow:0 3px 10px #0002;font-weight:700}
-.petsay:empty{display:none}
-.petsay:before{content:"";position:absolute;top:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:#fff}
-.petacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
-.petbtn{font:inherit;font-size:19px;font-weight:800;border:0;border-radius:16px;padding:12px 20px;min-height:48px;background:#7c6cf0;color:#fff;cursor:pointer;box-shadow:0 3px 0 #5a4bd0}
-.petquiet{background:#fff;color:#4b3fd6;box-shadow:0 2px 0 #cfc8ff;border:2px solid #cfc8ff}
-.petwear[aria-pressed="true"]{outline:4px solid #ffd54a}
-.petform{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;background:#fffe;border-radius:16px;padding:10px 12px}
-.petform label{width:100%;font-weight:800;font-size:19px;color:#3a2f8f}
-.petform input{font:inherit;font-size:22px;border:2px solid #cfc8ff;border-radius:12px;padding:8px 12px;width:230px}
-.petswatches,.petoutfits{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
-.petswatch{font:inherit;font-weight:800;font-size:16px;min-width:84px;min-height:64px;border-radius:16px;border:3px solid #fff;color:#3a2f8f;cursor:pointer;box-shadow:0 2px 6px #0003}
-.petswatch[aria-pressed="true"]{outline:4px solid #4b3fd6}
-.petsw-mint{background:#cfeee0}.petsw-sky{background:#bfe0f7}.petsw-lilac{background:#d9ccf2}.petsw-peach{background:#ffc9b0}.petsw-butter{background:#fbefa8}.petsw-rose{background:#f6c8d4}
-.petbook{background:#fffffff0;border-radius:18px;padding:12px 14px;margin-top:8px}
-.petcard.petbookon>.pettop,.petcard.petbookon>.petstagebox,.petcard.petbookon>.petsay,.petcard.petbookon>.petacts{display:none}
-.petbook h2{margin:4px 0;color:#4b3fd6;font-size:26px}.petbook h3{margin:12px 0 6px;color:#4b3fd6}
-.petsmall{font-size:14px;color:#555;display:block}
-.petbookrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.petslot{width:150px;background:#f4f1ff;border-radius:14px;padding:8px;box-sizing:border-box}
-.petslot img{width:100%;height:120px;object-fit:contain}
-.petslot-acc img{height:70px}
-.petslot-locked img{filter:brightness(0) opacity(.18)}
-.petslot b{display:block;color:#3a2f8f;font-size:17px}
-.pethop{animation:pethop .9s ease-out 2}
-.petwobble{animation:petwob 1.2s ease-in-out infinite}
-.pethatch,.petgrow{animation:petpop .8s ease-out}
-.petbye .petfig{animation:petwave .6s ease-in-out 2}
-@keyframes pethop{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px)}}
-@keyframes petwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
-@keyframes petpop{0%{transform:scale(.6);opacity:.2}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-@keyframes petwave{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
-@media (prefers-reduced-motion:reduce){.pethop,.petwobble,.pethatch,.petgrow,.petbye .petfig{animation:none}}
-.petweek{border-top:2px dashed #e4e0ff;margin-top:14px;padding-top:6px}
-.petswitchrow{display:flex;align-items:center;gap:12px;margin:6px 0}
-.petswitch{position:relative;width:64px;height:36px;border-radius:999px;border:0;background:#c9c4dc;cursor:pointer;flex:none}
-.petswitch[aria-checked="true"]{background:#4caf6a}
-.petknob{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
-.petswitch[aria-checked="true"] .petknob{left:32px}
-.petswitchlabel{font-size:17px;font-weight:700;color:#333}
-/* ---- "Guess the bar" (one optional round after a finished Lesson), bonus gear, meadow moments ---- */
-.petgear{display:block}.petgear svg,.petslotgear svg{display:block;width:100%;height:auto}
-.petcard.petplaying .petstagebox{height:130px}
-.petcard.petplaying .petfig{width:110px}
-.petcard.petplaying .petimg{max-height:125px}
-.petround{width:100%;background:#fffffff2;border-radius:18px;padding:10px 12px;box-sizing:border-box;text-align:left}
-.petstory{font-size:20px;line-height:1.35;margin:2px 0 8px;color:#2d3047;font-weight:700}
-.petopts{display:flex;flex-direction:column;gap:8px}
-.petopt{position:relative;display:flex;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;background:#f4f1ff;border:3px solid #e4e0ff;border-radius:16px;padding:8px 10px;cursor:pointer;min-height:64px}
-.petopt:disabled{cursor:default}
-.petopttag{flex:none;width:34px;height:34px;border-radius:50%;background:#7c6cf0;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
-.petopt-right{border-color:#2e9d5b;background:#e3f6e8;box-shadow:0 0 0 4px #ffd84d}
-.petopt-no{opacity:.45}
-.petreveal{background:#f4f1ff;border:3px solid #b3a9ff;border-radius:16px;padding:8px 10px}
-.petbars{flex:1 1 auto;display:flex;align-items:stretch;gap:8px;min-width:0}
-.petbrows{flex:1 1 auto;min-width:0}
-.petbrow{display:flex;align-items:center;gap:8px;margin:3px 0}
-.petbname{flex:0 0 78px;text-align:right;font-weight:700;font-size:15px;color:#2d3047}
-.petbtrack{position:relative;flex:1 1 auto;height:30px}
-.petseg{position:absolute;top:0;height:30px;box-sizing:border-box;border-radius:6px;background:#7c6cf0}
-.petseg-r2.petseg-main,.petseg-b,.petseg-ub{background:#22a39f}
-.petseg-unit,.petseg-ub{border-right:3px solid #fff}
-.petseg-extra{background:#b3a9ff;border:3px solid #7c6cf0}
-.petseg-gain{background:#f2a541}
-.petseg-hole{background:repeating-linear-gradient(135deg,rgba(239,111,108,.35) 0 8px,rgba(239,111,108,.12) 8px 16px);border:3px dashed #ef6f6c}
-.petseg-left{background:repeating-linear-gradient(135deg,#f2a541 0 8px,#f7c98a 8px 16px)}
-.petseg-part{background:linear-gradient(to right,#f2a541 0 45%,transparent 45%);border:3px dashed #7c6cf0}
-.petseglab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:800;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3)}
-.petseg-hole .petseglab,.petseg-left .petseglab,.petseg-extra .petseglab{color:#2d3047;text-shadow:none}
-.petbside{flex:0 0 auto;display:flex;align-items:center;border-left:4px solid #2d3047;border-radius:0 0 0 0;padding-left:8px;font-weight:800;font-size:15px;color:#2d3047;white-space:nowrap}
-.petgridwrap{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-.petgridin{display:flex;align-items:center;gap:6px}
-.petgrid{display:grid;gap:0;border:2px solid #c9c4dc}
-.petcell{width:22px;height:22px;box-sizing:border-box;border:1px solid #d8d3ee;background:#fff}
-.petgrid-area .petcell{background:#b3a9ff}
-.petgrid-perim{border:5px solid #7c6cf0}
-.petgrid-half{border-top:5px solid #7c6cf0;border-left:5px solid #7c6cf0}
-.petgridw,.petgridh{font-weight:800;font-size:15px;color:#2d3047}
-.petline{position:relative;flex:1 1 auto;height:62px;margin:0 22px}
-.petlinebar{position:absolute;left:0;top:30px;height:4px;background:#2d3047;border-radius:2px}
-.pettick{position:absolute;top:22px;width:4px;height:20px;margin-left:-2px;background:#2d3047;border-radius:2px}
-.petticklab{position:absolute;top:44px;transform:translateX(-50%);font-size:14px;font-weight:800;color:#2d3047;white-space:nowrap}
-.petjump{position:absolute;top:6px;height:22px;box-sizing:border-box;border:3px solid #f2a541;border-bottom:0;border-radius:40px 40px 0 0}
-.petslotgear{display:block;width:70px;height:70px;margin:0 auto}
-.petslot-locked .petslotgear{filter:brightness(0) opacity(.18)}
-.petslot-sticker img{height:90px}
-.petbookpage{border-top:2px dashed #e4e0ff;margin-top:12px;padding-top:4px}
-@media (prefers-reduced-motion:reduce){.petopt-right{box-shadow:none}}
-.petofferq{flex-basis:100%;margin:0;text-align:center;font-size:20px;font-weight:700;color:#2c2457;background:#ffffffd9;border-radius:14px;padding:8px 12px}
-/* ---- home corner (#petHomeCorner) + home sheet (#petHome): mood Happy / Bored / Sad. Cues sit BESIDE the pet, never on its head ---- */
-.pethome{display:flex;align-items:center;gap:12px;max-width:520px;margin:8px auto 12px;padding:8px 14px 8px 8px;box-sizing:border-box;min-height:120px;max-height:160px;overflow:hidden;background:#eef8e6;border:2px solid #d6eec6;border-radius:20px;box-shadow:0 3px 10px #0001;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
-.pethome:focus-visible{outline:4px solid #7c6cf0;outline-offset:2px}
-.pethome[aria-disabled="true"]{cursor:default;opacity:.85}
-.pethomefigwrap{position:relative;flex:none;width:138px;height:124px;display:flex;align-items:flex-end;justify-content:flex-start}
-.pethomemover{width:104px;display:flex;align-items:flex-end;justify-content:center}
-.pethomefigwrap .petfig{width:100px;max-width:100%}
-.pethomefigwrap .petfig-egg{width:78px}
-.pethomefigwrap .petimg{max-height:118px;filter:drop-shadow(0 4px 3px #0003)}
-.pethomefigwrap .petzz{font-size:22px}
-.pethomecue{position:absolute;right:0;top:38%;width:32px;pointer-events:none}
-.pethomecue svg{display:block;width:100%;height:auto}
-.pethomecue-sad{width:20px;top:46%;right:6px}
-.petdroop{transform:translateY(5px) rotate(-3deg) scale(.96);transform-origin:50% 100%}
-.petcalm{transform:rotate(2deg);transform-origin:50% 100%}
-.pethomeinfo{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px}
-.pethometop{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.pethomename{font-size:20px;font-weight:800;color:#3a2f8f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.pethomestage{font-size:14px;font-weight:800;color:#4b3fd6;background:#fff;border-radius:999px;padding:2px 10px}
-.petmood{font-size:14px;font-weight:800;border-radius:999px;padding:2px 10px;color:#2c2457}
-.petmood-happy{background:#c9efc0}.petmood-bored{background:#fbefa8}.petmood-sad{background:#cfe4f7}
-.pethomeline{margin:0;font-size:16px;line-height:1.3;color:#2c2457;font-weight:700}
-.pethomesmall{font-size:14px;color:#555;font-weight:600}
-.pethomecard .pettop{flex-wrap:wrap}
-.pethomecard .petmood{font-size:17px;padding:4px 14px;box-shadow:0 2px 6px #0002}
-.pethomefigbtn{display:flex;justify-content:center;align-items:flex-end;margin:8px auto 4px;padding:0;border:0;background:none;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
-.pethomecard .pethomefigwrap{width:240px;height:230px}
-.pethomecard .pethomemover{width:190px}
-.pethomecard .pethomefigwrap .petfig{width:180px}
-.pethomecard .pethomefigwrap .petfig-egg{width:140px}
-.pethomecard .pethomefigwrap .petimg{max-height:220px}
-.pethomecard .pethomecue{width:48px}.pethomecard .pethomecue-sad{width:30px;right:10px}
-.pethomesheetline{margin:2px auto;max-width:92%;font-size:17px;font-weight:700;color:#2c2457;background:#ffffffd9;border-radius:12px;padding:4px 10px;display:table}
-.pethomesheetline.pethomesmall{font-size:15px;color:#444}
-.pethomeoutfits{margin:10px 0}
-.pethomecard .petacts{margin-top:8px}
-.petcard.petbookon>.pethomebody{display:none}
-.pethomewave{animation:pethomewave .7s ease-in-out 2;transform-origin:50% 100%}
-.petwobble1{animation:petwob 1.2s ease-in-out 1}
-@keyframes pethomewave{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-5deg)}70%{transform:translateY(-6px) rotate(5deg)}}
-@media (prefers-reduced-motion:reduce){.pethomewave,.petwobble1,.pethome .pethop,.pethomecard .pethop{animation:none}}
-/* ---- fitted sets (Rare / Epic / Legendary): one separate picture of the pet in the set, worn instead of the base art.
-   No tint or colour filter on the set art (only the drop-shadow of .petimg). Pills: white bold text on blue, purple, gold. ---- */
-.petsetpill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800;line-height:1.3;color:#fff;text-shadow:0 1px 1px #0005;white-space:nowrap;vertical-align:middle}
-.petset-rare{background:#3d7fe0}.petset-epic{background:#8a5cd6}.petset-legendary{background:#b8860b}
-.petstagebox{position:relative}
-.petsetbadge{position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:20px;padding:5px 18px;box-shadow:0 2px 6px #0003}
-.petwearset{display:inline-flex;align-items:center;gap:6px}
-.petwearset .petsetpill{font-size:13px}
-.petslot-set .petsetpill{margin-bottom:4px}
-.pethomecard .pethometop .petsetpill,.pethomecard .pettop .petsetpill{font-size:17px;padding:4px 14px;box-shadow:0 2px 6px #0002}
-.pethomesets{margin:10px auto 4px;max-width:96%;background:#ffffffd9;border-radius:16px;padding:6px 10px 10px;box-sizing:border-box}
-.pethomesetshead{margin:2px 0 6px;color:#4b3fd6;font-size:19px}
-.pethomesetcards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.pethomesetcard{flex:1 1 150px;max-width:190px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#f4f1ff;border-radius:14px;padding:8px;box-sizing:border-box}
-.pethomesettop{display:flex;flex-direction:column;align-items:center;gap:3px}
-.pethomesetname{color:#3a2f8f;font-size:16px}
-.pethomesetbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 14px;font-size:16px}
-.pethomesetthumb{display:block;width:72px;height:72px;object-fit:contain}
-.pethomesetprog{margin:0;font-size:15px;font-weight:700;color:#444;line-height:1.3}
+/* Crystal Quest Hero (home corner, Hero screen, Victory card, Bring Hero). iPad portrait 820x1180 first; big touch targets. */
+.herocorner,.herocard{--hr-rare:#3b82f6;--hr-epic:#a855f7;--hr-leg:#f59e0b;--hr-ink:#1f2340;--hr-soft:#5b5f7a;--hr-navy:#1b2147}
+.herocorner{box-sizing:border-box;max-width:640px;margin:18px auto;padding:18px 20px;border-radius:22px;background:linear-gradient(160deg,#f3f1ff,#e8f0ff);box-shadow:0 3px 12px #0002;text-align:left;color:var(--hr-ink)}
+.herocornertitle{margin:0 0 6px;font-size:24px}
+.herocornerbody{display:flex;gap:16px;align-items:center}
+.herocornerfig{flex:0 0 auto;width:132px;height:170px;padding:4px;border:0;border-radius:18px;background:radial-gradient(circle at 50% 40%,#3a4590,var(--hr-navy));cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.herocornerfig .heroportrait{max-width:100%;max-height:100%}
+.herocornerslots{display:flex;gap:8px;margin:8px 0}
+.herocornerslot .heroitem{width:48px;height:48px}
+.herocorner .heroinfo{flex:1 1 auto;min-width:0}
+.heroov{position:fixed;inset:0;z-index:9000;background:rgba(15,18,40,.62);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
+.herocard{box-sizing:border-box;width:100%;max-width:760px;margin:auto 0;padding:20px 22px 22px;border-radius:24px;background:#fbfaff;color:var(--hr-ink);text-align:left;box-shadow:0 10px 40px #0005;font-size:18px;line-height:1.35}
+.herohead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.herotitle{margin:0;font-size:28px}
+.herovictory .herotitle{font-size:34px;color:#7a4c00;letter-spacing:.5px}
+.herokind,.herohelp{margin:4px 0 10px;color:var(--hr-soft);font-size:17px}
+.herotop{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.herofig{flex:0 0 auto;width:200px;height:250px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#3a4590,var(--hr-navy));display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.heroportrait{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.heroinfo{flex:1 1 280px;min-width:0}
+.heroname{margin:0 0 6px;font-size:22px;font-weight:700}
+.herogain{margin:0 0 6px;font-size:30px;font-weight:800;color:#2f6b1f}
+.herolevelup{display:inline-block;margin:8px 0 0;padding:6px 14px;border-radius:999px;background:linear-gradient(90deg,#ffd76a,#ffb020);color:#4a2c00;font-weight:800;font-size:20px;animation:herolvl 1.4s ease-in-out 2}
+@keyframes herolvl{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.heroxp{margin:4px 0 8px}
+.heroxpbar{height:16px;border-radius:999px;background:#dcdff2;overflow:hidden}
+.heroxpbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#5bc0ff,#7c5cff);transition:width .9s ease-out}
+.heroxptext{display:block;margin-top:3px;font-size:15px;color:var(--hr-soft)}
+.herostats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.herostat{padding:6px 8px;border-radius:12px;background:#eef0fb;display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
+.herostatk{color:var(--hr-soft);font-weight:600}
+.herostatv{font-size:18px}
+.heropickers{display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0 4px}
+.herorow{display:flex;gap:8px;flex-wrap:wrap}
+.herobtn{min-height:48px;min-width:48px;padding:10px 18px;border-radius:14px;border:2px solid #c9cbe6;background:#fff;color:var(--hr-ink);font-size:18px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.herobtn:focus-visible,.heroclasscard:focus-visible,.herobagbtn:focus-visible,.herocornerfig:focus-visible,.heroswitch:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+.herobtn[disabled]{opacity:.45;cursor:default}
+.herogo{background:#5a4bd6;border-color:#5a4bd6;color:#fff}
+.heroquiet{background:#fff}
+.herobring{background:#0f766e;border-color:#0f766e;color:#fff}
+.herotoggle[aria-pressed="true"]{background:#e6e2ff;border-color:#5a4bd6;color:#2c2380}
+.heroacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.heroask{margin:10px 0;padding:12px 14px;border-radius:16px;background:#fff6dd;border:2px solid #f3cf6a}
+.heroask p{margin:0 0 8px}
+.herosub{margin:16px 0 8px;font-size:20px}
+.heroslots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.heroslot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:16px;background:#eef0fb;text-align:center}
+.heroslotname{font-size:14px;color:var(--hr-soft);font-weight:700}
+.heroslotitem{font-size:14px;line-height:1.2}
+.heroitem{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:14px;border:3px solid #c9cbe6;background:radial-gradient(circle,#2c3570,var(--hr-navy));overflow:hidden;flex:0 0 auto}
+.heroitem img{width:100%;height:100%;object-fit:contain}
+.heroitem-rare{border-color:var(--hr-rare)}
+.heroitem-epic{border-color:var(--hr-epic)}
+.heroitem-legendary{border-color:var(--hr-leg);box-shadow:0 0 10px #f59e0b88}
+.heroitem-empty{background:#e3e5f3;border-style:dashed}
+.heroitem-big{width:96px;height:96px}
+.herobag{display:flex;flex-wrap:wrap;gap:10px}
+.herobagbtn{position:relative;padding:3px;border:2px solid transparent;border-radius:16px;background:transparent;cursor:pointer;min-width:72px;min-height:72px}
+.herobagbtn[aria-pressed="true"]{border-color:#5a4bd6;background:#e6e2ff}
+.herobagon,.herobagup{position:absolute;right:2px;top:2px;min-width:22px;height:22px;border-radius:11px;font-size:13px;line-height:22px;text-align:center;color:#fff}
+.herobagon{background:#2f6b1f}
+.herobagup{background:#5a4bd6}
+.heroitempane,.herochest{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-top:14px;padding:14px;border-radius:18px;background:#f0eefc;border:2px solid #d9d4fb}
+.herochest-epic{border-color:#d6b8fb}
+.herochest-legendary{border-color:#f5cf7a;background:#fff8e6}
+.herochestlabel{flex:0 0 100%;margin:0;font-weight:800;font-size:16px;color:var(--hr-soft);text-transform:uppercase;letter-spacing:1px}
+.heroitemtext{flex:1 1 240px;min-width:0}
+.heroitemname{margin:4px 0;font-size:20px;font-weight:700}
+.heroitemstats{margin:0 0 6px;color:var(--hr-soft);font-size:16px}
+.herorar{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:800;color:#fff}
+.herorar-rare{background:var(--hr-rare)}
+.herorar-epic{background:var(--hr-epic)}
+.herorar-legendary{background:var(--hr-leg)}
+.herodiffs{display:flex;flex-wrap:wrap;gap:6px}
+.herodiff{padding:3px 9px;border-radius:10px;font-size:15px;font-weight:700}
+.herodiff-up{background:#dcf5d3;color:#245a14}
+.herodiff-down{background:#fde2e2;color:#8a1c1c}
+.herodiff-same{background:#e6e8f4;color:var(--hr-soft)}
+.herochests .heroacts{flex:0 0 100%}
+.herodone{display:inline-block;padding:10px 4px;font-weight:700;color:#2f6b1f}
+.heroconquer{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#fff1c9;font-weight:700}
+.herofoot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.herochoose{margin-top:6px}
+.heroclasscards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.heroclasscard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;border-radius:18px;border:3px solid #d5d7ee;background:#fff;cursor:pointer;min-height:48px;color:var(--hr-ink);font:inherit}
+.heroclasscard[aria-pressed="true"]{border-color:#5a4bd6;background:#eeeaff}
+.heroclassimg{width:100%;height:150px;object-fit:contain;border-radius:12px;background:radial-gradient(circle at 50% 40%,#3a4590,var(--hr-navy))}
+.heroclassname{font-size:20px;font-weight:800}
+.heroclassfocus{font-size:14px;color:var(--hr-soft);text-align:center;line-height:1.2}
+.herogenders{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.herochoose .herogo{display:block;margin:0 auto}
+.herocode{margin:8px 0 12px;padding:12px;border-radius:14px;background:#eef0fb;text-align:center;font:700 30px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;word-break:break-all;user-select:all;-webkit-user-select:all}
+.heroqrbox{display:flex;justify-content:center;margin:8px 0}
+.heroqrbox svg{width:300px;height:300px;max-width:80vw;max-height:80vw;background:#fff;border-radius:8px}
+.heroweek{margin-top:16px;padding-top:8px;border-top:1px solid #0001}
+.heroswitchrow{display:flex;align-items:center;gap:12px}
+.heroswitch{position:relative;flex:0 0 auto;width:64px;height:36px;border-radius:18px;border:0;background:#c7c9d9;cursor:pointer}
+.heroswitch[aria-checked="true"]{background:#5a4bd6}
+.heroknob{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s}
+.heroswitch[aria-checked="true"] .heroknob{left:32px}
+@media (max-width:600px){.herofig{width:150px;height:190px}.heroslots{grid-template-columns:repeat(2,minmax(0,1fr))}.herocode{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob{transition:none}.herolevelup{animation:none}}
 </style>
 <script>
-/* ===== Pet pilot (Curlings), pure logic. Local only: one localStorage key, mathgames.pet.v1. No network, no speech. =====
-   Evidence comes from the existing practice hooks (MathHistory): a "Not yet" fixed, a real guess made first, a lesson,
-   Test or review finished, an old item seen again after a while. No currency, no daily counts, no clocks, no decay. */
-(function(root, make){ var M=make(); if(typeof module==="object" && module.exports) module.exports=M; else root.MathPetCore=M; })(this, function(){
+/* ===== Crystal Quest Hero for Math Game: pure logic (no DOM). Local only: no network, no speech, no audio. =====
+   Same hero shape as Crystal Quest ("ff.hero.v1", rpg.js), kept here under Math Game's own key.
+
+   Storage: ONE key, mathgames.hero.v1 (reads mathgames.player for the name and, once per player, mathgames.pet.v1
+   for the Curlings carry-over; mathgames.pet.v1 is never written). Exact shape:
+   { v: 1,
+     on: true,                                   // grown-up switch; off = nothing hero-related is shown (XP still counts)
+     heroes: { <player>: hero },                 // player = mathgames.player, cleaned (default "Player")
+     ev: { <player>: {                           // the evidence, kept small
+        topics: { <add|mul|meas>: {n: <right items>, days: ["YYYY-MM-DD" (SGT), ... at most 10]} },
+        tests: { <topic>: 1 },                   // a finished Test yourself in that topic
+        testIds: [<test id>, ... at most 40],    // each Test run counts once
+        lessons: { <game>: 1 },                  // a Lesson finished at least once in that game (first clear odds)
+        conquered: { <topic>: 1 },               // the +100 topic award, once per topic
+        review: null | acc } },                  // the Mixed Daily Review being played (it spans several pages)
+     carried: { <player>: true },                // the Curlings carry-over ran for this player (never runs twice)
+     pending: null | { player, card } }          // a finished Mixed Daily Review: its Victory card waits for the home page
+   hero = { v:1, cls:"warrior"|"mage"|"ranger", gender:"male"|"female", chosen:<bool>, level, xp, totalXp, wins, seq,
+            drops:{rare,epic,legendary}, bag:[item], eq:{weapon,armour,shield,relic} (item ids or null) }
+   item = { id:"g<n>", slot:"weapon"|"armour"|"shield"|"relic", rarity:"rare"|"epic"|"legendary", st:{atk|def|hp|crit|block|luck:n}, cls }
+   acc  = { gained, from:{level,xp,need}, ups:[levels], drops:[item ids], conq:[topics] }   (one finished round)
+   card = { kind:"lesson"|"practice"|"review"|"test"|"tables", game, gained, from, to, ups, drops, conquered }
+   No clocks: the only use of the date is the SGT day string of a right item (topic evidence needs 2 different days). */
+(function(root, make){ var M=make(); if(typeof module==="object" && module.exports) module.exports=M; else root.MathHeroCore=M; })(this, function(){
 "use strict";
-var DAY=86400000;
-var CFG={
-  FAMILY:"Curlings",                 // placeholder family name: change it here only
-  KEY:"mathgames.pet.v1",
-  MIN_GUESS_MS:2000,                 // a real guess is entered at least ~2 s after the question appeared
-  REFIX_DAYS:14,                     // an item can count again after 14 days
-  SPACED_DAYS:7,                     // coming back to an item after 7+ days
-  AWAY_H:6,                          // the end moment only: asleep after 6 hours away, then a calm wake-up
-  MOOD:{BORED_H:24, SAD_H:48},       // home corner mood by hours since the last maths: Happy, Bored, Sad (parent decision 11 Dec 2026)
-  HOME_MAX_S:600,                    // pet time counted for one home-sheet opening, at most 10 min
-  BUDGET:0.12, MIN_S:30, MAX_S:120,  // the end moment: 12% of the maths time, 30-120 s
-  STEADY_ITEMS:8, STEADY_DAYS:2, CHILD_GAMES:3, CHILD_FIX:1, CHILD_GUESS:10,
-  MAX_ITEMS:2500,
-  COLOURS:[["mint","Mint"],["sky","Sky"],["lilac","Lilac"],["peach","Peach"],["butter","Butter"],["rose","Rose"]],
-  TOPIC_OF:{"transfer":"add","total-difference":"add","more-or-fewer":"add","money-steps":"add",
-    "times-as-many":"mul","move-until":"mul","packed-left":"mul","boxes-needed":"mul","times-tables":"mul",
-    "time-line":"meas","area-perimeter":"meas","mass-volume":"meas",
-    "fractions-compare":"mul",   // fractions sit with the "Times and sharing" family (equal parts = sharing equally)
-    "bar-graphs":"meas"},        // bar graphs sit with "Measures and shapes" (reading a scale, like a ruler or a jug)
-  TOPICS:{add:{label:"Adding and taking away", form:"sumi"}, mul:{label:"Times and sharing", form:"tiko"}, meas:{label:"Measures and shapes", form:"meri"}},
-  FORMS:{sumi:{name:"Sumi", topic:"add"}, tiko:{name:"Tiko", topic:"mul"}, meri:{name:"Meri", topic:"meas"}},
-  STAGES:{egg:"Egg", baby:"Baby", child:"Child", grown:"Grown-up"},
-  OUTFITS:[
-    {id:"hat-party", label:"Party hat", how:"for hatching"},
-    {id:"scarf-knit", label:"Knit scarf", how:"for fixing a \u201cNot yet\u201d"},
-    {id:"crown-flowers", label:"Flower crown", how:"for growing into a Child"},
-    {id:"glasses-gold", label:"Gold glasses", how:"for finishing a Test"},
-    {id:"backpack-explorer", label:"Explorer backpack", how:"for trying new topics or coming back to old ones"},
-    {id:"bow-pink", label:"Pink bow", how:"for growing up"}],
-  // three matched fitted sets: a separate drawing of the pet wearing the set (fit-<id>-<form>.webp), worn instead of the base art
-  SETS:[{id:"rare", tier:"Rare", label:"Meadow Explorer", need:{lessons:3, fixes:2}},
-    {id:"epic", tier:"Epic", label:"Starlight Knight", need:{lessons:8, tests:1}},
-    {id:"legendary", tier:"Legendary", label:"Sunbeam Royal", need:{lessons:15, tests:3, fixes:5}}]
-};
-CFG.BOOK=CFG.FAMILY.replace(/s$/,"")+" Book";
-function p2(n){ return (n<10?"0":"")+n; }
-function ymd(t){ var d=new Date(t+8*3600000); return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate()); }
-function weekStart(t){ var d=new Date(t+8*3600000), back=(d.getUTCDay()+6)%7; return ymd(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-8*3600000-back*DAY); }
-function clean(n){ return String(n||"").replace(/\s+/g," ").trim().slice(0,24); }
-function cleanName(n){ return String(n||"").replace(/[^\p{L}\p{N} '\-]/gu,"").replace(/\s+/g," ").trim().slice(0,16); }
-function own(o,k){ return Object.prototype.hasOwnProperty.call(o,k); }
+var KEY="mathgames.hero.v1", PET_KEY="mathgames.pet.v1", PLAYER_KEY="mathgames.player";
+var RARITIES=["rare","epic","legendary"];
+var RARITY={
+  rare:{name:"Rare", zh:"稀有", color:"#3b82f6", rank:1},
+  epic:{name:"Epic", zh:"史诗", color:"#a855f7", rank:2},
+  legendary:{name:"Legendary", zh:"传说", color:"#f59e0b", rank:3}};
+var CLASS_IDS=["warrior","mage","ranger"];
+var CLASSES={
+  warrior:{name:"Warrior", zh:"战士", base:{hp:40, atk:8, def:3, crit:5, block:0, luck:0}, grow:{hp:6, atk:2, def:1}, focus:"Sword and shield: high HP and DEF"},
+  mage:{name:"Mage", zh:"法师", base:{hp:30, atk:10, def:1, crit:7, block:0, luck:2}, grow:{hp:4, atk:3, def:1}, focus:"Staff and spell orb: high ATK and CRIT"},
+  ranger:{name:"Ranger", zh:"游侠", base:{hp:34, atk:10, def:2, crit:11, block:0, luck:4}, grow:{hp:5, atk:2, def:1}, focus:"Bow and quiver: high CRIT and LUCK"}};
+var GENDERS={male:{name:"Male", zh:"男"}, female:{name:"Female", zh:"女"}};
+var SLOTS=["weapon","armour","shield","relic"];
+var SLOT={
+  weapon:{name:"Weapon", zh:"武器", icon:"wpn"},
+  armour:{name:"Armour", zh:"铠甲", icon:"arm"},
+  shield:{name:"Shield", zh:"盾牌", icon:"shd"},
+  relic:{name:"Relic", zh:"护符", icon:"rel"}};
+var STATS=["atk","def","hp","crit","block","luck"];
+var STAT={atk:"ATK", def:"DEF", hp:"HP", crit:"CRIT", block:"BLOCK", luck:"LUCK"}, PCT={crit:1, block:1, luck:1};
+var CAP={crit:60, block:50, luck:60};
+var BAG_MAX=40, LEVEL_MAX=999;
+function xpNeed(lv){ return 100+(lv-1)*50; }
+/* stat ranges per slot and rarity: [min, max] (a starter item takes the min). Warrior = Crystal Quest rpg.js GEAR exactly. */
+var RELIC={
+  rare:{name:"Blue Glass Charm", zh:"蓝晶护符", st:{crit:[3,4], luck:[4,6]}},
+  epic:{name:"Starlight Amulet", zh:"星光护身符", st:{crit:[7,9], luck:[10,12]}},
+  legendary:{name:"Phoenix Relic", zh:"凤凰圣物", st:{crit:[12,15], luck:[20,25], atk:[4,5]}}};
+var GEAR_BY_CLASS={
+  warrior:{
+    weapon:{
+      rare:{name:"Iron Broadsword", zh:"铁剑", st:{atk:[4,6], crit:[2,3]}},
+      epic:{name:"Amethyst Rune Blade", zh:"紫晶符文剑", st:{atk:[10,13], crit:[6,8]}},
+      legendary:{name:"Celestial Excalibur", zh:"天星圣剑", st:{atk:[20,24], crit:[14,18], hp:[10,12]}}},
+    armour:{
+      rare:{name:"Steel Breastplate", zh:"钢铁胸甲", st:{def:[3,4], hp:[8,10]}},
+      epic:{name:"Violet Knight Plate", zh:"紫银骑士铠", st:{def:[7,9], hp:[18,22], crit:[2,3]}},
+      legendary:{name:"Dragon-Crystal Paladin Armour", zh:"龙晶圣骑士铠", st:{def:[13,16], hp:[36,42], crit:[4,5]}}},
+    shield:{
+      rare:{name:"Iron Round Shield", zh:"铁圆盾", st:{def:[2,3], block:[5,7]}},
+      epic:{name:"Rune Kite Shield", zh:"符文骑士盾", st:{def:[5,6], block:[10,12], hp:[6,8]}},
+      legendary:{name:"Golden Aegis", zh:"黄金神盾", st:{def:[9,11], block:[18,22], hp:[14,16]}}},
+    relic:RELIC},
+  mage:{
+    weapon:{
+      rare:{name:"Oak Apprentice Staff", zh:"橡木学徒杖", st:{atk:[5,7], crit:[1,2]}},
+      epic:{name:"Amethyst Spell Staff", zh:"紫晶法杖", st:{atk:[12,15], crit:[4,6]}},
+      legendary:{name:"Celestial Star Staff", zh:"天星法杖", st:{atk:[24,28], crit:[10,13], hp:[8,10]}}},
+    armour:{
+      rare:{name:"Wool Apprentice Robe", zh:"学徒长袍", st:{def:[2,3], hp:[9,11], crit:[1,2]}},
+      epic:{name:"Violet Starweave Robe", zh:"紫星织袍", st:{def:[5,6], hp:[22,26], crit:[4,5]}},
+      legendary:{name:"Dragon-Crystal Archmage Robe", zh:"龙晶大法师袍", st:{def:[9,10], hp:[42,48], crit:[8,9]}}},
+    shield:{
+      rare:{name:"Glass Spell Orb", zh:"玻璃法球", st:{def:[1,2], block:[4,5], crit:[2,3]}},
+      epic:{name:"Runed Mana Orb", zh:"符文魔力球", st:{def:[3,4], block:[8,9], crit:[5,6], hp:[6,8]}},
+      legendary:{name:"Golden Sun Orb", zh:"金阳法球", st:{def:[6,7], block:[14,15], crit:[10,12], hp:[12,14]}}},
+    relic:RELIC},
+  ranger:{
+    weapon:{
+      rare:{name:"Hunter's Shortbow", zh:"猎人短弓", st:{atk:[4,5], crit:[3,4], luck:[1,2]}},
+      epic:{name:"Amethyst Rune Bow", zh:"紫晶符文弓", st:{atk:[10,12], crit:[8,10], luck:[2,3]}},
+      legendary:{name:"Celestial Skybow", zh:"天星神弓", st:{atk:[20,23], crit:[16,20], luck:[4,5], hp:[10,12]}}},
+    armour:{
+      rare:{name:"Leather Ranger Vest", zh:"皮革游侠甲", st:{def:[3,4], hp:[8,10], luck:[1,2]}},
+      epic:{name:"Violet Shadow Leathers", zh:"紫影皮甲", st:{def:[6,8], hp:[18,22], luck:[3,4], crit:[1,2]}},
+      legendary:{name:"Dragon-Scale Pathfinder Armour", zh:"龙鳞开拓者甲", st:{def:[12,14], hp:[36,42], luck:[7,8], crit:[3,4]}}},
+    shield:{
+      rare:{name:"Plain Quiver", zh:"朴素箭袋", st:{def:[2,3], block:[4,5], luck:[3,4]}},
+      epic:{name:"Rune Quiver", zh:"符文箭袋", st:{def:[4,5], block:[9,10], luck:[7,8], hp:[6,8]}},
+      legendary:{name:"Golden Starfall Quiver", zh:"金星箭袋", st:{def:[8,9], block:[16,18], luck:[13,15], hp:[14,16]}}},
+    relic:RELIC}};
+var GEAR=GEAR_BY_CLASS.warrior; // alias: Warrior code paths stay as in rpg.js
 
-function freshPet(now){ return {stage:"egg", born:now, name:"", colour:"mint", named:false, branch:null, family:[], steady:{},
-  outfits:[], wear:null, play:null, items:{}, games:{}, topics:{}, fixes:0, gf:0, lessons:0, tests:{}, testIds:[], spaced:0,
-  queue:[], seen:now, lastMathAt:now, away:false, sets:[], setWear:null, testsDone:0}; }
-function freshStore(){ return {v:1, on:true, players:{}, stats:{weeks:{}, opens:{}}, pending:null}; }
-function normal(s){ if(!s || typeof s!=="object" || s.v!==1) s=freshStore();
-  if(typeof s.on!=="boolean") s.on=true; if(!s.players || typeof s.players!=="object") s.players={};
-  if(!s.stats || typeof s.stats!=="object") s.stats={weeks:{}, opens:{}}; if(!s.stats.weeks) s.stats.weeks={}; if(!s.stats.opens) s.stats.opens={};
-  for(var n in s.players){ if(own(s.players,n) && s.players[n] && typeof s.players[n]==="object") fillPet(s.players[n]); } // older saves: fill the new parts
-  return s; }
-function pet(s, player, now){ var n=clean(player)||"Player"; if(!own(s.players,n) || !s.players[n] || typeof s.players[n]!=="object") s.players[n]=freshPet(now); fillPet(s.players[n]); return s.players[n]; }
-function num(v){ return typeof v==="number" && isFinite(v) && v>0; }
-/* older saves: the play part, and the time of the last maths (from "seen", then "born") */
-function fillPet(P){ playOf(P); if(!num(P.lastMathAt)) P.lastMathAt=num(P.seen) ? P.seen : num(P.born) ? P.born : null; fillSets(P); return P; }
-/* older saves: the fitted sets (unknown ids dropped), the set worn (only an unlocked one), and the count of finished Tests.
-   testsDone is filled from the Test ids kept (at most 40) or the topics with a Test, and is never lowered. */
-function fillSets(P){
-  var have=Array.isArray(P.sets) ? P.sets : [], out=[];
-  for(var i=0;i<have.length;i++){ if(setOf(have[i]) && out.indexOf(have[i])<0) out.push(have[i]); }
-  P.sets=out;
-  if(P.setWear==null || out.indexOf(P.setWear)<0) P.setWear=null;
-  var ids=Array.isArray(P.testIds) ? P.testIds.length : 0, tps=P.tests && typeof P.tests==="object" ? Object.keys(P.tests).length : 0;
-  var td=typeof P.testsDone==="number" && isFinite(P.testsDone) && P.testsDone>0 ? Math.floor(P.testsDone) : 0;
-  P.testsDone=Math.max(td, ids, tps); }
+/* ---------- XP and evidence rules (no clocks, no caps, no day counts, nothing ever taken away) ---------- */
+var XP={FIRST:8, FIXED:6, WRONG:0, LESSON:40, PRACTICE:30, REVIEW:50, TEST:60, TABLES:30, TOPIC:100, CARRY_LESSON:40, CARRY_TEST:60};
+var CONQUER={ITEMS:8, DAYS:2};
+var TOPIC_OF={"transfer":"add","total-difference":"add","more-or-fewer":"add","money-steps":"add",
+  "times-as-many":"mul","move-until":"mul","packed-left":"mul","boxes-needed":"mul","times-tables":"mul","fractions-compare":"mul",
+  "time-line":"meas","area-perimeter":"meas","mass-volume":"meas","bar-graphs":"meas"}; // = pet-core.js TOPIC_OF
+var TOPICS={add:"Adding and taking away", mul:"Times and sharing", meas:"Measures and shapes"};
+var KINDS={lesson:"Lesson finished", practice:"Practice finished", review:"Mixed review finished", test:"Test yourself finished", tables:"Times tables finished"};
 
-/* ---- the guess rule: a value actually entered, at least MIN_GUESS_MS after the question appeared, not blank,
-   not the same value as the two before it (no button-mashing one number) ---- */
-function realGuess(value, msSinceStart, prev){
-  var v=String(value==null?"":value).trim();
-  if(v==="" ) return false;
-  if(!(msSinceStart>=CFG.MIN_GUESS_MS)) return false;
-  prev=prev||[]; if(prev.length>=2 && prev[prev.length-1]===v && prev[prev.length-2]===v) return false;
-  return true;
+/* ---------- random numbers (tests can seed them), as rpg.js ---------- */
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15, 1|a); t=t+Math.imul(t^t>>>7, 61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+var rand=Math.random, forced=null;
+function seed(n){ rand=n==null ? Math.random : mulberry(+n); }
+function force(o){ forced=o||null; } // tests: force({rarity:"legendary", slot:"weapon", once:true})
+function between(r){ return r[0]+Math.floor(rand()*(r[1]-r[0]+1)); }
+function own(o,k){ return !!o && Object.prototype.hasOwnProperty.call(o,k); }
+function isObj(o){ return !!o && typeof o==="object" && !Array.isArray(o); }
+function int(v, lo, hi){ v=Math.floor(+v); if(!isFinite(v)) v=lo; return Math.max(lo, Math.min(hi, v)); }
+
+/* ---------- hero ---------- */
+function clsOf(c){ return own(CLASSES, c) ? c : "warrior"; }
+function genderOf(g){ return g==="female" ? "female" : "male"; }
+function tpl(cls, slot, rarity){ return GEAR_BY_CLASS[clsOf(cls)][slot][rarity]; }
+function itemCls(it){ return own(CLASSES, it && it.cls) ? it.cls : "warrior"; }
+function make(h, slot, rarity, starter, cls){
+  var c=clsOf(cls||h.cls), g=tpl(c, slot, rarity), st={};
+  Object.keys(g.st).forEach(function(k){ st[k]=starter ? g.st[k][0] : between(g.st[k]); });
+  h.seq=(h.seq||0)+1;
+  return {id:"g"+h.seq, slot:slot, rarity:rarity, st:st, cls:c};
 }
-/* ---- one finished item. o={game, mode, key, ok, realMiss, realFirst, now} -> what it earned ---- */
-function noteItem(P, o){
-  var now=o.now, out={fix:false, gf:false, spaced:false, real:false};
-  var k=o.game+":"+o.key, it=P.items[k];
-  if(!it){ it=P.items[k]={g:o.game, d:[]}; }
-  if(it.last && now-it.last>=CFG.SPACED_DAYS*DAY && (o.ok || o.realMiss)) { out.spaced=true; P.spaced++; }
-  var test=o.mode==="test";
-  if(!test && o.realMiss && (!it.fx || now-it.fx>=CFG.REFIX_DAYS*DAY)){ it.fx=now; out.fix=true; P.fixes++; }
-  if(!test && o.ok && o.realFirst && (!it.gf || now-it.gf>=CFG.REFIX_DAYS*DAY)){ it.gf=now; out.gf=true; P.gf++; }
-  if(o.realMiss || (o.ok && o.realFirst)){ out.real=true; it.r=1; var d=ymd(now); if(it.d.indexOf(d)<0){ it.d.push(d); if(it.d.length>4) it.d.shift(); } }
-  it.last=now;
-  P.games[o.game]=1; var tp=CFG.TOPIC_OF[o.game]; if(tp) P.topics[tp]=1;
-  trim(P);
-  return out;
+function blank(cls, gender){ return {v:1, cls:clsOf(cls), gender:genderOf(gender), chosen:false, level:1, xp:0, totalXp:0, wins:0, seq:0,
+  drops:{rare:0, epic:0, legendary:0}, bag:[], eq:{weapon:null, armour:null, shield:null, relic:null}}; }
+function fresh(cls, gender){ // starter kit: a modest Rare weapon and Rare armour of the class, at minimum stats
+  var h=blank(cls, gender), w=make(h, "weapon", "rare", true), a=make(h, "armour", "rare", true);
+  h.bag.push(w, a); h.eq.weapon=w.id; h.eq.armour=a.id;
+  return h;
 }
-function trim(P){ var ks=Object.keys(P.items); if(ks.length<=CFG.MAX_ITEMS) return;
-  ks.sort(function(a,b){ return (P.items[a].last||0)-(P.items[b].last||0); });
-  for(var i=0;i<ks.length-CFG.MAX_ITEMS;i++) delete P.items[ks[i]]; }
-function testDone(P, game, id){ if(id && P.testIds.indexOf(id)>=0) return false; if(id){ P.testIds.push(id); if(P.testIds.length>40) P.testIds.shift(); }
-  var tp=CFG.TOPIC_OF[game]; if(tp) P.tests[tp]=1; P.games[game]=1; if(tp) P.topics[tp]=1; P.testsDone=(P.testsDone|0)+1; return true; }
+function canEquip(h, it){ return !!it && (it.slot==="relic" || itemCls(it)===h.cls); }
+/* tolerate older, hand-edited or broken saves: never throws, never mutates its input, always returns a usable hero */
+function sane(x){
+  try{
+    if(!isObj(x)) return fresh("warrior", "male");
+    var h=blank(x.cls, x.gender);
+    h.chosen=x.chosen===true;
+    h.level=int(x.level||1, 1, LEVEL_MAX); h.xp=int(x.xp||0, 0, 1e7); h.totalXp=int(x.totalXp||0, 0, 1e9); h.wins=int(x.wins||0, 0, 1e7);
+    var d=isObj(x.drops) ? x.drops : {}; RARITIES.forEach(function(r){ h.drops[r]=int(d[r]||0, 0, 1e7); });
+    var seen={}, maxId=0, bag=Array.isArray(x.bag) ? x.bag : [], later=[];
+    for(var i=0;i<bag.length && h.bag.length<400;i++){ var it=bag[i];
+      if(!isObj(it) || SLOTS.indexOf(it.slot)<0 || !own(RARITY, it.rarity) || !isObj(it.st)) continue;
+      var st={}, any=false; STATS.forEach(function(k){ if(own(it.st,k) && isFinite(+it.st[k]) && +it.st[k]>=1){ st[k]=int(it.st[k], 1, 999); any=true; } });
+      if(!any) continue;
+      var y={id:typeof it.id==="string" ? it.id : "", slot:it.slot, rarity:it.rarity, st:st, cls:itemCls(it)};
+      var m=/^g(\d{1,9})$/.exec(y.id);
+      if(!m || seen[y.id]){ later.push(y); } else { seen[y.id]=1; maxId=Math.max(maxId, +m[1]); }
+      h.bag.push(y); }
+    h.seq=Math.max(int(x.seq||0, 0, 1e9), maxId);
+    later.forEach(function(y){ h.seq++; y.id="g"+h.seq; }); // missing or repeated ids get new ones
+    var eq=isObj(x.eq) ? x.eq : {};
+    SLOTS.forEach(function(s){ var id=eq[s], it=null;
+      for(var j=0;j<h.bag.length;j++) if(h.bag[j].id===id && h.bag[j].slot===s){ it=h.bag[j]; break; }
+      h.eq[s]=it && canEquip(h, it) ? it.id : null; });
+    while(h.xp>=xpNeed(h.level) && h.level<LEVEL_MAX){ h.xp-=xpNeed(h.level); h.level++; }
+    if(h.level>=LEVEL_MAX) h.xp=Math.min(h.xp, xpNeed(LEVEL_MAX)-1);
+    return h;
+  }catch(e){ return fresh("warrior", "male"); }
+}
+function item(h, id){ for(var i=0;i<h.bag.length;i++) if(h.bag[i].id===id) return h.bag[i]; return null; }
+function equipped(h, slot){ return h.eq[slot] ? item(h, h.eq[slot]) : null; }
+function baseStats(h){ var c=CLASSES[clsOf(h.cls)], L=h.level-1; return {hp:c.base.hp+c.grow.hp*L, atk:c.base.atk+c.grow.atk*L, def:c.base.def+c.grow.def*L, crit:c.base.crit, block:c.base.block, luck:c.base.luck}; }
+function stats(h){
+  var s=baseStats(h);
+  SLOTS.forEach(function(sl){ var it=equipped(h, sl); if(it) Object.keys(it.st).forEach(function(k){ s[k]=(s[k]||0)+it.st[k]; }); });
+  Object.keys(CAP).forEach(function(k){ s[k]=Math.min(s[k], CAP[k]); });
+  return s;
+}
+function tier(h){ // the look: the best of the equipped weapon and armour
+  var r=1; ["weapon","armour"].forEach(function(s){ var it=equipped(h, s); if(it && RARITY[it.rarity].rank>r) r=RARITY[it.rarity].rank; });
+  return RARITIES[r-1];
+}
+function score(it){ if(!it) return 0; var s=it.st; return (s.atk||0)*3+(s.def||0)*3+(s.hp||0)+(s.crit||0)*2+(s.block||0)*1.5+(s.luck||0); }
+function compare(h, it){ // what equipping it would change, main stats first: {cur, diffs:[{k,d}], upgrade, same, can}
+  var cur=equipped(h, it.slot), out=[];
+  STATS.forEach(function(k){ var d=(it.st[k]||0)-(cur ? cur.st[k]||0 : 0); if(d) out.push({k:k, d:d}); });
+  return {cur:cur, diffs:out, upgrade:!cur || score(it)>score(cur), same:!!cur && cur.id===it.id, can:canEquip(h, it)};
+}
+function equip(h, id){ // own class only (a relic suits every class)
+  var it=item(h, id); if(!it || !canEquip(h, it)) return null;
+  var before=stats(h), t0=tier(h); h.eq[it.slot]=it.id;
+  return {hero:h, item:it, before:before, after:stats(h), tierBefore:t0, tierAfter:tier(h)};
+}
+function gainXp(h, n){
+  n=Math.max(0, Math.floor(+n||0));
+  var ups=[], from={level:h.level, xp:h.xp, need:xpNeed(h.level)};
+  h.xp+=n; h.totalXp+=n;
+  while(h.xp>=xpNeed(h.level) && h.level<LEVEL_MAX){ h.xp-=xpNeed(h.level); h.level++; ups.push(h.level); }
+  if(h.level>=LEVEL_MAX) h.xp=Math.min(h.xp, xpNeed(LEVEL_MAX)-1);
+  return {gained:n, ups:ups, from:from, level:h.level, xp:h.xp, need:xpNeed(h.level)};
+}
+function setGender(h, g){ if(own(GENDERS, g)) h.gender=g; return h; } // level, XP, stats, bag and gear stay as they are
+/* change class: level, XP, wins and drop counts stay; every item keeps its id, slot and rarity and is re-rolled in the new
+   class's range (a starter item at minimum stats stays at minimum); relics are shared, so their stats stay; equipped stays */
+function setClass(h, cls){
+  if(!own(CLASSES, cls)) return h;
+  h.bag.forEach(function(it){
+    if(it.slot==="relic"){ it.cls=cls; return; }
+    var old=tpl(itemCls(it), it.slot, it.rarity), atMin=Object.keys(old.st).every(function(k){ return it.st[k]===old.st[k][0]; });
+    var g=tpl(cls, it.slot, it.rarity), st={};
+    Object.keys(g.st).forEach(function(k){ st[k]=atMin ? g.st[k][0] : between(g.st[k]); });
+    it.st=st; it.cls=cls; });
+  h.cls=cls;
+  return h;
+}
+function choose(h, cls, gender){ setClass(h, clsOf(cls)); setGender(h, genderOf(gender)); h.chosen=true; return h; }
 
-/* ---- milestones (no decay, no going back) ---- */
-function topicStat(P, tp){ var n=0, days={};
-  for(var k in P.items){ if(!own(P.items,k)) continue; var it=P.items[k]; if(!it.r || CFG.TOPIC_OF[it.g]!==tp) continue; n++; (it.d||[]).forEach(function(d){ days[d]=1; }); }
-  return {items:n, days:Object.keys(days).length, test:!!P.tests[tp]}; }
-function steadyNow(P, tp){ var s=topicStat(P,tp); return s.items>=CFG.STEADY_ITEMS && s.days>=CFG.STEADY_DAYS && s.test; }
-function realItems(P){ var n=0; for(var k in P.items) if(own(P.items,k) && P.items[k].gf) n++; return n; }
-function unlock(P, id){ if(P.outfits.indexOf(id)>=0 || P.queue.some(function(q){ return q.t==="gift" && q.id===id; })) return; P.queue.push({t:"gift", id:id}); }
-/* look at the evidence and queue any ceremony that is due. Ceremonies are shown one per end moment. */
-function advance(P, now){
-  var before=P.queue.length, queued=function(t){ return P.queue.some(function(q){ return q.t===t; }); };
-  var stage=P.stage;
-  if(stage==="egg" && P.lessons>=1 && !queued("hatch")) P.queue.push({t:"hatch"});
-  for(var tp in CFG.TOPICS){ if(own(CFG.TOPICS,tp) && !P.steady[tp] && steadyNow(P,tp)) P.steady[tp]=now; }
-  var hatched=stage!=="egg" || queued("hatch");
-  if(hatched){
-    unlock(P,"hat-party");
-    var childReady=(Object.keys(P.games).length>=CFG.CHILD_GAMES && P.fixes>=CFG.CHILD_FIX) || realItems(P)>=CFG.CHILD_GUESS;
-    if(stage==="baby" && childReady && !queued("child")) P.queue.push({t:"child"});
-    var grownDue=(stage==="child" || queued("child")) && first(P);
-    if(grownDue && stage!=="grown" && !queued("grown")) P.queue.push({t:"grown", form:CFG.TOPICS[first(P)].form});
-    if(stage==="grown"){ for(var t2 in P.steady){ if(own(P.steady,t2)){ var f=CFG.TOPICS[t2].form;
-      if(P.family.indexOf(f)<0 && !P.queue.some(function(q){ return q.t==="family" && q.form===f; })) P.queue.push({t:"family", form:f}); } } }
-    if(P.fixes>=1) unlock(P,"scarf-knit");
-    if(stage==="child"||stage==="grown"||queued("child")) unlock(P,"crown-flowers");
-    if(Object.keys(P.tests).length>=1) unlock(P,"glasses-gold");
-    if(P.spaced>=1 || Object.keys(P.topics).length>=3) unlock(P,"backpack-explorer");
-    if(stage==="grown"||queued("grown")) unlock(P,"bow-pink");
-    CFG.SETS.forEach(function(S){ var sets=P.sets||(P.sets=[]);
-      if(sets.indexOf(S.id)<0 && !P.queue.some(function(q){ return q.t==="set" && q.id===S.id; }) && setProgress(P, S.id).ready) P.queue.push({t:"set", id:S.id}); });
+/* ---------- the loot roll (rpg.js) ---------- */
+function odds(h, ctx){ // percent chances {legendary, epic} for this win (h.wins already counts it)
+  ctx=ctx||{}; var luck=stats(h).luck, e=20, l=0;
+  if(ctx.repeat || h.wins>=3){ e=45; l=5; }
+  if(ctx.conquered || h.wins>=8){ e=50; l=15; }
+  return {epic:Math.min(80, e+luck*0.5), legendary:Math.min(60, l+luck*0.3)};
+}
+function rollRarity(h, ctx){
+  if(forced && forced.rarity) return forced.rarity;
+  if(h.wins>=10 && !h.drops.legendary) return "legendary"; // pity: a Legendary by the 10th chest at the latest
+  if(h.wins>=3 && !h.drops.epic && !h.drops.legendary) return "epic"; // and an Epic by the 3rd
+  var o=odds(h, ctx), r=rand()*100;
+  return r<o.legendary ? "legendary" : r<o.legendary+o.epic ? "epic" : "rare";
+}
+function rollSlot(h, rarity){ // favour slots where this drop is an upgrade, so gear feels meaningful
+  if(forced && forced.slot) return forced.slot;
+  var w=SLOTS.map(function(s){ var cur=equipped(h, s); if(!cur) return 3; var d=RARITY[rarity].rank-RARITY[cur.rarity].rank; return d>0 ? 2.5 : d===0 ? 1 : 0.4; });
+  var sum=w.reduce(function(a, b){ return a+b; }, 0), r=rand()*sum;
+  for(var i=0;i<SLOTS.length;i++){ r-=w[i]; if(r<0) return SLOTS[i]; }
+  return SLOTS[SLOTS.length-1];
+}
+function drop(h, ctx){ // a chest: count the win, roll, keep the item in the bag (not equipped yet)
+  h.wins++;
+  var rarity=rollRarity(h, ctx), slot=rollSlot(h, rarity), it=make(h, slot, rarity, false);
+  if(forced && forced.once) forced=null;
+  h.bag.push(it); h.drops[rarity]++;
+  while(h.bag.length>BAG_MAX){ // a full bag lets go of its weakest unequipped item
+    var eqIds=SLOTS.map(function(s){ return h.eq[s]; }), worst=null;
+    h.bag.forEach(function(x){ if(eqIds.indexOf(x.id)<0 && x!==it && (!worst || score(x)<score(worst))) worst=x; });
+    if(!worst) break; h.bag.splice(h.bag.indexOf(worst), 1);
   }
-  // keep the order calm and sensible: hatch, growth, family, fitted sets, then gifts
-  var rank={hatch:0, child:1, grown:2, family:3, set:4, gift:5};
-  P.queue.sort(function(a,b){ return rank[a.t]-rank[b.t]; });
-  return P.queue.length-before;
+  return {item:it, hero:h, cmp:compare(h, it)};
 }
-function first(P){ var best=null; for(var tp in P.steady){ if(own(P.steady,tp) && (best===null || P.steady[tp]<P.steady[best])) best=tp; } return best; }
-/* take the next ceremony and apply it */
-function nextCeremony(P){
-  var q=P.queue.shift(); if(!q) return null;
-  if(q.t==="hatch"){ P.stage="baby"; }
-  else if(q.t==="child"){ if(P.stage!=="baby") return nextCeremony(P); P.stage="child"; }
-  else if(q.t==="grown"){ if(P.stage!=="child") return nextCeremony(P); P.stage="grown"; P.branch=q.form; if(P.family.indexOf(q.form)<0) P.family.push(q.form); }
-  else if(q.t==="family"){ if(P.family.indexOf(q.form)>=0) return nextCeremony(P); P.family.push(q.form); }
-  else if(q.t==="set"){ if(!setOf(q.id) || (P.sets||[]).indexOf(q.id)>=0) return nextCeremony(P); if(!Array.isArray(P.sets)) P.sets=[]; P.sets.push(q.id); wearSet(P, q.id); }
-  else if(q.t==="gift"){ if(P.outfits.indexOf(q.id)>=0) return nextCeremony(P); P.outfits.push(q.id); if(!P.wear && !P.setWear) P.wear=q.id; } // a worn set stays on
-  return q;
+
+/* ---------- art and labels (base = "../hero/" on a game page, "hero/" on the home page) ---------- */
+function heroSrc(h, base, o){ o=o||{}; var c=clsOf(o.cls||h.cls), g=genderOf(o.gender||h.gender), t=o.tier||tier(h);
+  return (base==null ? "../hero/" : base)+"hero-"+(c==="warrior" ? "" : c+"-")+g+"-"+t+".webp"; }
+function iconSrc(it, base){ var c=itemCls(it), pre=SLOT[it.slot].icon;
+  return (base==null ? "../hero/" : base)+pre+"-"+(c==="warrior" || it.slot==="relic" ? "" : c+"-")+it.rarity+".webp"; }
+function slotName(cls, slot){ return slot==="shield" && clsOf(cls)!=="warrior" ? "Off-hand" : SLOT[slot].name; }
+function itemName(it){ return tpl(itemCls(it), it.slot, it.rarity).name; }
+function itemZh(it){ return tpl(itemCls(it), it.slot, it.rarity).zh; }
+function statText(k, v){ return (v>0 ? "+" : "")+v+(PCT[k] ? "% " : " ")+STAT[k]; }
+function statLine(it){ return STATS.filter(function(k){ return it.st[k]; }).map(function(k){ return statText(k, it.st[k]); }).join(" · "); }
+
+/* ---------- Hero Code: CQ1-XXXX-XXXX-... (Crockford Base32 of a small payload + CRC-16/CCITT-FALSE) ----------
+   Payload (big-endian): b0 format 1; b1 = class index << 1 | gender (0 male, 1 female); b2 = 4 slots x 2 bits (0 empty,
+   1 rare, 2 epic, 3 legendary; weapon in the top bits, then armour, shield, relic); b3-4 level; b5-6 xp; b7-8 wins;
+   then the stats of every equipped item in slot order and in the template's stat order, each as its offset from the
+   template minimum in 4 bits (two per byte, high half first, a last odd half is 0); last 2 bytes CRC over all before.
+   Why 4-bit offsets and not a byte per stat: Mage and Ranger items carry up to 4 stats (15 at most), and a byte each would
+   need 26 bytes = 42 characters; offsets need at most 19 bytes = 31 characters (the limit is 37). Only class, gender,
+   level, XP, wins and the equipped gear are in it: no name, no player, no bag, no date. */
+var B32="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function crc16(bytes){ var c=0xFFFF; for(var i=0;i<bytes.length;i++){ c^=bytes[i]<<8; for(var b=0;b<8;b++) c=(c&0x8000) ? ((c<<1)^0x1021)&0xFFFF : (c<<1)&0xFFFF; } return c; }
+function b32enc(bytes){ var out="", acc=0, n=0; for(var i=0;i<bytes.length;i++){ acc=(acc<<8)|bytes[i]; n+=8; while(n>=5){ out+=B32.charAt((acc>>>(n-5))&31); n-=5; } acc&=(1<<n)-1; }
+  if(n>0) out+=B32.charAt((acc<<(5-n))&31); return out; }
+function b32norm(str){ return String(str==null ? "" : str).toUpperCase().replace(/[\s\-_.]+/g,"").replace(/O/g,"0").replace(/[IL]/g,"1"); }
+function codeTemplate(cls, slot, rarity){ var g=tpl(cls, slot, rarity); return Object.keys(g.st).map(function(k){ return {k:k, r:g.st[k]}; }); }
+function encodeCode(hero){
+  var h=sane(hero), lv=Math.min(h.level, LEVEL_MAX), xp=Math.min(h.xp, xpNeed(lv)-1), wins=Math.min(h.wins, 65535);
+  var codes=0, nibs=[];
+  SLOTS.forEach(function(s, i){ var it=equipped(h, s); var r=it ? RARITY[it.rarity].rank : 0; codes|=r<<(6-2*i);
+    if(it) codeTemplate(h.cls, s, it.rarity).forEach(function(t){ var v=it.st[t.k]||0; nibs.push(Math.max(0, Math.min(t.r[1]-t.r[0], v-t.r[0], 15))); }); });
+  var b=[1, (CLASS_IDS.indexOf(h.cls)<<1)|(h.gender==="female" ? 1 : 0), codes, lv>>8, lv&255, xp>>8, xp&255, wins>>8, wins&255];
+  for(var i=0;i<nibs.length;i+=2) b.push((nibs[i]<<4)|(i+1<nibs.length ? nibs[i+1] : 0));
+  var c=crc16(b); b.push(c>>8, c&255);
+  return "CQ1-"+b32enc(b).replace(/(.{4})(?=.)/g, "$1-");
 }
-/* hatching is shown before anything else, even if a gift was queued in the same run */
-function mood(P, now){ if(P.stage==="egg") return "egg"; return (now-(P.seen||now))>=CFG.AWAY_H*3600000 ? "asleep" : "happy"; }
-/* ---- home corner mood (Happy / Bored / Sad) by the time since the last maths. Only finishing maths sets lastMathAt,
-   so finishing maths makes the pet Happy again. Mood never changes the stage, outfits, gear, stickers or any evidence. ---- */
-function noteMath(P, now){ if(P && num(now)) P.lastMathAt=num(P.lastMathAt) ? Math.max(P.lastMathAt, now) : now; }
-function lastMath(P){ return !P ? null : num(P.lastMathAt) ? P.lastMathAt : num(P.seen) ? P.seen : num(P.born) ? P.born : null; }
-function hoursSince(P, now){ var t=lastMath(P); return t==null || !(now>t) ? 0 : (now-t)/3600000; }
-function moodOf(P, now){ if(!P || P.stage==="egg") return "happy";
-  var h=hoursSince(P, now); return h>=CFG.MOOD.SAD_H ? "sad" : h>=CFG.MOOD.BORED_H ? "bored" : "happy"; }
-CFG.MOOD_LABEL={happy:"Happy", bored:"Bored", sad:"Sad"};
-CFG.MOOD_LINES={
-  happy:["I'm so happy! Thank you for doing maths with me.", "What a nice day in the meadow!", "I love it when we work things out together."],
-  bored:["I'm a bit bored. Want to do some maths together?"],
-  sad:["I missed doing maths with you. Finish a maths exercise to cheer me up!"]};
-CFG.MOOD_TAP={ // kind replies to a pat; they never say the mood is fixed
-  happy:["Hee hee! That tickles.", "Thank you for the pat!", "Hop, hop! I like playing with you."],
-  bored:["Thank you for the pat. Some maths together would be fun.", "That was nice. Shall we try a maths exercise?"],
-  sad:["Thank you for the pat. A maths exercise would cheer me up.", "That helps a little. Maths together would cheer me up."]};
-CFG.EGG_LINES=["Finish a Lesson to hatch your egg.", "The egg is warm and cosy.", "Something is wriggling inside!"];
-function moodLine(m, i){ var a=CFG.MOOD_LINES[m]||CFG.MOOD_LINES.happy; return a[Math.abs(i|0)%a.length]; }
-function tapLine(m, i){ var a=CFG.MOOD_TAP[m]||CFG.MOOD_TAP.happy; return a[Math.abs(i|0)%a.length]; }
-/* honest growth steps for the home corner, from the same rules advance() uses */
-function realCount(P){ return realItems(P); }
-function topicSteps(P, tp){ var t=topicStat(P, tp); return Math.min(t.items, CFG.STEADY_ITEMS)+Math.min(t.days, CFG.STEADY_DAYS)+(t.test?1:0); }
-function growthSteps(P){
-  var TOT=CFG.STEADY_ITEMS+CFG.STEADY_DAYS+1, queued=function(t){ return (P.queue||[]).some(function(q){ return q.t===t; }); };
-  if(P.stage==="egg") return {from:"egg", to:"baby", done:Math.min(P.lessons|0, 1), total:1, ready:queued("hatch")};
-  if(P.stage==="baby"){
-    var a=Math.min(Object.keys(P.games||{}).length, CFG.CHILD_GAMES)+Math.min(P.fixes|0, CFG.CHILD_FIX), at=CFG.CHILD_GAMES+CFG.CHILD_FIX;
-    var b=Math.min(realCount(P), CFG.CHILD_GUESS), bt=CFG.CHILD_GUESS, ready=queued("child") || a>=at || b>=bt;
-    return a/at>=b/bt ? {from:"baby", to:"child", done:a, total:at, ready:ready} : {from:"baby", to:"child", done:b, total:bt, ready:ready}; }
-  var best=0, tps=Object.keys(CFG.TOPICS);
-  if(P.stage==="child"){ tps.forEach(function(tp){ best=Math.max(best, topicSteps(P, tp)); });
-    return {from:"child", to:"grown", done:best, total:TOT, ready:queued("grown") || best>=TOT}; }
-  var left=tps.filter(function(tp){ return (P.family||[]).indexOf(CFG.TOPICS[tp].form)<0; });
-  if(!left.length) return {from:"grown", to:null, done:0, total:0, ready:false, all:true};
-  left.forEach(function(tp){ best=Math.max(best, topicSteps(P, tp)); });
-  return {from:"grown", to:"family", done:best, total:TOT, ready:queued("family") || best>=TOT}; }
-function stepsText(G){
-  if(G.all) return "All three friends are in the "+CFG.BOOK+".";
-  var to=G.to==="family" ? "Next friend for the "+CFG.BOOK : CFG.STAGES[G.from]+" → "+CFG.STAGES[G.to];
-  if(G.from==="egg") return G.ready ? "Your egg is ready to hatch after your next maths." : "Finish a Lesson to hatch your egg.";
-  return to+": "+(G.ready ? "all steps done, it happens after your next maths." : G.done+" of "+G.total+" steps"); }
-function collection(P){ var q=playOf(P); return {outfits:(P.outfits||[]).length, outfitsAll:CFG.OUTFITS.length, gear:q.gear.length, gearAll:CFG.GEAR.length, stickers:q.stickers.length, stickersAll:CFG.STICKERS.length,
-  sets:(P.sets||[]).length, setsAll:CFG.SETS.length}; }
-/* ---- fitted sets: honest progress from the same counters advance() uses (finished Lessons, fixed "Not yet"s, finished Tests) ---- */
-var SET_PART={lessons:["Lesson","Lessons"], tests:["Test","Tests"], fixes:["fix","fixes"]};
-function setOf(id){ for(var i=0;i<CFG.SETS.length;i++) if(CFG.SETS[i].id===id) return CFG.SETS[i]; return null; }
-function setHave(P, k){ var v=k==="lessons" ? P.lessons : k==="fixes" ? P.fixes : k==="tests" ? P.testsDone : 0; return typeof v==="number" && isFinite(v) && v>0 ? Math.floor(v) : 0; }
-function setProgress(P, id){ var S=setOf(id); if(!S) return null;
-  var parts=Object.keys(S.need).map(function(k){ return {k:k, have:Math.min(setHave(P,k), S.need[k]), need:S.need[k]}; });
-  var met=parts.every(function(p){ return p.have>=p.need; }), done=(P.sets||[]).indexOf(id)>=0;
-  return {id:id, done:done, parts:parts, ready:met && !done}; }
-function setText(G){ if(!G) return ""; if(G.done) return "In the "+CFG.BOOK+".";
-  if(G.ready) return "Ready! It arrives after your next maths.";
-  return G.parts.map(function(p){ return p.have+" of "+p.need+" "+SET_PART[p.k][p.need===1?0:1]; }).join(" \u00b7 "); }
-function setHow(id){ var S=setOf(id); if(!S) return "";
-  var bits=Object.keys(S.need).map(function(k){ var n=S.need[k];
-    return k==="fixes" ? n+" fixed \u201cNot yet\u201d"+(n===1?"":"s") : n+" "+SET_PART[k][n===1?0:1]; });
-  return "For "+(bits.length>1 ? bits.slice(0,-1).join(", ")+" and "+bits[bits.length-1] : bits[0]); }
-function setForm(P){ return P.stage==="baby" ? "baby" : P.stage==="child" ? "child" : P.stage==="grown" ? (P.branch||"sumi") : null; }
-function setArt(P, id){ if(!P || !setOf(id)) return null; var f=setForm(P); return f ? "fit-"+id+"-"+f : null; }
-function setWorn(P){ return P && P.stage!=="egg" && P.setWear && setOf(P.setWear) && (P.sets||[]).indexOf(P.setWear)>=0 ? P.setWear : null; }
-/* one look at a time: a set, or the base art with an outfit and/or gear. Only an unlocked set can be worn; null takes it off. */
-function wearSet(P, id){ if(id==null){ P.setWear=null; return true; }
-  if(!setOf(id) || (P.sets||[]).indexOf(id)<0) return false;
-  P.setWear=id; P.wear=null; playOf(P).wear=null; return true; }
-function wearNone(P){ P.wear=null; playOf(P).wear=null; P.setWear=null; }
-function budgetSec(mathSec, ceremony){ var b=Math.round(CFG.BUDGET*(mathSec||0)); b=Math.max(CFG.MIN_S, Math.min(CFG.MAX_S, b));
-  return ceremony && (ceremony.t==="hatch"||ceremony.t==="grown"||ceremony.t==="child") ? CFG.MAX_S : b; }
-
-/* ---- praise: about what she did (strategy and effort), never about ability or pace (test/pet-core.js checks the words) ---- */
-function praise(sum){
-  sum=sum||{};
-  if(sum.notYets>0 && !sum.real && !sum.fixes && !sum.gf) return "Let's look at the lesson together.";
-  if(sum.fixes>0) return "You fixed it! I saw you look again and change your answer.";
-  if(sum.spaced>0) return "You came back to this one after a while, and it still made sense.";
-  if(sum.kind==="test") return "You tried every question. That helps us see what to practise.";
-  if(sum.kind==="review") return "A mix of old and new. Nice thinking.";
-  if(sum.gf>0) return "I like that you made a guess first.";
-  return "You finished the lesson. Thank you for showing your working.";
+function codeBody(str){ var s=b32norm(str); return s.slice(0,3)==="CQ1" ? s.slice(3) : null; }
+function decodeCode(str){
+  try{
+    var body=codeBody(str);
+    if(body==null) return {ok:false, error:"prefix"};
+    if(!body.length || body.length>37) return {ok:false, error:"length"};
+    var vals=[]; for(var i=0;i<body.length;i++){ var v=B32.indexOf(body.charAt(i)); if(v<0) return {ok:false, error:"character"}; vals.push(v); }
+    var bytes=[], acc=0, n=0; vals.forEach(function(v){ acc=(acc<<5)|v; n+=5; if(n>=8){ bytes.push((acc>>>(n-8))&255); n-=8; } acc&=(1<<n)-1; });
+    if(acc!==0) return {ok:false, error:"length"}; // the unused bits of the last character must be 0
+    if(bytes.length<11) return {ok:false, error:"length"};
+    if(bytes[0]!==1) return {ok:false, error:"format"};
+    var ci=(bytes[1]>>1)&3, cls=CLASS_IDS[ci]||"warrior", rs=[];
+    var want=0; SLOTS.forEach(function(s, k){ var r=(bytes[2]>>(6-2*k))&3; rs.push(r); if(r) want+=codeTemplate(cls, s, RARITIES[r-1]).length; });
+    var len=9+Math.ceil(want/2)+2;
+    if(bytes.length!==len || body.length!==Math.ceil(len*8/5)) return {ok:false, error:"length"};
+    var crc=(bytes[len-2]<<8)|bytes[len-1];
+    if(crc16(bytes.slice(0, len-2))!==crc) return {ok:false, error:"crc"};
+    var nibs=[]; for(var j=9;j<len-2;j++){ nibs.push(bytes[j]>>4, bytes[j]&15); }
+    var h=blank(cls, (bytes[1]&1) ? "female" : "male"); h.chosen=true;
+    h.level=Math.max(1, Math.min(LEVEL_MAX, (bytes[3]<<8)|bytes[4]));
+    h.xp=Math.min((bytes[5]<<8)|bytes[6], xpNeed(h.level)-1);
+    h.wins=(bytes[7]<<8)|bytes[8];
+    var p=0;
+    SLOTS.forEach(function(s, k){ if(!rs[k]) return; var rarity=RARITIES[rs[k]-1], st={};
+      codeTemplate(cls, s, rarity).forEach(function(t){ var off=nibs[p++]; st[t.k]=Math.max(t.r[0], Math.min(t.r[1], t.r[0]+off)); });
+      Object.keys(CAP).forEach(function(c){ if(st[c]!=null) st[c]=Math.min(st[c], CAP[c]); });
+      h.seq++; var it={id:"g"+h.seq, slot:s, rarity:rarity, st:st, cls:cls}; h.bag.push(it); h.eq[s]=it.id; h.drops[rarity]++; });
+    for(var L=1;L<h.level;L++) h.totalXp+=xpNeed(L); h.totalXp+=h.xp;
+    return {ok:true, hero:h, code:encodeCode(h)};
+  }catch(e){ return {ok:false, error:"unreadable"}; }
 }
-function ceremonyLine(q, P){
-  var nm=P.name || ("Your "+CFG.FAMILY.replace(/s$/,""));
-  if(!q) return "";
-  if(q.t==="hatch") return "Your egg is hatching!";
-  if(q.t==="child") return nm+" grew into a Child!";
-  if(q.t==="grown") return nm+" grew up into "+CFG.FORMS[q.form].name+"!";
-  if(q.t==="family") return CFG.FORMS[q.form].name+" joined the "+CFG.BOOK+"!";
-  if(q.t==="gift"){ var o=outfit(q.id); return "A gift: the "+o.label.toLowerCase()+", "+o.how+"."; }
-  if(q.t==="set"){ var S=setOf(q.id); if(!S) return ""; return (/^[AEIOU]/.test(S.tier)?"An ":"A ")+S.tier+" set: the "+S.label+"! It fits "+(P.name || "your "+CFG.FAMILY.replace(/s$/,""))+" just right."; }
-  return "";
+
+/* ---------- QR Code Model 2 as inline SVG (byte mode, ECC level M, versions 1-10). Written here, no library. ---------- */
+var QR_ECC=[0,10,16,26,18,24,16,18,22,22,26], QR_BLOCKS=[0,1,1,1,2,2,4,4,4,5,5];
+function qrRawModules(v){ var r=(16*v+128)*v+64; if(v>=2){ var na=Math.floor(v/7)+2; r-=(25*na-10)*na-55; if(v>=7) r-=36; } return r; }
+function qrDataCodewords(v){ return Math.floor(qrRawModules(v)/8)-QR_ECC[v]*QR_BLOCKS[v]; }
+function gfMul(x, y){ var z=0; for(var i=7;i>=0;i--){ z=(z<<1)^((z>>>7)*0x11D); z^=((y>>>i)&1)*x; } return z&255; }
+function rsDivisor(deg){ var r=[]; for(var i=0;i<deg-1;i++) r.push(0); r.push(1); var root=1;
+  for(var k=0;k<deg;k++){ for(var j=0;j<r.length;j++){ r[j]=gfMul(r[j], root); if(j+1<r.length) r[j]^=r[j+1]; } root=gfMul(root, 2); } return r; }
+function rsRemainder(data, div){ var r=div.map(function(){ return 0; });
+  data.forEach(function(b){ var f=b^r.shift(); r.push(0); div.forEach(function(c, i){ r[i]^=gfMul(c, f); }); }); return r; }
+function qrFormatBits(mask){ var data=(0<<3)|mask, rem=data; for(var i=0;i<10;i++) rem=(rem<<1)^((rem>>>9)*0x537); return ((data<<10)|rem)^0x5412; } // ECC M = 00
+function qrVersionBits(v){ var rem=v; for(var i=0;i<12;i++) rem=(rem<<1)^((rem>>>11)*0x1F25); return (v<<12)|rem; }
+function qrAlign(v){ if(v===1) return []; var na=Math.floor(v/7)+2, size=v*4+17, step=Math.ceil((v*4+4)/(na*2-2))*2, r=[6];
+  for(var pos=size-7; r.length<na; pos-=step) r.splice(1, 0, pos); return r; }
+function utf8(text){ var s=String(text), out=[]; for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i);
+    if(c>=0xD800 && c<0xDC00 && i+1<s.length){ var d=s.charCodeAt(i+1); if(d>=0xDC00 && d<0xE000){ c=0x10000+((c-0xD800)<<10)+(d-0xDC00); i++; } }
+    if(c<0x80) out.push(c); else if(c<0x800) out.push(0xC0|c>>6, 0x80|c&63); else if(c<0x10000) out.push(0xE0|c>>12, 0x80|c>>6&63, 0x80|c&63);
+    else out.push(0xF0|c>>18, 0x80|c>>12&63, 0x80|c>>6&63, 0x80|c&63); } return out; }
+function qrEncodeData(bytes){
+  var v=0; for(var t=1;t<=10;t++){ if(4+(t<10 ? 8 : 16)+8*bytes.length<=qrDataCodewords(t)*8){ v=t; break; } }
+  if(!v) return null;
+  var cap=qrDataCodewords(v)*8, bits=[];
+  function put(val, n){ for(var i=n-1;i>=0;i--) bits.push((val>>>i)&1); }
+  put(4, 4); put(bytes.length, v<10 ? 8 : 16); bytes.forEach(function(b){ put(b, 8); });
+  put(0, Math.min(4, cap-bits.length)); while(bits.length%8) bits.push(0);
+  var data=[]; for(var i=0;i<bits.length;i+=8){ var b=0; for(var j=0;j<8;j++) b=(b<<1)|bits[i+j]; data.push(b); }
+  for(var pad=0xEC; data.length<cap/8; pad^=0xEC^0x11) data.push(pad);
+  // split into blocks, add the error correction, interleave
+  var nb=QR_BLOCKS[v], ecl=QR_ECC[v], raw=Math.floor(qrRawModules(v)/8), nShort=nb-raw%nb, shortLen=Math.floor(raw/nb), div=rsDivisor(ecl), blocks=[];
+  for(var bi=0, k=0; bi<nb; bi++){ var dat=data.slice(k, k+shortLen-ecl+(bi<nShort ? 0 : 1)); k+=dat.length;
+    var ecc=rsRemainder(dat, div); if(bi<nShort) dat.push(0); blocks.push(dat.concat(ecc)); }
+  var out=[]; for(var c=0;c<blocks[0].length;c++) blocks.forEach(function(bl, j){ if(c!==shortLen-ecl || j>=nShort) out.push(bl[c]); });
+  return {version:v, codewords:out};
 }
-function outfit(id){ for(var i=0;i<CFG.OUTFITS.length;i++) if(CFG.OUTFITS[i].id===id) return CFG.OUTFITS[i]; return null; }
+function qrMatrix(text){
+  var enc=qrEncodeData(utf8(text)); if(!enc) return null;
+  var v=enc.version, n=v*4+17, M=[], F=[];
+  for(var y=0;y<n;y++){ M.push([]); F.push([]); for(var x=0;x<n;x++){ M[y].push(false); F[y].push(false); } }
+  function fn(x, y, dark){ M[y][x]=dark; F[y][x]=true; }
+  for(var i=0;i<n;i++){ fn(6, i, i%2===0); fn(i, 6, i%2===0); } // timing
+  [[3,3],[n-4,3],[3,n-4]].forEach(function(c){ for(var dy=-4;dy<=4;dy++) for(var dx=-4;dx<=4;dx++){ var d=Math.max(Math.abs(dx), Math.abs(dy)), xx=c[0]+dx, yy=c[1]+dy;
+    if(xx>=0 && xx<n && yy>=0 && yy<n) fn(xx, yy, d!==2 && d!==4); } }); // finders + separators
+  var al=qrAlign(v), last=al.length-1;
+  al.forEach(function(ax, a){ al.forEach(function(ay, b){ if((a===0 && b===0) || (a===0 && b===last) || (a===last && b===0)) return;
+    for(var dy=-2;dy<=2;dy++) for(var dx=-2;dx<=2;dx++) fn(ax+dx, ay+dy, Math.max(Math.abs(dx), Math.abs(dy))!==1); }); });
+  function format(mask){ var bits=qrFormatBits(mask), g=function(i){ return ((bits>>>i)&1)===1; };
+    for(var i=0;i<=5;i++) fn(8, i, g(i)); fn(8, 7, g(6)); fn(8, 8, g(7)); fn(7, 8, g(8));
+    for(i=9;i<15;i++) fn(14-i, 8, g(i));
+    for(i=0;i<8;i++) fn(n-1-i, 8, g(i));
+    for(i=8;i<15;i++) fn(8, n-15+i, g(i));
+    fn(8, n-8, true); }
+  format(0); // reserve the format areas
+  if(v>=7){ var vb=qrVersionBits(v); for(var q=0;q<18;q++){ var bit=((vb>>>q)&1)===1, aa=n-11+q%3, bb=Math.floor(q/3); fn(aa, bb, bit); fn(bb, aa, bit); } }
+  // the data, in the zigzag order
+  var cw=enc.codewords, bi=0;
+  for(var right=n-1; right>=1; right-=2){ if(right===6) right=5;
+    for(var vert=0; vert<n; vert++) for(var j=0;j<2;j++){ var X=right-j, up=((right+1)&2)===0, Y=up ? n-1-vert : vert;
+      if(!F[Y][X] && bi<cw.length*8){ M[Y][X]=((cw[bi>>>3]>>>(7-(bi&7)))&1)===1; bi++; } } }
+  function maskFn(m, x, y){ switch(m){ case 0: return (x+y)%2===0; case 1: return y%2===0; case 2: return x%3===0; case 3: return (x+y)%3===0;
+    case 4: return (Math.floor(x/3)+Math.floor(y/2))%2===0; case 5: return x*y%2+x*y%3===0; case 6: return (x*y%2+x*y%3)%2===0; default: return ((x+y)%2+x*y%3)%2===0; } }
+  function apply(m){ for(var y=0;y<n;y++) for(var x=0;x<n;x++) if(!F[y][x] && maskFn(m, x, y)) M[y][x]=!M[y][x]; }
+  var best=0, bestP=Infinity;
+  for(var m=0;m<8;m++){ apply(m); format(m); var p=qrPenalty(M, n); if(p<bestP){ bestP=p; best=m; } apply(m); }
+  apply(best); format(best);
+  return {version:v, size:n, mask:best, modules:M};
+}
+function qrPenalty(M, n){ // the 4 standard penalty rules
+  var p=0, x, y, dark=0;
+  function lines(get){ for(var a=0;a<n;a++){ var run=1;
+      for(var b=1;b<=n;b++){ if(b<n && get(a,b)===get(a,b-1)) run++; else { if(run>=5) p+=3+(run-5); run=1; } }
+      for(b=0;b+11<=n;b++){ var s=""; for(var k=0;k<11;k++) s+=get(a,b+k) ? "1" : "0"; if(s==="10111010000" || s==="00001011101") p+=40; } } }
+  lines(function(a, b){ return M[a][b]; }); lines(function(a, b){ return M[b][a]; });
+  for(y=0;y<n-1;y++) for(x=0;x<n-1;x++){ var c=M[y][x]; if(c===M[y][x+1] && c===M[y+1][x] && c===M[y+1][x+1]) p+=3; }
+  for(y=0;y<n;y++) for(x=0;x<n;x++) if(M[y][x]) dark++;
+  p+=Math.floor(Math.abs(dark*100/(n*n)-50)/5)*10;
+  return p;
+}
+function qrSvg(text){
+  var q=qrMatrix(text); if(!q) return "";
+  var N=q.size+8, d="";
+  for(var y=0;y<q.size;y++) for(var x=0;x<q.size;x++) if(q.modules[y][x]) d+="M"+(x+4)+" "+(y+4)+"h1v1h-1z";
+  return '<svg class="heroqr" viewBox="0 0 '+N+' '+N+'" shape-rendering="crispEdges" role="img" aria-label="QR code of the Hero Code" data-modules="'+q.size+'">'+
+    '<rect width="'+N+'" height="'+N+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+}
 
-/* ---- grown-up measures (same device): sessions with the pet on vs hidden, "Not yet" fix rate, opens per day ---- */
-function week(s, t){ var w=weekStart(t), W=s.stats.weeks[w]; if(!W){ W=s.stats.weeks[w]={on:{sess:0,ny:0,fx:0}, off:{sess:0,ny:0,fx:0}, mathSec:0, petSec:0};
-  var ks=Object.keys(s.stats.weeks).sort(); while(ks.length>12) delete s.stats.weeks[ks.shift()]; } return W; }
-function noteSession(s, t, sum){ var W=week(s,t), side=s.on?W.on:W.off; side.sess++; side.ny+=sum.nyItems||0; side.fx+=sum.fxItems||0; W.mathSec+=Math.round(sum.mathSec||0); }
-function notePetTime(s, t, sec){ week(s,t).petSec+=Math.max(0,Math.round(sec||0)); }
-function noteOpen(s, t){ var d=ymd(t); s.stats.opens[d]=(s.stats.opens[d]||0)+1; var ks=Object.keys(s.stats.opens).sort(); while(ks.length>60) delete s.stats.opens[ks.shift()]; }
-function rate(side){ return side && side.ny ? Math.round(100*side.fx/side.ny) : null; }
-function stableKey(o){ if(o==null || typeof o!=="object") return String(o);
-  var ks=Object.keys(o).sort(), out=[]; for(var i=0;i<ks.length;i++){ var v=o[ks[i]]; if(typeof v==="function") continue; out.push(ks[i]+"="+(typeof v==="object"?stableKey(v):String(v))); } return "{"+out.join(",")+"}"; }
-function hash(str){ var h=2166136261>>>0; for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h.toString(36); }
-/* ===== "Guess the bar": one short round inside the end-of-LESSON pet moment (pure logic, also runs in Node) =====
-   Kept apart from growth: these functions only read and write P.play. They never call noteItem/advance and never touch
-   items, fixes, lessons, milestones or the "Not yet" fix rate (s.stats.weeks). No clock in the data: the only time rule is
-   the existing real-guess rule (a tap counts at least MIN_GUESS_MS after the round appeared or after the last "Not yet"). */
-CFG.PLAY={OFFER_MIN_S:45, TRIES:2, DONE_KEEP:60, WEEKS:12};
-CFG.OUTFIT_SPOT={"hat-party":"head","crown-flowers":"head","bow-pink":"head","glasses-gold":"eyes","scarf-knit":"neck","backpack-explorer":"back"};
-CFG.GEAR=[ // 12 bonus gear pieces, given in this fixed order, one per finished round (right or wrong). Never growth.
-  {id:"g-sun-hat", label:"Sun hat", spot:"head"}, {id:"g-blanket", label:"Picnic blanket", spot:"ground"},
-  {id:"g-lemonade", label:"Lemonade cup", spot:"hand"}, {id:"g-rain-boots", label:"Rain boots", spot:"feet"},
-  {id:"g-umbrella", label:"Umbrella", spot:"hand"}, {id:"g-kite", label:"Little kite", spot:"hand"},
-  {id:"g-star-clip", label:"Star clip", spot:"head"}, {id:"g-ribbon-hat", label:"Ribbon hat", spot:"head"},
-  {id:"g-socks", label:"Striped socks", spot:"feet"}, {id:"g-earmuffs", label:"Earmuffs", spot:"head"},
-  {id:"g-night-cap", label:"Night cap", spot:"head"}, {id:"g-lantern", label:"Small lantern", spot:"hand"}];
-CFG.STICKERS=[ // meadow moments for the Curling Book once all 12 gear pieces are found (existing art only)
-  {id:"m-hop", art:"cheer-mint", label:"A hop in the grass"}, {id:"m-nap", art:"sleep-lilac", label:"A nap in the sun"},
-  {id:"m-daisy", art:"baby-peach", label:"Counting daisies"}, {id:"m-breeze", art:"child-sky", label:"A cool breeze"},
-  {id:"m-sumi", art:"grown-sumi", label:"Sumi says hello"}, {id:"m-clouds", art:"cheer-sky", label:"Cloud watching"},
-  {id:"m-dream", art:"sleep-mint", label:"Sweet dreams"}, {id:"m-tiko", art:"grown-tiko", label:"Tiko says hello"},
-  {id:"m-puddle", art:"child-butter", label:"A puddle jump"}, {id:"m-bee", art:"baby-rose", label:"A bee buzzes by"},
-  {id:"m-meri", art:"grown-meri", label:"Meri says hello"}, {id:"m-sunset", art:"cheer-rose", label:"A pink sunset"}];
-function playOf(P){ var q=P.play; if(!q || typeof q!=="object") q=P.play={};
-  if(!Array.isArray(q.gear)) q.gear=[]; if(!Array.isArray(q.stickers)) q.stickers=[]; if(!Array.isArray(q.done)) q.done=[];
-  if(!q.weeks || typeof q.weeks!=="object") q.weeks={}; if(q.wear===undefined) q.wear=null; return q; }
-function playWeek(P, t){ var q=playOf(P), w=weekStart(t), W=q.weeks[w];
-  if(!W){ W=q.weeks[w]={offered:0, played:0, skipped:0, attempts:0, firstRight:0, lessonItems:0, lessonFirstRight:0};
-    var ks=Object.keys(q.weeks).sort(); while(ks.length>CFG.PLAY.WEEKS) delete q.weeks[ks.shift()]; }
-  return W; }
-/* may the play choice be offered? o={on, mode, game, sid, budgetSec, ceremony} */
-function canOffer(P, o){ o=o||{};
-  if(o.on===false || o.mode!=="lesson" || !P || P.stage==="egg" || !own(TEMPLATES, o.game) || !o.sid) return false;
-  if(playOf(P).done.indexOf(String(o.sid))>=0) return false;           // one round per lesson session, no replay
-  if(o.ceremony && (o.budgetSec||0)<CFG.PLAY.OFFER_MIN_S) return false; // short budget + a ceremony: leave it out
-  return true; }
-function noteOffer(P, sid, now){ var q=playOf(P); sid=String(sid||""); if(!sid || q.done.indexOf(sid)>=0) return false;
-  q.done.push(sid); while(q.done.length>CFG.PLAY.DONE_KEEP) q.done.shift(); playWeek(P, now).offered++; return true; }
-function noteSkip(P, now){ playWeek(P, now).skipped++; }
-function gearOf(id){ for(var i=0;i<CFG.GEAR.length;i++) if(CFG.GEAR[i].id===id) return CFG.GEAR[i]; return null; }
-function stickerOf(id){ for(var i=0;i<CFG.STICKERS.length;i++) if(CFG.STICKERS[i].id===id) return CFG.STICKERS[i]; return null; }
-/* wearing: a growth outfit and a gear piece can be worn together unless they sit on the same spot; then the last chosen wins */
-function wearOutfit(P, id){ var q=playOf(P); P.wear=id||null; var g=gearOf(q.wear); if(id) P.setWear=null;
-  if(id && g && g.spot===CFG.OUTFIT_SPOT[id]) q.wear=null; }
-function wearGear(P, id){ var q=playOf(P), g=gearOf(id); q.wear=g?id:null; if(g) P.setWear=null;
-  if(g && P.wear && CFG.OUTFIT_SPOT[P.wear]===g.spot) P.wear=null; }
+/* ---------- the store ---------- */
+function clean(n){ return String(n||"").replace(/\s+/g," ").trim().slice(0,24); }
+function who(n){ return clean(n)||"Player"; }
+function p2(n){ return (n<10 ? "0" : "")+n; }
+function ymd(t){ var d=new Date((+t||0)+8*3600000); return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate()); } // SGT day
+function freshStore(){ return {v:1, on:true, heroes:{}, ev:{}, carried:{}, pending:null}; }
+function parse(raw){ if(typeof raw!=="string") return raw; try{ return JSON.parse(raw); }catch(e){ return null; } }
+function normal(raw){
+  var s=parse(raw);
+  if(!isObj(s) || s.v!==1) return freshStore();
+  var o={v:1, on:typeof s.on==="boolean" ? s.on : true, heroes:{}, ev:{}, carried:{}, pending:null};
+  if(isObj(s.heroes)) for(var n in s.heroes) if(own(s.heroes, n)) o.heroes[n]=sane(s.heroes[n]);
+  if(isObj(s.ev)) for(var e in s.ev) if(own(s.ev, e)) o.ev[e]=evSane(s.ev[e]);
+  if(isObj(s.carried)) for(var c in s.carried) if(own(s.carried, c) && s.carried[c]) o.carried[c]=true;
+  if(isObj(s.pending) && typeof s.pending.player==="string" && isObj(s.pending.card)) o.pending={player:s.pending.player, card:s.pending.card};
+  return o;
+}
+function evSane(x){
+  var E={topics:{}, tests:{}, testIds:[], lessons:{}, conquered:{}, review:null};
+  if(!isObj(x)) return E;
+  if(isObj(x.topics)) Object.keys(TOPICS).forEach(function(t){ var T=x.topics[t]; if(!isObj(T)) return;
+    var days=Array.isArray(T.days) ? T.days.filter(function(d){ return typeof d==="string" && /^\d{4}-\d\d-\d\d$/.test(d); }) : [];
+    E.topics[t]={n:int(T.n||0, 0, 1e7), days:days.filter(function(d, i){ return days.indexOf(d)===i; }).slice(-10)}; });
+  ["tests","conquered"].forEach(function(k){ if(isObj(x[k])) Object.keys(TOPICS).forEach(function(t){ if(x[k][t]) E[k][t]=1; }); });
+  if(isObj(x.lessons)) for(var g in x.lessons) if(own(x.lessons, g) && x.lessons[g] && own(TOPIC_OF, g)) E.lessons[g]=1;
+  if(Array.isArray(x.testIds)) E.testIds=x.testIds.filter(function(i){ return typeof i==="string" && i.length<80; }).slice(-40);
+  if(isObj(x.review) && isObj(x.review.from)) E.review=accSane(x.review);
+  return E;
+}
+function accSane(a){ var f=a.from;
+  return {gained:int(a.gained||0, 0, 1e7), from:{level:int(f.level||1, 1, LEVEL_MAX), xp:int(f.xp||0, 0, 1e7), need:int(f.need||100, 1, 1e7)},
+    ups:Array.isArray(a.ups) ? a.ups.filter(function(n){ return typeof n==="number" && isFinite(n); }).slice(0, 200) : [],
+    drops:Array.isArray(a.drops) ? a.drops.filter(function(i){ return typeof i==="string"; }).slice(0, 20) : [],
+    conq:Array.isArray(a.conq) ? a.conq.filter(function(t){ return own(TOPICS, t); }) : []}; }
+function heroOf(s, player){ var n=who(player); s.heroes[n]=own(s.heroes, n) ? sane(s.heroes[n]) : fresh("warrior", "male"); return s.heroes[n]; }
+function hasHero(s, player){ return own(s.heroes, who(player)); }
+function evOf(s, player){ var n=who(player); if(!own(s.ev, n) || !isObj(s.ev[n])) s.ev[n]=evSane(null); return s.ev[n]; }
+/* Curlings carry-over: the first time a player is seen, start XP = lessons*40 + testsDone*60 from that pet record.
+   Runs once per player (marked in carried). The pet store is only read. */
+function petNum(v){ return typeof v==="number" && isFinite(v) && v>0 ? Math.floor(v) : 0; }
+function carryOver(heroStore, petStore, player){
+  var s=isObj(heroStore) && heroStore.v===1 && isObj(heroStore.heroes) && isObj(heroStore.carried) && isObj(heroStore.ev) ? heroStore : normal(heroStore), n=who(player);
+  if(s.carried[n]) return {store:s, done:false, xp:0};
+  var xp=0;
+  try{ var p=parse(petStore), P=isObj(p) && isObj(p.players) && own(p.players, n) ? p.players[n] : null;
+    if(isObj(P)) xp=petNum(P.lessons)*XP.CARRY_LESSON+petNum(P.testsDone)*XP.CARRY_TEST; }catch(e){ xp=0; }
+  s.carried[n]=true;
+  var h=heroOf(s, n); if(xp>0) gainXp(h, xp);
+  return {store:s, done:true, xp:xp};
+}
 
-/* ---- a round ---- */
-function makeRound(game, rnd, now){
-  rnd=rnd||Math.random; var T=TEMPLATES[game]; if(!T) return null;
-  var r=function(a,b){ return a+Math.floor(rnd()*(b-a+1)); }, p=null;
-  for(var n=0;n<40;n++){ p=T(r); if(safe(p)) break; }
-  var order=[0,1,2]; for(var i=2;i>0;i--){ var j=Math.floor(rnd()*(i+1)), x=order[i]; order[i]=order[j]; order[j]=x; }
-  return {game:game, story:p.story, ask:p.ask, pointer:p.pointer, praise:p.praise, answers:p.answers||[],
-    models:order.map(function(k){ return p.models[k]; }), right:order.indexOf(0),
-    t0:now, tLast:now, tried:[], attempts:0, misses:0, firstRight:false, done:false, right2:false, reveal:false, finished:false}; }
-/* the unknown is never printed: every label in every model is checked against the answer numbers */
-function labels(m){ var out=[]; (m.rows||[]).forEach(function(rw){ out.push(rw.name||""); (rw.segs||[]).forEach(function(s){ if(s.lab!=null) out.push(String(s.lab)); }); });
-  if(m.side) out.push(m.side); if(m.grid){ out.push(m.grid.lw||"", m.grid.lh||""); } if(m.line) m.line.marks.forEach(function(k){ out.push(k.lab); }); return out; }
-function nums(t){ return (String(t).match(/\d+/g)||[]).map(Number); }
-function safe(p){ var bad=p.answers||[], ok=true;
-  p.models.forEach(function(m){ labels(m).forEach(function(t){ nums(t).forEach(function(v){ if(bad.indexOf(v)>=0) ok=false; }); }); }); return ok; }
-/* one tap. Not a real guess (too soon, round over, or a bar already tried): ignored, no feedback, nothing logged. */
-function roundGuess(R, idx, now){
-  if(!R || R.done || !(idx>=0 && idx<3) || R.tried.indexOf(idx)>=0) return {real:false};
-  if(!(now-R.tLast>=CFG.MIN_GUESS_MS)) return {real:false};
-  R.attempts++; R.tLast=now; R.tried.push(idx);
-  if(idx===R.right){ if(R.attempts===1) R.firstRight=true; R.done=true; R.right2=true; return {real:true, right:true, end:true, reveal:false}; }
-  R.misses++;
-  if(R.misses>=CFG.PLAY.TRIES){ R.done=true; R.reveal=true; return {real:true, right:false, end:true, reveal:true}; }
-  return {real:true, right:false, end:false, reveal:false}; }
-/* the round was played to the end: tally it and give the next bonus gear (then a meadow sticker, then nothing) */
-function finishRound(P, R, now, lesson){
-  if(!R || !R.done || R.finished) return null; R.finished=true; lesson=lesson||{};
-  var q=playOf(P), W=playWeek(P, now);
-  W.played++; W.attempts+=R.attempts; if(R.firstRight) W.firstRight++;
-  W.lessonItems+=Math.max(0, lesson.items|0); W.lessonFirstRight+=Math.max(0, lesson.firstRight|0);
-  for(var i=0;i<CFG.GEAR.length;i++){ var g=CFG.GEAR[i].id; if(q.gear.indexOf(g)<0){ q.gear.push(g); if(!P.setWear) wearGear(P, g); return {gear:g}; } } // a worn set stays on
-  for(var k=0;k<CFG.STICKERS.length;k++){ var s=CFG.STICKERS[k].id; if(q.stickers.indexOf(s)<0){ q.stickers.push(s); return {sticker:s}; } }
-  return {}; }
-function playRates(W){ W=W||{}; return {played:W.offered ? Math.round(100*W.played/W.offered) : null,
-  game:W.played ? Math.round(100*W.firstRight/W.played) : null, lesson:W.lessonItems ? Math.round(100*W.lessonFirstRight/W.lessonItems) : null}; }
+/* ---------- XP and chests from finished maths (pure; the page hooks call these) ---------- */
+function itemXp(ok, notYet, finished){ if(finished===false) return XP.WRONG; return ok && !notYet ? XP.FIRST : XP.FIXED; } // an item is finished right; a "Not yet" alone gives 0
+function newAcc(h){ return {gained:0, from:{level:h.level, xp:h.xp, need:xpNeed(h.level)}, ups:[], drops:[], conq:[]}; }
+function addXp(h, acc, n){ var r=gainXp(h, n); if(acc){ acc.gained+=r.gained; acc.ups=acc.ups.concat(r.ups); } return r; }
+function addDrop(h, acc, ctx){ var d=drop(h, ctx); if(acc) acc.drops.push(d.item.id); return d; }
+function topicStat(E, t){ var T=E.topics[t]; return {n:T ? T.n : 0, days:T ? T.days.length : 0, test:!!E.tests[t], conquered:!!E.conquered[t]}; }
+function conquer(h, E, t, acc){ // enough items on enough days and a finished Test: +100 once, boss chest with conquered odds
+  if(!t || E.conquered[t]) return false; var st=topicStat(E, t);
+  if(st.n<CONQUER.ITEMS || st.days<CONQUER.DAYS || !st.test) return false;
+  E.conquered[t]=1; addXp(h, acc, XP.TOPIC); addDrop(h, acc, {conquered:true}); if(acc) acc.conq.push(t); return true;
+}
+function noteItem(s, player, o, acc){ // o = {game, ok, notYet, now}
+  var h=heroOf(s, player), E=evOf(s, player), xp=itemXp(!!o.ok, !!o.notYet, o.finished);
+  addXp(h, acc, xp);
+  var t=TOPIC_OF[o.game];
+  if(t && xp>0){ var T=E.topics[t]||(E.topics[t]={n:0, days:[]}); T.n++; var d=ymd(o.now==null ? Date.now() : o.now);
+    if(T.days.indexOf(d)<0){ T.days.push(d); if(T.days.length>10) T.days.shift(); } }
+  conquer(h, E, t, acc);
+  return {xp:xp};
+}
+function cardOf(h, acc, kind, game){ return {kind:kind, game:game||"", gained:acc.gained, from:acc.from, to:{level:h.level, xp:h.xp, need:xpNeed(h.level)},
+  ups:acc.ups.slice(), drops:acc.drops.slice(), conquered:acc.conq.slice()}; }
+function finishRound(s, player, o, acc){ // o = {game, mode: lesson|practice|review}
+  var h=heroOf(s, player), E=evOf(s, player); acc=acc||newAcc(h);
+  var kind=o.mode==="review" ? "review" : o.game==="times-tables" ? "tables" : o.mode==="practice" ? "practice" : "lesson";
+  if(kind==="lesson"){ var first=!E.lessons[o.game]; if(own(TOPIC_OF, o.game)) E.lessons[o.game]=1; addXp(h, acc, XP.LESSON); addDrop(h, acc, first ? {} : {repeat:true}); }
+  else if(kind==="review"){ addXp(h, acc, XP.REVIEW); addDrop(h, acc, {repeat:true}); }
+  else { addXp(h, acc, kind==="tables" ? XP.TABLES : XP.PRACTICE); addDrop(h, acc, {repeat:true}); }
+  return cardOf(h, acc, kind, o.game);
+}
+function finishTest(s, player, o, acc){ // o = {game, id, total, done, correct}; null unless every question is answered, once per id
+  if(!o || !(o.total>0) || !(o.done>=o.total)) return null;
+  var h=heroOf(s, player), E=evOf(s, player), id=o.id==null ? "" : String(o.id).slice(0, 79);
+  if(id && E.testIds.indexOf(id)>=0) return null;
+  if(id){ E.testIds.push(id); if(E.testIds.length>40) E.testIds.shift(); }
+  acc=acc||newAcc(h);
+  var t=TOPIC_OF[o.game]; if(t) E.tests[t]=1;
+  addXp(h, acc, XP.TEST); addDrop(h, acc, (+o.correct||0)>=o.total ? {conquered:true} : {repeat:true});
+  conquer(h, E, t, acc);
+  return cardOf(h, acc, "test", o.game);
+}
 
-/* ---- 13 bar templates, one per lesson game. Small numbers in the style of each lesson. models[0] is the match.
-   A model: {rows:[{name, segs:[{u, k, lab}]}], side} (bars), {grid:{w,h,mode,lw,lh}} (rectangles) or {line:{u, marks}} (time).
-   Kinds: main, b (second colour), unit, extra, gain, hole (taken away), left (left over), part (a part-filled box). ---- */
-function seg(u, k, lab){ var s={u:u, k:k||"main"}; if(lab!=null) s.lab=lab; return s; }
-function units(n, u, lab, k){ var a=[]; for(var i=0;i<n;i++) a.push(seg(u, k||"unit", lab)); return a; }
-function hm(m){ var h=Math.floor(m/60), mi=m%60, h12=((h-1)%12)+1; return h12+":"+p2(mi); }
-var TEMPLATES={
-  "transfer":function(r){ var a=r(10,18), b=r(3,8), m=r(2,5);
-    return {story:"Jar A has "+a+" marbles. Jar B has "+b+" marbles. "+m+" marbles are moved from Jar A to Jar B.", ask:"Which bars show the jars after the move?",
-      pointer:"One jar gives and the other jar gets. Look at which bar grows and which bar shrinks.", praise:"You saw one bar shrink and the other bar grow by the same amount.",
-      answers:[a-m, b+m], models:[
-        {rows:[{name:"Jar A", segs:[seg(a-m), seg(m,"hole",m)]}, {name:"Jar B", segs:[seg(b,"b"), seg(m,"gain",m)]}]},
-        {rows:[{name:"Jar A", segs:[seg(a), seg(m,"gain",m)]}, {name:"Jar B", segs:[seg(b-m>0?b-m:1,"b"), seg(m,"hole",m)]}]},
-        {rows:[{name:"Jar A", segs:[seg(a-m), seg(m,"hole",m)]}, {name:"Jar B", segs:[seg(b,"b")]}]}]}; },
-  "total-difference":function(r){ var b=r(5,12), d=r(2,6), a=b+d, t=a+b;
-    return {story:"Jar A and Jar B have "+t+" sweets altogether. Jar A has "+d+" more sweets than Jar B.", ask:"Which bars match the story?",
-      pointer:"Which jar has more? Its bar is longer by the difference.", praise:"You found the longer bar and marked the difference.",
-      answers:[a, b], models:[
-        {rows:[{name:"Jar A", segs:[seg(b), seg(d,"extra",d)]}, {name:"Jar B", segs:[seg(b,"b")]}], side:t+" altogether"},
-        {rows:[{name:"Jar A", segs:[seg(b)]}, {name:"Jar B", segs:[seg(b,"b"), seg(d,"extra",d)]}], side:t+" altogether"},
-        {rows:[{name:"Jar A", segs:[seg(b+Math.ceil(d/2))]}, {name:"Jar B", segs:[seg(b+Math.ceil(d/2),"b")]}], side:t+" altogether"}]}; },
-  "more-or-fewer":function(r){ var red=r(10,18), f=r(3,7), more=r(0,1)===1, blue=more?red+f:red-f;
-    var longer={rows:[{name:"Red box", segs:[seg(red,"main",red)]}, {name:"Blue box", segs:[seg(red,"b"), seg(f,"extra",f)]}]},
-        shorter={rows:[{name:"Red box", segs:[seg(red,"main",red)]}, {name:"Blue box", segs:[seg(red-f,"b"), seg(f,"hole",f)]}]},
-        same={rows:[{name:"Red box", segs:[seg(red,"main",red)]}, {name:"Blue box", segs:[seg(red,"b")]}]};
-    return {story:"The red box has "+red+" apples. The blue box has "+f+" "+(more?"more":"fewer")+" apples than the red box.", ask:"Which bars match the story?",
-      pointer:more?"More means a longer bar. Look for the extra part.":"Fewer means a shorter bar. Look for the gap.",
-      praise:more?"You matched “more” to the longer bar.":"You matched “fewer” to the shorter bar.",
-      answers:[blue], models:more?[longer, shorter, same]:[shorter, longer, same]}; },
-  "times-as-many":function(r){ var n=r(2,4), u=r(3,9);
-    return {story:"Box A has "+u+" cards. Box B has "+n+" times as many cards as Box A.", ask:"Which bars match the story?",
-      pointer:"Draw 1 unit for Box A first, then count the units for Box B.", praise:"You drew 1 unit first and counted the equal units.",
-      answers:[n*u, n*u+u], models:[
-        {rows:[{name:"Box A", segs:units(1,u,u)}, {name:"Box B", segs:units(n,u,u,"ub")}]},
-        {rows:[{name:"Box A", segs:units(1,u,u)}, {name:"Box B", segs:units(n+1,u,u,"ub")}]},
-        {rows:[{name:"Box A", segs:units(n,u,u)}, {name:"Box B", segs:units(1,u,u,"ub")}]}]}; },
-  "move-until":function(r){ var b=r(3,8), h=r(2,5), a=b+2*h;
-    return {story:"Jar A has "+a+" beads. Jar B has "+b+" beads. Some beads move from Jar A to Jar B until both jars have the same number.", ask:"Which bars show the jars at the end?",
-      pointer:"What leaves Jar A goes into Jar B, so the total stays the same.", praise:"You kept the total the same and made the bars equal.",
-      answers:[h, a-h], models:[
-        {rows:[{name:"Jar A", segs:[seg(a-h), seg(h,"hole")]}, {name:"Jar B", segs:[seg(b,"b"), seg(h,"gain")]}]},
-        {rows:[{name:"Jar A", segs:[seg(b), seg(2*h,"hole")]}, {name:"Jar B", segs:[seg(b,"b")]}]},
-        {rows:[{name:"Jar A", segs:[seg(a)]}, {name:"Jar B", segs:[seg(b,"b"), seg(2*h,"gain")]}]}]}; },
-  "packed-left":function(r){ var g=r(3,6), q=r(3,5), left=r(1,g-1), n=g*q+left;
-    return {story:n+" eggs are packed into boxes of "+g+". Some eggs are left over.", ask:"Which bar matches the story?",
-      pointer:"Fill as many full boxes as you can. What is left over must be less than one box.", praise:"You packed full boxes first, then looked at what was left over.",
-      answers:[q, left], models:[
-        {rows:[{name:"Eggs", segs:units(q,g,g).concat([seg(left,"left","?")])}], side:n+" eggs"},
-        {rows:[{name:"Eggs", segs:units(q+1,g,g)}], side:n+" eggs"},
-        {rows:[{name:"Eggs", segs:units(q-1,g,g).concat([seg(g+left,"left","?")])}], side:n+" eggs"}]}; },
-  "boxes-needed":function(r){ var g=r(3,6), q=r(3,5), left=r(1,g-1), n=g*q+left;
-    return {story:n+" books are put into boxes. Each box holds "+g+" books.", ask:"Which bar shows the boxes needed?",
-      pointer:"The books left over still need a box of their own.", praise:"You gave the left-over books their own box.",
-      answers:[q+1, q, left], models:[
-        {rows:[{name:"Books", segs:units(q,g,g).concat([seg(g,"part")])}], side:n+" books"},
-        {rows:[{name:"Books", segs:units(q,g,g).concat([seg(left,"left")])}], side:n+" books"},
-        {rows:[{name:"Books", segs:units(q,g,g)}], side:n+" books"}]}; },
-  "money-steps":function(r){ var a=r(3,8), b=r(2,7), m=a+b+r(3,12);
-    return {story:"A purse has $"+m+". $"+a+" is spent on a book and $"+b+" is spent on a pen.", ask:"Which bar shows the money left?",
-      pointer:"The whole bar is the money at the start. Both spent parts come out of it.", praise:"You took both spent parts out of the whole.",
-      answers:[m-a-b, a+b], models:[
-        {rows:[{name:"Money", segs:[seg(a,"hole","$"+a), seg(b,"hole","$"+b), seg(m-a-b,"main","?")]}], side:"$"+m},
-        {rows:[{name:"Money", segs:[seg(a,"hole","$"+a), seg(m-a,"main","?")]}], side:"$"+m},
-        {rows:[{name:"Money", segs:[seg(m,"main","$"+m), seg(a,"extra","$"+a), seg(b,"extra","$"+b)]}], side:"?"}]}; },
-  "mass-volume":function(r){ var L=r(2,3), p=r(2,8)*100, cap=r(0,1)===1, big=cap?"ℓ":"kg", small=cap?"mℓ":"g";
-    var mk=function(per){ var s=[]; for(var i=0;i<L-1;i++) s.push(seg(1000,"unit","1 "+big+" = "+per+" "+small)); s.push(seg(1000-p,"unit")); s.push(seg(p,"hole",p+" "+small)); return {rows:[{name:cap?"Jug":"Bag", segs:s}], side:L+" "+big}; };
-    return {story:cap?"A jug has "+L+" ℓ of water. "+p+" mℓ of water is poured out.":"A bag has "+L+" kg of rice. "+p+" g of rice is used.",
-      ask:"Which bar shows the right parts in "+small+"?",
-      pointer:cap?"1 ℓ is 1000 mℓ. Check the label on each part.":"1 kg is 1000 g. Check the label on each part.",
-      praise:"You changed "+big+" into "+small+" before taking away.",
-      answers:[L*1000-p], models:[mk(1000), mk(100), mk(10)]}; },
-  "time-line":function(r){ var h=r(1,4)+12, sm=[20,30,40,45,50][r(0,4)], k=r(1,2), em=[10,15,20,30][r(0,3)];
-    var s=h*60+sm, e=(h+k)*60+em, mk=function(a,b){ var marks=[{u:0, lab:hm(a)}];
-        for(var t=Math.ceil(a/60)*60;t<b;t+=60) if(t>a) marks.push({u:t-a, lab:hm(t)}); marks.push({u:b-a, lab:hm(b)}); return {line:{u:b-a, marks:marks}}; };
-    return {story:"A show starts at "+hm(s)+" pm and ends at "+hm(e)+" pm.", ask:"Which time line matches the story?",
-      pointer:"Find the start and the end on the line first. Then jump to the o'clock times.", praise:"You used the o'clock times as stepping stones.",
-      answers:[], models:[mk(s,e), mk(s,e+60), mk(s-sm+60, e)]}; }, // the answer is a duration: no label on the line is a duration
-  "area-perimeter":function(r){ var w=r(3,6), h=r(2,4); if(h===w) h=2; var area=r(0,1)===1;
-    var g=function(W,H,mode){ return {grid:{w:W, h:H, mode:mode, lw:W+" cm", lh:H+" cm"}}; };
-    return {story:"A rectangle is "+w+" cm long and "+h+" cm wide.", ask:area?"Which picture shows its area?":"Which picture shows its perimeter?",
-      pointer:area?"Area is the squares inside. Look at the squares.":"Perimeter is the way all around the edge.",
-      praise:area?"You looked at the squares inside.":"You followed the edge all the way around.",
-      answers:[w*h, 2*(w+h)], models:area?[g(w,h,"area"), g(w,h,"perim"), g(w+1,h,"area")]:[g(w,h,"perim"), g(w,h,"area"), g(w,h,"half")]}; },
-  "fractions-compare":function(r){ // two fractions of the SAME whole: equal-length bars, each cut into equal parts and shaded
-    var PAIRS=[[[3,4],[2,3]],[[3,4],[5,8]],[[2,3],[5,6]],[[3,5],[7,10]],[[1,2],[5,8]],[[5,6],[3,4]],[[1,2],[2,3]],[[3,8],[1,4]]];
-    var q=PAIRS[r(0,PAIRS.length-1)], a=q[0], b=q[1], g=function(x,y){ return y?g(y,x%y):x; }, D=a[1]*b[1]/g(a[1],b[1]);
-    var bar=function(f,k,len){ var u=len/f[1], s=units(f[0],u,null,k); s.push(seg((f[1]-f[0])*u,"extra")); return s; }; // the part not shaded: the rest of the same whole
-    var A=a[0]+"/"+a[1], B=b[0]+"/"+b[1];
-    return {story:"Two strips of paper are the same length. "+A+" of the first strip is coloured and "+B+" of the second strip is coloured.", ask:"Which bars show "+A+" and "+B+" of the same whole?",
-      pointer:"Both strips are the same whole, so the bars are the same length. Then look at which part is shaded on each bar.", praise:"You kept the wholes the same length and shaded equal parts.",
-      answers:[], models:[
-        {rows:[{name:A, segs:bar(a,"unit",D)}, {name:B, segs:bar(b,"ub",D)}]},
-        {rows:[{name:A, segs:bar(a,"unit",a[1])}, {name:B, segs:bar(b,"ub",b[1])}]},
-        {rows:[{name:A, segs:bar(b,"unit",D)}, {name:B, segs:bar(a,"ub",D)}]}]}; }, // the answer is a picture: no label is a hidden number
-  "bar-graphs":function(r){ // a bar graph on its side: each bar is drawn in equal steps of the scale
-    var K=[["Apples","Oranges","A fruit stall sold","apples","oranges"],["Books","Comics","A library lent out","books","comics"],["Kopi","Teh","A drinks stall sold","cups of kopi","cups of teh"]][r(0,2)];
-    var s=[2,5,10][r(0,2)], a=r(3,6), b=r(2,a-1);
-    var g=function(na,nb){ return {rows:[{name:K[0], segs:units(na,s,null,"unit")}, {name:K[1], segs:units(nb,s,null,"ub")}], side:"1 step = "+s}; };
-    return {story:K[2]+" "+(a*s)+" "+K[3]+" and "+(b*s)+" "+K[4]+". On the bar graph, each step is worth "+s+".", ask:"Which bar graph matches the story?",
-      pointer:"Each step is worth "+s+". How many steps make each number?", praise:"You counted equal steps of the scale for each bar.",
-      answers:[], models:[g(a,b), g(b,a), g(a+1,b)]}; } // the answer is a picture: both numbers are in the story
-};
-CFG.BAR_GAMES=Object.keys(TEMPLATES);
-return {CFG:CFG, DAY:DAY, ymd:ymd, weekStart:weekStart, clean:clean, cleanName:cleanName, freshStore:freshStore, normal:normal, pet:pet,
-  realGuess:realGuess, noteItem:noteItem, testDone:testDone, advance:advance, nextCeremony:nextCeremony, topicStat:topicStat, steadyNow:steadyNow,
-  mood:mood, moodOf:moodOf, noteMath:noteMath, lastMath:lastMath, hoursSince:hoursSince, moodLine:moodLine, tapLine:tapLine,
-  growthSteps:growthSteps, stepsText:stepsText, collection:collection, fillPet:fillPet, budgetSec:budgetSec, praise:praise, ceremonyLine:ceremonyLine, outfit:outfit,
-  week:week, noteSession:noteSession, notePetTime:notePetTime, noteOpen:noteOpen, rate:rate,
-  playOf:playOf, playWeek:playWeek, canOffer:canOffer, noteOffer:noteOffer, noteSkip:noteSkip, makeRound:makeRound, roundGuess:roundGuess, finishRound:finishRound,
-  playRates:playRates, gearOf:gearOf, stickerOf:stickerOf, wearOutfit:wearOutfit, wearGear:wearGear,
-  setOf:setOf, setProgress:setProgress, setText:setText, setHow:setHow, setArt:setArt, setWorn:setWorn, wearSet:wearSet, wearNone:wearNone, modelLabels:labels, templates:TEMPLATES, itemKey:function(p){ return hash(stableKey(p)); }};
+return {KEY:KEY, PET_KEY:PET_KEY, PLAYER_KEY:PLAYER_KEY, RARITIES:RARITIES, RARITY:RARITY, CLASS_IDS:CLASS_IDS, CLASSES:CLASSES, GENDERS:GENDERS,
+  SLOTS:SLOTS, SLOT:SLOT, STATS:STATS, STAT:STAT, CAP:CAP, GEAR:GEAR, GEAR_BY_CLASS:GEAR_BY_CLASS, BAG_MAX:BAG_MAX, LEVEL_MAX:LEVEL_MAX,
+  XP:XP, CONQUER:CONQUER, TOPIC_OF:TOPIC_OF, TOPICS:TOPICS, KINDS:KINDS,
+  xpNeed:xpNeed, seed:seed, force:force, mulberry:mulberry,
+  fresh:fresh, sane:sane, make:make, item:item, equipped:equipped, canEquip:canEquip, baseStats:baseStats, stats:stats, tier:tier, score:score,
+  compare:compare, equip:equip, gainXp:gainXp, setGender:setGender, setClass:setClass, choose:choose,
+  odds:odds, rollRarity:rollRarity, rollSlot:rollSlot, drop:drop,
+  heroSrc:heroSrc, iconSrc:iconSrc, slotName:slotName, itemName:itemName, itemZh:itemZh, statText:statText, statLine:statLine,
+  crc16:crc16, b32enc:b32enc, encodeCode:encodeCode, decodeCode:decodeCode,
+  qrSvg:qrSvg, qrMatrix:qrMatrix, _qr:{rsDivisor:rsDivisor, rsRemainder:rsRemainder, formatBits:qrFormatBits, versionBits:qrVersionBits, align:qrAlign, dataCodewords:qrDataCodewords, rawModules:qrRawModules, utf8:utf8, encodeData:qrEncodeData},
+  clean:clean, who:who, ymd:ymd, freshStore:freshStore, normal:normal, heroOf:heroOf, hasHero:hasHero, evOf:evOf, topicStat:topicStat,
+  carryOver:carryOver, itemXp:itemXp, newAcc:newAcc, accSane:accSane, noteItem:noteItem, finishRound:finishRound, finishTest:finishTest};
 });
 
-/* Pet pilot UI: the end-of-session moment and the Curling Book. Text bubbles only (no speech, no sound), no clock on
-   screen. Shown ONLY after a finished Lesson, Test or mixed review, never between questions. After a finished Lesson
-   (not a Test or review, not on the egg) the moment may offer ONE optional "Guess the bar" round with bonus gear. */
-var MathPetUI=(function(){
+/* Crystal Quest Hero: the DOM layer (window.MathHeroUI). Silent: no spoken lines, no audio. Local only.
+   - the Hero screen: portrait, class and Male/Female pickers, stats, the 4 equipped slots, the Bag with compare arrows
+   - the Victory card after a finished round: XP bar (LEVEL UP), the chest item with stats and compare, Equip now / Keep in bag
+   - "Bring Hero to Crystal Quest": the Hero Code in large type, Copy, the QR (inline SVG), Close
+   - the "Choose your hero" picker (3 class cards with art + Male/Female)
+   Every dialog: one at a time, focus moves in and comes back, Escape or Close shuts it, big touch targets. */
+var MathHeroUI=(function(){
 "use strict";
-var C=window.MathPetCore, CFG=C.CFG;
-var ANCH={ // per art: head top, eyes (x, y, width), neck (x, y, width), back; all % of the figure box
-  egg:null,
-  baby:{head:[53,8], eyes:[55,33,50], neck:[53,47,50], back:[93,56]},
-  cheer:{head:[52,13], eyes:[52,31,36], neck:[51,46,40], back:[90,60]},
-  sleep:null,
-  child:{head:[52,15], eyes:[56,40,44], neck:[55,51,46], back:[93,60]},
-  sumi:{head:[49,19], eyes:[47,40,44], neck:[47,50,40], back:[8,56]},
-  tiko:{head:[60,14], eyes:[59,34,44], neck:[60,48,42], back:[97,56]},
-  meri:{head:[58,18], eyes:[60,34,44], neck:[60,49,42], back:[96,58]}};
-var ACC={"hat-party":{at:"head", w:24, dx:0, ty:-85, rot:10}, "crown-flowers":{at:"head", w:44, dx:0, ty:-35, rot:0},
-  "bow-pink":{at:"head", w:26, dx:18, ty:-30, rot:12}, "glasses-gold":{at:"eyes", k:1.3, dx:0, ty:-50, rot:0},
-  "scarf-knit":{at:"neck", k:0.95, dx:0, ty:-10, rot:0}, "backpack-explorer":{at:"back", w:40, dx:0, ty:-50, rot:0, behind:true}};
+if(!window.MathHeroCore) return null;
+var C=MathHeroCore, open=null;
 function el(tag, text, cls){ var e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls; return e; }
-function btn(text, id, cls){ var b=el("button", text, cls||"petbtn"); b.type="button"; if(id) b.id=id; return b; }
-// bonus gear: small flat pastel drawings (inline SVG, constant strings, no image files and no URLs)
-var GEAR_ART={
-  "g-sun-hat":'<ellipse cx="50" cy="66" rx="46" ry="14" fill="#fbe7a1" stroke="#d9b75a" stroke-width="3"/><path d="M26 64Q28 30 50 28Q72 30 74 64Z" fill="#fcefb8" stroke="#d9b75a" stroke-width="3"/><path d="M27 56Q50 64 73 56L73 63Q50 71 27 63Z" fill="#f6b8c8"/>',
-  "g-blanket":'<path d="M6 74L28 42L94 42L72 74Z" fill="#f6c8d4" stroke="#e48aa3" stroke-width="2"/><path d="M28 74L46 42M50 74L68 42M17 58L83 58" stroke="#fff" stroke-width="7" opacity=".85"/>',
-  "g-lemonade":'<path d="M30 30L70 30L64 88L36 88Z" fill="#fff6c2" stroke="#d9b75a" stroke-width="3"/><path d="M33 46L67 46L64 86L36 86Z" fill="#fbe27a"/><path d="M56 30L64 8" stroke="#f08aa8" stroke-width="5" stroke-linecap="round"/><circle cx="68" cy="30" r="9" fill="#c8eb9a" stroke="#8bbf5a" stroke-width="2"/>',
-  "g-rain-boots":'<path d="M10 30h20v40h10a6 6 0 0 1 6 6v10h-36Z" fill="#ffd36e" stroke="#d9a63a" stroke-width="3"/><path d="M54 30h20v40h10a6 6 0 0 1 6 6v10h-36Z" fill="#ffd36e" stroke="#d9a63a" stroke-width="3"/><path d="M10 38h20M54 38h20" stroke="#fff4c2" stroke-width="4"/>',
-  "g-umbrella":'<path d="M10 50Q50 0 90 50Q80 42 70 50Q60 42 50 50Q40 42 30 50Q20 42 10 50Z" fill="#bfe0f7" stroke="#7fb3d9" stroke-width="3"/><path d="M50 50V84a8 8 0 0 1-16 0" fill="none" stroke="#8a7bd6" stroke-width="5" stroke-linecap="round"/>',
-  "g-kite":'<path d="M50 6L78 36L50 70L22 36Z" fill="#d9ccf2" stroke="#9c86d8" stroke-width="3"/><path d="M50 6V70M22 36H78" stroke="#9c86d8" stroke-width="2"/><path d="M50 70Q40 80 52 86Q62 92 50 98" fill="none" stroke="#f08aa8" stroke-width="3"/>',
-  "g-star-clip":'<path d="M50 8L61 38L93 38L67 57L77 88L50 69L23 88L33 57L7 38L39 38Z" fill="#fff0a8" stroke="#e0b93a" stroke-width="4" stroke-linejoin="round"/>',
-  "g-ribbon-hat":'<ellipse cx="50" cy="70" rx="44" ry="12" fill="#cfeee0" stroke="#7fbf9f" stroke-width="3"/><path d="M28 68Q28 34 50 34Q72 34 72 68Z" fill="#cfeee0" stroke="#7fbf9f" stroke-width="3"/><rect x="28" y="56" width="44" height="9" fill="#b3a9ff"/><path d="M70 60l16-10v20Z" fill="#b3a9ff"/>',
-  "g-socks":'<g><path d="M14 10h22v52l12 8a8 8 0 0 1-5 15h-20a9 9 0 0 1-9-9Z" fill="#bfe0f7" stroke="#7fb3d9" stroke-width="2"/><path d="M14 22h22M14 34h22M14 46h22" stroke="#f6c8d4" stroke-width="6"/></g><g transform="translate(44 0)"><path d="M14 10h22v52l12 8a8 8 0 0 1-5 15h-20a9 9 0 0 1-9-9Z" fill="#bfe0f7" stroke="#7fb3d9" stroke-width="2"/><path d="M14 22h22M14 34h22M14 46h22" stroke="#f6c8d4" stroke-width="6"/></g>',
-  "g-earmuffs":'<path d="M20 60Q20 12 50 12Q80 12 80 60" fill="none" stroke="#b3a9ff" stroke-width="7"/><circle cx="20" cy="62" r="15" fill="#f6c8d4" stroke="#e48aa3" stroke-width="3"/><circle cx="80" cy="62" r="15" fill="#f6c8d4" stroke="#e48aa3" stroke-width="3"/>',
-  "g-night-cap":'<path d="M18 78Q30 30 78 18Q66 50 82 78Z" fill="#bfe0f7" stroke="#7fb3d9" stroke-width="3"/><rect x="14" y="72" width="72" height="14" rx="7" fill="#fff" stroke="#c9c4dc" stroke-width="2"/><circle cx="80" cy="16" r="9" fill="#fff" stroke="#c9c4dc" stroke-width="2"/>',
-  "g-lantern":'<path d="M40 10h20v8h-20Z" fill="#a08a6a"/><path d="M50 2v8" stroke="#a08a6a" stroke-width="3"/><rect x="30" y="18" width="40" height="58" rx="10" fill="#fff4c2" stroke="#d9a63a" stroke-width="4"/><ellipse cx="50" cy="48" rx="9" ry="14" fill="#ffd36e"/><rect x="34" y="76" width="32" height="8" rx="3" fill="#a08a6a"/>'};
-// where each piece sits: on the head anchor of the art, or at a fixed spot of the figure box (hand, feet, ground)
-var GEAR_POS={"g-sun-hat":{at:"head", dx:0, w:50, ty:-70}, "g-ribbon-hat":{at:"head", dx:0, w:46, ty:-70}, "g-night-cap":{at:"head", dx:4, w:42, ty:-75},
-  "g-star-clip":{at:"head", dx:16, w:16, ty:-10}, "g-earmuffs":{at:"head", dx:0, w:54, ty:-20},
-  "g-lemonade":{x:14, y:62, w:24, ty:-50}, "g-lantern":{x:14, y:62, w:24, ty:-50}, "g-umbrella":{x:12, y:40, w:44, ty:-60}, "g-kite":{x:88, y:18, w:28, ty:-50},
-  "g-rain-boots":{x:50, y:94, w:50, ty:-70}, "g-socks":{x:50, y:94, w:50, ty:-70}, "g-blanket":{x:50, y:102, w:120, ty:-70, behind:true}};
-function gearSvg(id){ return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+(GEAR_ART[id]||"")+'</svg>'; }
-function gearEl(id, cls){ var sp=el("span", null, cls); sp.innerHTML=gearSvg(id); sp.setAttribute("data-gear", id); return sp; }
-
-/* ---- "Guess the bar": draw one bar model in the site's bar style (rows of bars, units, a gap, a left-over part) ---- */
-function scaleOf(models){ var mx=1; models.forEach(function(m){ (m.rows||[]).forEach(function(r){ var t=0; r.segs.forEach(function(s){ t+=s.u; }); mx=Math.max(mx,t); }); if(m.line) mx=Math.max(mx, m.line.u); }); return mx; }
-function drawModel(m, scale){
-  var box=el("div", null, "petbars");
-  if(m.rows){
-    var rows=el("div", null, "petbrows");
-    m.rows.forEach(function(r, ri){ var row=el("div", null, "petbrow"); row.appendChild(el("span", r.name, "petbname"));
-      var tr=el("div", null, "petbtrack"), x=0;
-      r.segs.forEach(function(s){ var d=el("span", null, "petseg petseg-"+s.k+(ri%2?" petseg-r2":"")); d.style.left=(100*x/scale)+"%"; d.style.width=(100*s.u/scale)+"%";
-        if(s.lab!=null) d.appendChild(el("span", String(s.lab), "petseglab")); tr.appendChild(d); x+=s.u; });
-      row.appendChild(tr); rows.appendChild(row); });
-    box.appendChild(rows);
-    if(m.side){ var sd=el("div", null, "petbside"); sd.appendChild(el("span", m.side)); box.appendChild(sd); }
-  } else if(m.grid){
-    var G=m.grid, wrap=el("div", null, "petgridwrap"), gb=el("div", null, "petgrid petgrid-"+G.mode);
-    gb.style.gridTemplateColumns="repeat("+G.w+", 22px)";
-    for(var i=0;i<G.w*G.h;i++) gb.appendChild(el("span", null, "petcell"));
-    var inner=el("div", null, "petgridin"); inner.appendChild(gb); inner.appendChild(el("span", G.lh, "petgridh"));
-    wrap.appendChild(inner); wrap.appendChild(el("span", G.lw, "petgridw")); box.appendChild(wrap);
-  } else if(m.line){
-    var L=m.line, ln=el("div", null, "petline"), w=function(u){ return (100*u/scale)+"%"; };
-    ln.appendChild(el("span", null, "petlinebar")).style.width=w(L.u);
-    for(var k=0;k<L.marks.length;k++){ var mk=L.marks[k];
-      var t=el("span", null, "pettick"); t.style.left=w(mk.u); ln.appendChild(t);
-      var lb=el("span", mk.lab, "petticklab"); lb.style.left=w(mk.u); ln.appendChild(lb);
-      if(k>0){ var j=el("span", null, "petjump"); j.style.left=w(L.marks[k-1].u); j.style.width=w(mk.u-L.marks[k-1].u); ln.appendChild(j); } }
-    box.appendChild(ln);
-  }
-  return box;
-}
-function art(P, pose){
-  if(P.stage==="egg") return {file:"egg", a:"egg"};
-  if(pose==="sleep" && P.stage==="baby") return {file:"sleep-"+P.colour, a:"sleep"};
-  if(P.stage==="grown") return {file:"grown-"+(P.branch||"sumi"), a:P.branch||"sumi"};
-  if(P.stage==="child") return {file:"child-"+P.colour, a:"child"};
-  if(pose==="cheer") return {file:"cheer-"+P.colour, a:"cheer"};
-  return {file:"baby-"+P.colour, a:"baby"};
-}
-/* figure(base, P, pose, wear, gear, setId): a worn fitted set (or an explicit setId) is ONE picture of the pet in the set,
-   drawn instead of the base art, with nothing placed on it. An explicit wear/gear override (a preview) shows the base art. */
-function setFigure(base, P, pose, id){
-  var file=C.setArt(P, id), f=el("div", null, "petfig petfig-set petfig-"+(P.stage==="grown" ? (P.branch||"sumi") : P.stage)+(pose==="sleep"?" petasleep":""));
-  f.setAttribute("data-art", file); f.setAttribute("data-set", id);
-  var img=el("img", null, "petimg"); img.src=base+file+".webp"; img.alt=""; img.draggable=false; f.appendChild(img);
-  if(pose==="sleep") f.appendChild(el("span","💤","petzz"));
-  return f;
-}
-function figure(base, P, pose, wear, gear, setId){
-  var sid=setId!==undefined ? setId : (wear===undefined && gear===undefined ? C.setWorn(P) : null);
-  if(sid && P.stage!=="egg" && C.setArt(P, sid)) return setFigure(base, P, pose, sid);
-  var A=art(P, pose), f=el("div", null, "petfig petfig-"+A.a+(pose==="sleep"?" petasleep":"")); f.setAttribute("data-art", A.file);
-  var img=el("img", null, "petimg"); img.src=base+A.file+".webp"; img.alt=""; img.draggable=false; f.appendChild(img);
-  var w=wear===undefined?P.wear:wear, an=ANCH[A.a];
-  if(w && an && ACC[w] && pose!=="sleep"){
-    var s=ACC[w], pt=an[s.at], a=el("img", null, "petacc"+(s.behind?" petacc-behind":"")); a.src=base+"acc-"+w+".webp"; a.alt=""; a.setAttribute("data-acc", w);
-    var width=s.w || pt[2]*(s.k||1);
-    a.style.left=(pt[0]+s.dx)+"%"; a.style.top=pt[1]+"%"; a.style.width=width+"%";
-    a.style.transform="translate(-50%,"+s.ty+"%) rotate("+s.rot+"deg)"; f.appendChild(a);
-  }
-  var gw=gear===undefined ? (P.play && P.play.wear) : gear, gp=GEAR_POS[gw];
-  if(gw && an && gp && pose!=="sleep"){
-    var g=gearEl(gw, "petacc petgear"+(gp.behind?" petacc-behind":"")), gx=gp.at==="head"?an.head[0]+gp.dx:gp.x, gy=gp.at==="head"?an.head[1]:gp.y;
-    g.style.left=gx+"%"; g.style.top=gy+"%"; g.style.width=gp.w+"%"; g.style.transform="translate(-50%,"+gp.ty+"%)"; f.appendChild(g);
-  }
-  if(pose==="sleep" && A.a!=="sleep") f.appendChild(el("span","💤","petzz"));
-  return f;
-}
-function displayName(P){ return P.name || ("Your "+CFG.FAMILY.replace(/s$/,"")); }
-/* the rarity pill: Rare (blue), Epic (purple), Legendary (gold) */
-function setPill(id, cls, elId){ var S=C.setOf(id), p=el("span", S?S.tier:"", "petsetpill petset-"+id+(cls?" "+cls:"")); if(elId) p.id=elId; p.setAttribute("data-set", id); return p; }
-
-/* ---- the Curling Book: the family (grown-up forms) + the outfits she has. Silhouettes for what is still to come. ---- */
-function book(base, P, onBack){
-  var w=el("div", null, "petbook"); w.id="petBook";
-  w.appendChild(el("h2", CFG.BOOK));
-  w.appendChild(el("p", "Each topic that gets steady brings a new "+CFG.FAMILY.replace(/s$/,"")+" here.", "petsmall"));
-  var fam=el("div", null, "petbookrow"); fam.id="petBookFamily";
-  Object.keys(CFG.FORMS).forEach(function(k){ var F=CFG.FORMS[k], have=P.family.indexOf(k)>=0, c=el("div", null, "petslot"+(have?"":" petslot-locked")); c.setAttribute("data-form", k);
-    var im=el("img"); im.src=base+"grown-"+k+".webp"; im.alt=have?F.name:"Not met yet"; c.appendChild(im);
-    c.appendChild(el("b", have?F.name:"?"));
-    c.appendChild(el("span", CFG.TOPICS[F.topic].label, "petsmall")); fam.appendChild(c); });
-  w.appendChild(fam);
-  w.appendChild(el("h3", "Outfits"));
-  var out=el("div", null, "petbookrow"); out.id="petBookOutfits";
-  CFG.OUTFITS.forEach(function(o){ var have=P.outfits.indexOf(o.id)>=0, c=el("div", null, "petslot petslot-acc"+(have?"":" petslot-locked")); c.setAttribute("data-acc", o.id);
-    var im=el("img"); im.src=base+"acc-"+o.id+".webp"; im.alt=have?o.label:"Not found yet"; c.appendChild(im);
-    c.appendChild(el("b", have?o.label:"?")); c.appendChild(el("span", o.how.replace(/^for /,"For "), "petsmall")); out.appendChild(c); });
-  w.appendChild(out);
-  w.appendChild(el("h3", "Fitted Sets"));
-  var sr=el("div", null, "petbookrow"); sr.id="petBookSets";
-  CFG.SETS.forEach(function(S){ var have=(P.sets||[]).indexOf(S.id)>=0, c=el("div", null, "petslot petslot-set"+(have?"":" petslot-locked")); c.setAttribute("data-set", S.id);
-    c.appendChild(setPill(S.id));
-    var im=el("img"); im.src=base+(C.setArt(P, S.id) || "fit-"+S.id+"-baby")+".webp"; im.alt=have?S.label:"Not found yet"; c.appendChild(im);
-    c.appendChild(el("b", have?S.label:"?")); c.appendChild(el("span", C.setHow(S.id), "petsmall")); sr.appendChild(c); });
-  w.appendChild(sr);
-  var q=C.playOf(P);
-  if(q.gear.length || q.stickers.length){
-    w.appendChild(el("h3", "Bonus gear"));
-    var gr=el("div", null, "petbookrow"); gr.id="petBookGear";
-    CFG.GEAR.forEach(function(G){ var have=q.gear.indexOf(G.id)>=0, c=el("div", null, "petslot petslot-acc petslot-gear"+(have?"":" petslot-locked")); c.setAttribute("data-gear", G.id);
-      c.appendChild(gearEl(G.id, "petslotgear")); c.appendChild(el("b", have?G.label:"?")); gr.appendChild(c); });
-    w.appendChild(gr);
-  }
-  if(q.gear.length>=CFG.GEAR.length || q.stickers.length){ // a new page once every gear piece is found
-    var pg=el("div", null, "petbookpage"); pg.id="petBookMeadow";
-    pg.appendChild(el("h3", "Meadow moments"));
-    var mr=el("div", null, "petbookrow");
-    CFG.STICKERS.forEach(function(S){ var have=q.stickers.indexOf(S.id)>=0, c=el("div", null, "petslot petslot-sticker"+(have?"":" petslot-locked")); c.setAttribute("data-sticker", S.id);
-      var im=el("img"); im.src=base+S.art+".webp"; im.alt=have?S.label:"Still to come"; c.appendChild(im); c.appendChild(el("b", have?S.label:"?")); mr.appendChild(c); });
-    pg.appendChild(mr); w.appendChild(pg);
-  }
-  var back=btn("Back", "petBookBack", "petbtn petquiet"); back.onclick=onBack; w.appendChild(back);
+function btn(text, id, cls){ var b=el("button", text, cls||"herobtn"); b.type="button"; if(id) b.id=id; return b; }
+function img(src, cls){ var i=el("img", null, cls); i.src=src; i.alt=""; i.draggable=false; return i; }
+function pct(v, max){ return max>0 ? Math.max(0, Math.min(100, Math.round(v/max*100))) : 0; }
+function rarityPill(r){ var s=el("span", C.RARITY[r].name, "herorar herorar-"+r); s.setAttribute("data-rarity", r); return s; }
+function xpBar(lv, xp, need, id){
+  var w=el("div", null, "heroxp"); if(id) w.id=id;
+  var bar=el("div", null, "heroxpbar"), fill=el("i"); fill.style.width=pct(xp, need)+"%"; bar.appendChild(fill); w.appendChild(bar);
+  var t=el("span", "Lv "+lv+" · XP "+xp+" / "+need, "heroxptext"); w.appendChild(t);
+  w.setAttribute("role", "img"); w.setAttribute("aria-label", "Level "+lv+", XP "+xp+" of "+need);
   return w;
 }
-
-/* ---- the end moment ---- */
-var open=null;
-function moment(o){
-  if(open || !C) return false;
-  var s=o.store, P=C.pet(s, o.player, o.now||Date.now()), base=o.base, t0=Date.now();
-  var now=Date.now(), md=C.mood(P, now); P.seen=now;
-  var cer=P.queue.length ? P.queue[0] : null;
-  if(P.stage==="egg" && !(cer && cer.t==="hatch")) return false; // nothing to show before the first finished Lesson
-  var budget=C.budgetSec(o.mathSec, cer)*1000;
-  var ov=el("div", null, "petov"); ov.id="petMoment"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label", displayName(P));
-  var card=el("div", null, "petcard"); card.style.backgroundImage="url("+base+"meadow.webp)"; ov.appendChild(card);
-  var top=el("div", null, "pettop"); var stg=el("span", "", "petstage"); stg.id="petStage"; var nm=el("span", "", "petname"); nm.id="petName";
-  top.appendChild(stg); top.appendChild(nm); card.appendChild(top);
-  var stage=el("div", null, "petstagebox"); stage.id="petFigBox"; card.appendChild(stage);
-  var say=el("p", "", "petsay"); say.id="petSay"; say.setAttribute("aria-live","polite"); card.appendChild(say);
-  var acts=el("div", null, "petacts"); acts.id="petActs"; card.appendChild(acts);
-  document.body.appendChild(ov);
-  var closeAt=setTimeout(function(){ bye(true); }, budget), closed=false, shownCer=false, play=null, R=null;
-  function persist(){ o.save(s); }
-  function head(){ stg.textContent=CFG.STAGES[P.stage]; nm.textContent=P.stage==="egg"?"":displayName(P); }
-  function show(pose, wear, setId){ stage.innerHTML=""; stage.appendChild(figure(base, P, pose, wear, undefined, setId)); head(); }
-  function line(t){ say.textContent=t; }
-  function actions(list){ acts.innerHTML=""; list.forEach(function(b){ acts.appendChild(b); }); }
-  function bye(auto){ if(closed) return; closed=true; clearTimeout(closeAt);
-    if(play==="offered" || play==="playing"){ C.noteSkip(P, Date.now()); play="skipped"; } // neutral: nothing is said
-    show(P.stage==="baby"?"cheer":null); line("Bye for now!"); actions([]); ov.classList.add("petbye");
-    setTimeout(function(){ finish(); }, auto?1200:900); }
-  function finish(){ try{ ov.parentNode.removeChild(ov); }catch(e){} open=null; P.seen=Date.now();
-    C.notePetTime(s, Date.now(), (Date.now()-t0)/1000); persist(); if(o.onClose) o.onClose(); }
-  function byeBtn(){ var b=btn("Bye for now", "petBye", "petbtn petquiet"); b.onclick=function(){ bye(false); }; return b; }
-  function bookBtn(back){ var b=btn("Open the "+CFG.BOOK, "petBookOpen", "petbtn petquiet");
-    b.onclick=function(){ var bk=book(base, P, function(){ card.removeChild(bk); card.classList.remove("petbookon"); back(); }); card.classList.add("petbookon"); card.appendChild(bk); }; return b; }
-
-  // 1) asleep after time away: a calm wake-up, never about the gap
-  function wake(next){ show("sleep"); line("Zzz…"); var b=btn("Wake up", "petWake"); b.onclick=function(){ next("Good morning! A big stretch…"); }; actions([b, byeBtn()]); }
-  // 2) celebrate + praise (about what she did)
-  function celebrate(pre){ show(P.stage==="baby"?"cheer":null); line((pre?pre+" ":"")+C.praise(o.sum)); stage.firstChild.classList.add("pethop");
-    var c=P.queue.length ? nextStep() : null;
-    if(c) actions([c, byeBtn()]); else after(); }
-  function nextStep(){ var q=P.queue[0]; var label=q.t==="gift"?"Open the gift":q.t==="family"?"Someone new!":q.t==="set"?"A special set!":"What's happening?";
-    var b=btn(label, "petNext"); b.onclick=ceremony; return b; }
-  // 3) one ceremony (hatch, growth, family member or gift)
-  function ceremony(){ shownCer=true;
-    if(P.queue[0] && P.queue[0].t==="hatch"){ show(); line("Your egg is wobbling…"); stage.firstChild.classList.add("petwobble");
-      var t=btn("Tap the egg", "petHatch"); t.onclick=function(){ var q=C.nextCeremony(P); persist(); show("cheer"); stage.firstChild.classList.add("pethatch"); line(C.ceremonyLine(q,P)+" Hello!"); naming(); };
-      actions([t]); return; }
-    var q=C.nextCeremony(P); persist(); if(!q){ after(); return; }
-    if(q.t==="child"||q.t==="grown"){ show(null); line(C.ceremonyLine(q,P)); stage.firstChild.classList.add("petgrow"); actions([bookBtn(function(){ after(); }), contBtn()]); return; }
-    if(q.t==="family"){ line(C.ceremonyLine(q,P)); actions([bookBtn(function(){ after(); }), contBtn()]); return; }
-    if(q.t==="set"){ show(null, undefined, q.id); stage.firstChild.classList.add("petgrow"); stage.appendChild(setPill(q.id, "petsetbadge", "petSetBadge"));
-      line(C.ceremonyLine(q,P)); actions([bookBtn(function(){ after(); }), contBtn()]); return; }
-    if(q.t==="gift"){ line(C.ceremonyLine(q,P));
-      if(C.setWorn(P)){ show(null, q.id); actions([contBtn()]); return; } // a set is worn: show the gift once, the set stays on
-      C.wearOutfit(P, q.id); persist(); show(null); actions([contBtn()]); return; }
-  }
-  function contBtn(){ var b=btn("OK", "petOk"); b.onclick=after; return b; }
-  /* ---- "Guess the bar": one play choice, one round, bonus gear. Only after a finished Lesson (o.play), at most once
-     per lesson session, never on the egg. Skipping is neutral. No clock and no score on screen. ---- */
-  function after(){
-    var pl=o.play;
-    if(play===null && pl && C.canOffer(P, {on:s.on, mode:"lesson", game:pl.game, sid:pl.sid, budgetSec:budget/1000, ceremony:shownCer})){
-      C.noteOffer(P, pl.sid, Date.now()); play="offered"; persist(); offer(); return; }
-    dress(); }
-  function offer(){
-    // the praise (or ceremony line) stays in the bubble; the question sits with the buttons
-    var q=el("p", "Play a little round with "+(P.name || "your "+CFG.FAMILY.replace(/s$/,""))+"?", "petofferq"); q.id="petOfferQ";
-    var yes=btn("Play", "petPlay"), no=btn("No thanks", "petNoThanks", "petbtn petquiet");
-    yes.onclick=round;
-    no.onclick=function(){ C.noteSkip(P, Date.now()); play="skipped"; persist(); line(""); dress(); };
-    actions([q, yes, no, byeBtn()]);
-  }
-  function round(){
-    play="playing";
-    // the round needs room: the moment may run on to its 120 s cap (never past it); it still closes by itself
-    var spent=Date.now()-t0, end=Math.min(CFG.MAX_S*1000, Math.max(budget, spent+90000));
-    clearTimeout(closeAt); closeAt=setTimeout(function(){ bye(true); }, Math.max(1000, end-spent));
-    R=C.makeRound(o.play.game, Math.random, Date.now());
-    card.classList.add("petplaying"); show(null); line(R.ask);
-    var box=el("div", null, "petround"); box.id="petRound";
-    var st=el("p", R.story, "petstory"); st.id="petStory"; box.appendChild(st);
-    var sc=scaleOf(R.models), opts=el("div", null, "petopts");
-    R.models.forEach(function(m, i){ var b=btn(null, "petOpt-"+i, "petopt"); b.setAttribute("aria-label", "Bars "+"ABC".charAt(i));
-      b.appendChild(el("span", "ABC".charAt(i), "petopttag")); b.appendChild(drawModel(m, sc));
-      b.onclick=function(){ tap(i, b); }; opts.appendChild(b); });
-    box.appendChild(opts);
-    actions([box, byeBtn()]);
-    function tap(i, b){
-      var res=C.roundGuess(R, i, Date.now()); if(!res.real) return; // too soon or already tried: ignored, nothing logged
-      if(res.right){ b.classList.add("petopt-right"); lock(); show(P.stage==="baby"?"cheer":null); stage.firstChild.classList.add("pethop"); line(R.praise);
-        actions([box, okBtn()]); return; }
-      b.classList.add("petopt-no"); b.disabled=true;
-      if(!res.end){ line("Not yet. "+R.pointer); return; }
-      // a second "Not yet": the matching model as a picture only (no answer), and the round ends kindly
-      box.innerHTML=""; box.appendChild(st);
-      var rv=el("div", null, "petreveal"); rv.id="petReveal"; rv.appendChild(drawModel(R.models[R.right], sc)); box.appendChild(rv);
-      line("Let's look at the bars together."); actions([box, okBtn()]);
-    }
-    function lock(){ Array.prototype.forEach.call(opts.children, function(x){ x.disabled=true; }); }
-    function okBtn(){ var b=btn("OK", "petRoundOk"); b.onclick=reward; return b; }
-  }
-  function reward(){
-    var res=C.finishRound(P, R, Date.now(), {items:o.play.items, firstRight:o.play.firstRight}) || {}; play="done"; persist();
-    card.classList.remove("petplaying"); show(null); stage.firstChild.classList.add("pethop");
-    if(res.gear) line("Thank you for playing! Bonus gear: the "+C.gearOf(res.gear).label.toLowerCase()+".");
-    else if(res.sticker) line("Thank you for playing! A meadow moment for the "+CFG.BOOK+": "+C.stickerOf(res.sticker).label.toLowerCase()+".");
-    else line("Thank you for playing with me!");
-    var b=btn("OK", "petGearOk"); b.onclick=function(){ line(""); dress(); }; actions([b]);
-  }
-  // naming + colour (only at hatching). The name stays on this iPad only.
-  function naming(){
-    var f=el("form", null, "petform"); f.id="petNameForm";
-    var lb=el("label", "What will you call your "+CFG.FAMILY.replace(/s$/,"")+"?"); lb.setAttribute("for","petNameIn");
-    var inp=el("input"); inp.id="petNameIn"; inp.type="text"; inp.maxLength=16; inp.autocomplete="off"; inp.setAttribute("autocapitalize","words"); inp.setAttribute("spellcheck","false");
-    var ok=btn("That's the name", "petNameOk"); ok.type="submit";
-    var skip=btn("Skip for now", "petNameSkip", "petbtn petquiet");
-    f.appendChild(lb); f.appendChild(inp); f.appendChild(ok);
-    f.onsubmit=function(e){ e.preventDefault(); var n=C.cleanName(inp.value); if(n){ P.name=n; P.named=true; } persist(); head(); colour(); };
-    skip.onclick=function(){ persist(); colour(); };
-    actions([f, skip]); setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 50);
-  }
-  function colour(){
-    line("Pick a colour for "+displayName(P)+".");
-    var row=el("div", null, "petswatches"); row.id="petColours";
-    CFG.COLOURS.forEach(function(c){ var b=btn(c[1], "petCol-"+c[0], "petswatch petsw-"+c[0]); b.setAttribute("data-colour", c[0]); b.setAttribute("aria-pressed", String(P.colour===c[0]));
-      b.onclick=function(){ P.colour=c[0]; persist(); show("cheer"); Array.prototype.forEach.call(row.children, function(x){ x.setAttribute("aria-pressed", String(x===b)); }); };
-      row.appendChild(b); });
-    var done=btn("Done", "petColDone"); done.onclick=function(){ line(displayName(P)+" says thank you!"); show("cheer"); actions([byeBtn()]); };
-    actions([row, done]);
-  }
-  // 4) at most one dress-up choice, then bye
-  function dress(){
-    show(null);
-    var gear=C.playOf(P).gear;
-    var sets=P.sets||[];
-    if(P.stage==="egg" || (!P.outfits.length && !gear.length && !sets.length)){ actions([bookBtn(function(){ dress(); }), byeBtn()]); return; }
-    var row=el("div", null, "petoutfits"); row.id="petOutfits";
-    var none=btn("No outfit", "petWear-none", "petbtn petquiet petwear"); none.onclick=function(){ C.wearNone(P); persist(); show(null); finishDress(); };
-    P.outfits.forEach(function(id){ var O=C.outfit(id), b=btn(O.label, "petWear-"+id, "petbtn petwear"); b.setAttribute("aria-pressed", String(P.wear===id));
-      b.onclick=function(){ C.wearOutfit(P, id); persist(); show(null); finishDress(); }; row.appendChild(b); });
-    gear.forEach(function(id){ var G=C.gearOf(id); if(!G) return; var b=btn(G.label, "petWear-"+id, "petbtn petwear petweargear"); b.setAttribute("aria-pressed", String(C.playOf(P).wear===id));
-      b.onclick=function(){ C.wearGear(P, id); persist(); show(null); finishDress(); }; row.appendChild(b); });
-    sets.forEach(function(id){ var S=C.setOf(id); if(!S) return; var b=btn(null, "petWear-set-"+id, "petbtn petwear petwearset"); b.setAttribute("aria-pressed", String(P.setWear===id));
-      b.appendChild(setPill(id)); b.appendChild(document.createTextNode(" "+S.label));
-      b.onclick=function(){ C.wearSet(P, id); persist(); show(null); finishDress(); }; row.appendChild(b); });
-    row.appendChild(none);
-    function finishDress(){ line("Looking good!"); actions([bookBtn(function(){ show(null); actions([byeBtn()]); }), byeBtn()]); }
-    if(!say.textContent) line("Pick an outfit, if you like.");
-    actions([row, bookBtn(function(){ dress(); }), byeBtn()]);
-  }
-  open={close:function(){ bye(false); }, round:function(){ return R; }};
-  persist();
-  if(P.stage!=="egg" && md==="asleep") wake(celebrate); else if(P.stage==="egg") { line(C.praise(o.sum)); show(); var b=nextStep(); actions(b?[b]:[byeBtn()]); } else celebrate();
-  return true;
+function portrait(h, base, id){ var i=img(C.heroSrc(h, base), "heroportrait"); if(id) i.id=id;
+  i.setAttribute("data-cls", h.cls); i.setAttribute("data-gender", h.gender); i.setAttribute("data-tier", C.tier(h)); return i; }
+function itemTile(it, base, cls){ var t=el("span", null, "heroitem heroitem-"+it.rarity+(cls ? " "+cls : "")); t.setAttribute("data-rarity", it.rarity); t.setAttribute("data-slot", it.slot);
+  t.appendChild(img(C.iconSrc(it, base))); return t; }
+function emptyTile(){ return el("span", null, "heroitem heroitem-empty"); }
+function diffs(h, it){ // the compare arrows: what equipping this item would change
+  var c=C.compare(h, it), box=el("div", null, "herodiffs");
+  if(c.same){ box.appendChild(el("span", "Equipped", "herodiff herodiff-same")); return box; }
+  if(!c.diffs.length){ box.appendChild(el("span", "Same power", "herodiff herodiff-same")); return box; }
+  c.diffs.forEach(function(x){ box.appendChild(el("span", C.statText(x.k, x.d)+(x.d>0 ? " ▲" : " ▼"), "herodiff "+(x.d>0 ? "herodiff-up" : "herodiff-down"))); });
+  return box;
 }
-return {moment:moment, book:book, figure:figure, setPill:setPill, drawModel:drawModel, gearSvg:gearSvg, isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(); },
-  round:function(){ return open && open.round ? open.round() : null; }}; // round(): read-only look for the tests
+function statsGrid(h, id){ var s=C.stats(h), g=el("div", null, "herostats"); if(id) g.id=id;
+  C.STATS.forEach(function(k){ var c=el("div", null, "herostat"); c.setAttribute("data-stat", k); c.appendChild(el("span", C.STAT[k], "herostatk"));
+    c.appendChild(el("b", s[k]+(k==="crit"||k==="block"||k==="luck" ? "%" : ""), "herostatv")); g.appendChild(c); });
+  return g; }
+
+/* ---------- one dialog at a time ---------- */
+function dialog(id, label, onClose){
+  if(open) open.close(true);
+  var back=document.activeElement, ov=el("div", null, "heroov"); ov.id=id; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", label);
+  var card=el("div", null, "herocard"); ov.appendChild(card);
+  var d={ov:ov, card:card, closed:false, close:function(quiet){ if(d.closed) return; d.closed=true; if(ov.parentNode) ov.parentNode.removeChild(ov); document.removeEventListener("keydown", key, true);
+    if(open===d) open=null; try{ if(back && back.focus && document.body.contains(back)) back.focus(); }catch(e){} if(!quiet && onClose) onClose(); }};
+  function key(e){
+    if(e.key==="Escape"){ e.preventDefault(); d.close(); return; }
+    if(e.key==="Tab"){ var f=Array.prototype.filter.call(card.querySelectorAll("button,a[href],input,[tabindex='0']"), function(x){ return !x.disabled && x.offsetParent!==null; });
+      if(!f.length) return; var i=f.indexOf(document.activeElement);
+      if(e.shiftKey && i<=0){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey && i===f.length-1){ e.preventDefault(); f[0].focus(); } }
+  }
+  document.addEventListener("keydown", key, true);
+  ov.addEventListener("click", function(e){ if(e.target===ov) d.close(); });
+  d.show=function(){ document.body.appendChild(ov); d.refocus(); };
+  d.refocus=function(){ if(card.contains(document.activeElement)) return; var f=card.querySelector("button:not([disabled])"); try{ if(f) f.focus({preventScroll:true}); }catch(e){} }; // after a redraw
+  open=d; return d;
+}
+
+/* ---------- Choose your hero (used on the home corner and the Hero screen) ---------- */
+function chooser(base, h, onPick, idp){
+  idp=idp||"heroPick";
+  var box=el("div", null, "herochoose"); box.id=idp;
+  var sel={cls:h.chosen ? h.cls : null, gender:h.gender||"male"};
+  var row=el("div", null, "heroclasscards"), gen=el("div", null, "herogenders"), ok=btn("Start with this hero", idp+"Ok", "herobtn herogo");
+  function draw(){
+    row.innerHTML="";
+    C.CLASS_IDS.forEach(function(c){ var K=C.CLASSES[c], b=btn("", idp+"-"+c, "heroclasscard"); b.setAttribute("data-pick-cls", c); b.setAttribute("aria-pressed", String(sel.cls===c));
+      b.appendChild(img(C.heroSrc({cls:c, gender:sel.gender}, base, {cls:c, gender:sel.gender, tier:"rare"}), "heroclassimg"));
+      b.appendChild(el("span", K.name, "heroclassname")); b.appendChild(el("span", K.focus, "heroclassfocus"));
+      b.onclick=function(){ sel.cls=c; draw(); }; row.appendChild(b); });
+    gen.innerHTML="";
+    ["male","female"].forEach(function(g){ var b=btn(C.GENDERS[g].name, idp+"G-"+g, "herobtn herotoggle"); b.setAttribute("data-pick-gender", g); b.setAttribute("aria-pressed", String(sel.gender===g));
+      b.onclick=function(){ sel.gender=g; draw(); }; gen.appendChild(b); });
+    ok.disabled=!sel.cls;
+  }
+  ok.onclick=function(){ if(sel.cls) onPick(sel.cls, sel.gender); };
+  box.appendChild(row); box.appendChild(gen); box.appendChild(ok); draw();
+  return box;
+}
+
+/* ---------- the Hero screen ---------- */
+function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
+  var base=o.base, d=dialog("heroScreen", "My hero", o.onClose), card=d.card, picked=null, askCls=null;
+  function H(){ return C.heroOf(o.store, o.player); }
+  function persist(){ o.save(o.store); if(o.onChange) o.onChange(); }
+  function draw(){
+    var h=H(); card.innerHTML="";
+    var head=el("div", null, "herohead"); head.appendChild(el("h2", h.chosen ? "My hero" : "Choose your hero", "herotitle"));
+    var x=btn("Close", "heroClose", "herobtn heroquiet"); x.onclick=function(){ d.close(); }; head.appendChild(x); card.appendChild(head);
+    if(!h.chosen){ card.appendChild(chooser(base, h, function(c, g){ C.choose(H(), c, g); persist(); draw(); }, "heroPick")); return; }
+    var top=el("div", null, "herotop"), fig=el("div", null, "herofig"); fig.appendChild(portrait(h, base, "heroPortrait")); top.appendChild(fig);
+    var info=el("div", null, "heroinfo");
+    var nm=el("p", C.CLASSES[h.cls].name+" · Level "+h.level, "heroname"); nm.id="heroLevel"; info.appendChild(nm);
+    info.appendChild(xpBar(h.level, h.xp, C.xpNeed(h.level), "heroXp"));
+    info.appendChild(statsGrid(h, "heroStats"));
+    top.appendChild(info); card.appendChild(top);
+    // class and gender
+    var pick=el("div", null, "heropickers");
+    var cr=el("div", null, "herorow"); cr.setAttribute("role", "group"); cr.setAttribute("aria-label", "Class");
+    C.CLASS_IDS.forEach(function(c){ var b=btn(C.CLASSES[c].name, "heroCls-"+c, "herobtn herotoggle"); b.setAttribute("aria-pressed", String(h.cls===c));
+      b.onclick=function(){ if(c===H().cls) return; askCls=c; draw(); }; cr.appendChild(b); });
+    pick.appendChild(cr);
+    var gr=el("div", null, "herorow"); gr.setAttribute("role", "group"); gr.setAttribute("aria-label", "Male or Female");
+    ["male","female"].forEach(function(g){ var b=btn(C.GENDERS[g].name, "heroGen-"+g, "herobtn herotoggle"); b.setAttribute("aria-pressed", String(h.gender===g));
+      b.onclick=function(){ C.setGender(H(), g); persist(); draw(); }; gr.appendChild(b); });
+    pick.appendChild(gr); card.appendChild(pick);
+    if(askCls){ var ask=el("div", null, "heroask"); ask.id="heroClsAsk";
+      ask.appendChild(el("p", "Change to "+C.CLASSES[askCls].name+"? Your level, XP and the rarity of all your gear stay. The gear turns into "+C.CLASSES[askCls].name+" gear."));
+      var yes=btn("Yes, change", "heroClsYes", "herobtn herogo"), no=btn("No", "heroClsNo", "herobtn heroquiet");
+      yes.onclick=function(){ C.setClass(H(), askCls); askCls=null; picked=null; persist(); draw(); };
+      no.onclick=function(){ askCls=null; draw(); };
+      ask.appendChild(yes); ask.appendChild(no); card.appendChild(ask); try{ yes.focus({preventScroll:true}); }catch(e){} }
+    // equipped slots
+    card.appendChild(el("h3", "Equipped", "herosub"));
+    var slots=el("div", null, "heroslots"); slots.id="heroSlots";
+    C.SLOTS.forEach(function(s){ var it=C.equipped(h, s), c=el("div", null, "heroslot"); c.id="heroSlot-"+s; c.setAttribute("data-rarity", it ? it.rarity : "");
+      c.appendChild(it ? itemTile(it, base) : emptyTile()); c.appendChild(el("span", C.slotName(h.cls, s), "heroslotname"));
+      c.appendChild(el("span", it ? C.itemName(it) : "Empty", "heroslotitem")); slots.appendChild(c); });
+    card.appendChild(slots);
+    // the bag
+    var mine=h.bag.filter(function(it){ return C.canEquip(h, it); });
+    card.appendChild(el("h3", "Bag ("+mine.length+")", "herosub"));
+    var bag=el("div", null, "herobag"); bag.id="heroBag";
+    mine.forEach(function(it){ var b=btn("", "heroBagItem-"+it.id, "herobagbtn"); b.setAttribute("data-item", it.id); b.setAttribute("aria-pressed", String(picked===it.id));
+      b.setAttribute("aria-label", it.rarity+" "+C.itemName(it)+(C.compare(h, it).same ? ", equipped" : ""));
+      b.appendChild(itemTile(it, base)); if(C.compare(h, it).same) b.appendChild(el("span", "✔", "herobagon"));
+      else if(C.compare(h, it).upgrade) b.appendChild(el("span", "▲", "herobagup"));
+      b.onclick=function(){ picked=picked===it.id ? null : it.id; draw(); var p=document.getElementById("heroItem"); if(p && p.scrollIntoView) try{ p.scrollIntoView({block:"nearest"}); }catch(e){} };
+      bag.appendChild(b); });
+    card.appendChild(bag);
+    var it=picked ? C.item(h, picked) : null;
+    if(it){ var pane=el("div", null, "heroitempane"); pane.id="heroItem";
+      pane.appendChild(itemTile(it, base, "heroitem-big"));
+      var t=el("div", null, "heroitemtext"); t.appendChild(rarityPill(it.rarity)); t.appendChild(el("p", C.itemName(it), "heroitemname"));
+      t.appendChild(el("p", C.slotName(h.cls, it.slot)+" · "+C.statLine(it), "heroitemstats")); t.appendChild(diffs(h, it)); pane.appendChild(t);
+      var acts=el("div", null, "heroacts");
+      if(!C.compare(h, it).same){ var eq=btn("Equip now", "heroEquip", "herobtn herogo"); eq.onclick=function(){ C.equip(H(), it.id); persist(); draw(); }; acts.appendChild(eq); }
+      var keep=btn("Keep in bag", "heroKeep", "herobtn heroquiet"); keep.onclick=function(){ picked=null; draw(); }; acts.appendChild(keep);
+      pane.appendChild(acts); card.appendChild(pane); }
+    var foot=el("div", null, "herofoot");
+    var br=btn("Bring Hero to Crystal Quest", "heroBringBtn", "herobtn herobring"); br.onclick=function(){ d.close(true); bring({store:o.store, player:o.player, base:base, onClose:o.onClose}); };
+    foot.appendChild(br); card.appendChild(foot); d.refocus();
+  }
+  draw(); d.show(); return d;
+}
+
+/* ---------- the Victory card ---------- */
+function victory(o){ // o = {store, save, player, base, card, onClose, onChange}
+  var cd=o.card; if(!cd || typeof cd!=="object") return false;
+  var base=o.base, d=dialog("heroVictory", "Victory", o.onClose), card=d.card, done={};
+  card.classList.add("herovictory");
+  function H(){ return C.heroOf(o.store, o.player); }
+  function draw(anim){
+    var h=H(); card.innerHTML="";
+    var head=el("div", null, "herohead"); head.appendChild(el("h2", "Victory!", "herotitle")); card.appendChild(head);
+    card.appendChild(el("p", (C.KINDS[cd.kind]||"Round finished")+". Every step you finished counts.", "herokind")).id="heroVicKind";
+    var top=el("div", null, "herotop"), fig=el("div", null, "herofig"); fig.appendChild(portrait(h, base, "heroVicPortrait")); top.appendChild(fig);
+    var info=el("div", null, "heroinfo");
+    var xp=el("p", "+"+(+cd.gained||0)+" XP", "herogain"); xp.id="heroVicXp"; info.appendChild(xp);
+    var to=cd.to||{level:h.level, xp:h.xp, need:C.xpNeed(h.level)}, from=cd.from||to, ups=Array.isArray(cd.ups) ? cd.ups : [];
+    var bar=xpBar(to.level, to.xp, to.need, "heroVicBar"); info.appendChild(bar);
+    if(anim){ var fill=bar.querySelector("i"); fill.style.width=(ups.length ? 0 : pct(from.xp, from.need))+"%"; setTimeout(function(){ fill.style.width=pct(to.xp, to.need)+"%"; }, 60); }
+    if(ups.length){ var lu=el("p", "LEVEL UP! Level "+ups[ups.length-1], "herolevelup"); lu.id="heroVicLevelUp"; info.appendChild(lu); }
+    if(!h.chosen) info.appendChild(el("p", "Choose your hero on the home page. Your XP and chests are kept.", "herohelp"));
+    top.appendChild(info); card.appendChild(top);
+    (Array.isArray(cd.conquered) ? cd.conquered : []).forEach(function(t){ if(C.TOPICS[t]) card.appendChild(el("p", "Topic conquered: "+C.TOPICS[t]+" (+"+C.XP.TOPIC+" XP). Steady practice on different days did it.", "heroconquer")); });
+    var chests=el("div", null, "herochests"); chests.id="heroVicChests";
+    (Array.isArray(cd.drops) ? cd.drops : []).forEach(function(id){ var it=C.item(h, id); if(!it) return;
+      var c=el("div", null, "herochest herochest-"+it.rarity); c.setAttribute("data-item", it.id);
+      c.appendChild(el("p", "Chest", "herochestlabel")); c.appendChild(itemTile(it, base, "heroitem-big"));
+      var t=el("div", null, "heroitemtext"); t.appendChild(rarityPill(it.rarity)); t.appendChild(el("p", C.itemName(it), "heroitemname"));
+      t.appendChild(el("p", C.slotName(h.cls, it.slot)+" · "+C.statLine(it), "heroitemstats")); t.appendChild(diffs(h, it)); c.appendChild(t);
+      var acts=el("div", null, "heroacts");
+      if(C.compare(h, it).same || done[id]==="equip") acts.appendChild(el("span", "Equipped", "herodone"));
+      else if(done[id]==="keep") acts.appendChild(el("span", "Kept in your bag", "herodone"));
+      else if(C.canEquip(h, it)){ var e=btn("Equip now", null, "herobtn herogo"); e.setAttribute("data-equip", it.id);
+        e.onclick=function(){ C.equip(H(), it.id); done[id]="equip"; o.save(o.store); if(o.onChange) o.onChange(); draw(false); };
+        var k=btn("Keep in bag", null, "herobtn heroquiet"); k.setAttribute("data-keep", it.id); k.onclick=function(){ done[id]="keep"; draw(false); };
+        acts.appendChild(e); acts.appendChild(k); }
+      c.appendChild(acts); chests.appendChild(c); });
+    card.appendChild(chests);
+    var foot=el("div", null, "herofoot"), x=btn("Carry on", "heroVicClose", "herobtn herogo"); x.onclick=function(){ d.close(); }; foot.appendChild(x); card.appendChild(foot); d.refocus();
+  }
+  draw(true); d.show(); return true;
+}
+
+/* ---------- Bring Hero to Crystal Quest ---------- */
+function bring(o){ // o = {store, player, base, onClose}
+  var h=C.heroOf(o.store, o.player), code=C.encodeCode(h), d=dialog("heroBring", "Bring Hero to Crystal Quest", o.onClose), card=d.card;
+  var head=el("div", null, "herohead"); head.appendChild(el("h2", "Bring Hero to Crystal Quest", "herotitle")); card.appendChild(head);
+  var c=el("p", code, "herocode"); c.id="heroCode"; card.appendChild(c);
+  var q=el("div", null, "heroqrbox"); q.id="heroQr"; q.innerHTML=C.qrSvg(code); card.appendChild(q);
+  card.appendChild(el("p", "Type this code or scan it in Crystal Quest. It has no name in it.", "herohelp")).id="heroBringNote";
+  var st=el("p", "", "herohelp herocopied"); st.id="heroCopyState"; st.setAttribute("aria-live", "polite");
+  var acts=el("div", null, "heroacts"), cp=btn("Copy code", "heroCopy", "herobtn herogo"), x=btn("Close", "heroBringClose", "herobtn heroquiet");
+  cp.onclick=function(){ var said=function(t){ st.textContent=t; };
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){ said("Copied."); }, function(){ said("Copy did not work here. You can type the code instead."); }); }
+      else said("Copy did not work here. You can type the code instead."); }catch(e){ said("Copy did not work here. You can type the code instead."); } };
+  x.onclick=function(){ d.close(); };
+  acts.appendChild(cp); acts.appendChild(x); card.appendChild(acts); card.appendChild(st);
+  d.show(); return d;
+}
+
+return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, portrait:portrait, itemTile:itemTile, xpBar:xpBar,
+  isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(true); }};
 })();
 
-/* Pet pilot hooks on a game page. Wraps MathHistory at runtime (the game engines are not changed). Collects evidence
-   while she plays, silently, and shows the pet ONLY after a finished Lesson or Test (a finished mixed review shows it
-   on the home page). Nothing appears between questions. With the pet switched off nothing is shown at all. */
+/* Crystal Quest Hero hooks on a game page. Wraps MathHistory at runtime (the game engines are not changed), the same way the
+   pet hooks did, but with no time measurements at all. XP and chests come only from finished maths:
+   item(ok) = +8 right first try, +6 right after a "Not yet" (ok is each engine's own first-try flag: a "Not yet" or a hint on
+   that item makes it false, so a miss on one times-tables fact can never lower the next fact); a finished round adds its bonus and a chest; a finished
+   Test yourself (every question answered, once per test) adds +60 and a boss chest. The Victory card shows ONLY after a
+   finished round (a finished Mixed Daily Review shows it on the home page); nothing appears between questions.
+   With the hero switched off nothing is shown at all, but XP and chests still count. Silent: no lines, no audio. */
 (function(){
 "use strict";
-if(!window.MathHistory || !window.MathPetCore || !window.MathPetUI) return;
-var C=MathPetCore, CFG=C.CFG, H=MathHistory, GAME=String(H.gameId||"").replace(/^math-/,""), BASE="../pet/";
-function load(){ var v=null; try{ v=JSON.parse(localStorage.getItem(CFG.KEY)||"null"); }catch(e){} return C.normal(v); }
-function save(s){ try{ localStorage.setItem(CFG.KEY, JSON.stringify(s)); }catch(e){} }
-function who(){ var n=""; try{ n=localStorage.getItem("mathgames.player")||""; }catch(e){} return C.clean(n)||"Player"; }
-var provider=null, run=null, item=null;
-function mode(){ var st=null; try{ st=provider && provider(); }catch(e){} var m=st && st.mode; return m==="practice"||m==="review"?m:"lesson"; }
-function newItem(){ item={t0:Date.now(), checks:[], miss:false, realMiss:false, nyNoted:false}; }
-function newRun(){ run={mode:mode(), t0:Date.now(), counted:false, sid:"", sum:{kind:null, fixes:0, gf:0, spaced:0, real:0, notYets:0, items:0, firstTry:0, nyItems:0, fxItems:0}}; run.sum.kind=run.mode; newItem(); }
-// the lesson session id (MathHistory.key() is "<session id>:<problems done>" while a round is on screen)
-function sid(){ var k=null; try{ k=typeof H.key==="function" ? H.key() : null; }catch(e){} return k ? String(k).replace(/:\d+$/,"") : ""; }
-function g(){ return window.__game || null; }
-function typed(){ var G=g(), u=G && G.ui; if(!u) return ""; return (u.who?u.who+":":"")+String(u.typed==null?"":u.typed); }
-// every answer check (capture phase, before the game handles it): what was entered and when
-document.addEventListener("click", function(e){
-  var t=e.target && e.target.closest ? e.target.closest("#checkBtn") : null; if(!t || !item) return;
-  item.checks.push({t:Date.now(), v:typed()});
-}, true);
-function lastCheckReal(){ var n=item.checks.length; if(!n) return false; var c=item.checks[n-1], since=c.t-(n>1?item.checks[n-2].t:item.t0);
-  return C.realGuess(c.v, since, item.checks.slice(0,n-1).map(function(x){ return x.v; })); }
-function sessionSide(s){ if(run.counted) return; run.counted=true; var W=C.week(s, Date.now()), side=s.on?W.on:W.off; side.sess++; }
-var _attach=H.attach, _restart=H.restart, _miss=H.miss, _item=H.item, _record=H.record;
+if(!window.MathHistory || !window.MathHeroCore || !window.MathHeroUI) return;
+var C=MathHeroCore, H=MathHistory, GAME=String(H.gameId||"").replace(/^math-/,""), BASE="../hero/";
+function read(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function who(){ return C.who(read("mathgames.player")); }
+function load(){ var s=C.normal(read("mathgames.hero.v1")), r=C.carryOver(s, read("mathgames.pet.v1"), who()); return r.store; }
+function save(s){ try{ localStorage.setItem("mathgames.hero.v1", JSON.stringify(s)); }catch(e){} }
+var provider=null, run=null;
+function mode(){ var st=null; try{ st=provider && provider(); }catch(e){} var m=st && st.mode; return m==="practice"||m==="review" ? m : "lesson"; }
+function newRun(){ run={mode:mode(), acc:null}; }
+function reviewNumber(){ try{ var c=window.MathReview && MathReview.current ? MathReview.current(GAME) : null; return c && c.number ? c.number : 0; }catch(e){ return 0; } }
+var _attach=H.attach, _restart=H.restart, _item=H.item, _record=H.record;
 H.attach=function(f){ provider=f; return _attach.apply(H, arguments); };
-H.restart=function(){ var r=_restart.apply(H, arguments); newRun(); return r; };
-H.miss=function(tag){
-  var r=_miss.apply(H, arguments);
-  try{ if(tag==="answer" && item && run && run.mode!=="test"){
-    run.sum.notYets++; item.miss=true;
-    if(lastCheckReal()){ item.realMiss=true; }
-    var s=load(); sessionSide(s);
-    if(!item.nyNoted){ item.nyNoted=true; var W=C.week(s, Date.now()); (s.on?W.on:W.off).ny++; }
-    save(s); } }catch(e){}
-  return r;
-};
+H.restart=function(){ var r=_restart.apply(H, arguments); try{ newRun(); }catch(e){} return r; };
 H.item=function(ok, roundOver){
   var active=H.active && H.active();
-  try{ if(active && item && run){ run.sid=sid()||run.sid; noteItem(!!ok, !!roundOver); } }catch(e){}
+  try{ if(active && run) noteItem(!!ok, !!roundOver); }catch(e){}
   return _item.apply(H, arguments);
 };
 function noteItem(ok, roundOver){
-  var s=load(), now=Date.now(), P=C.pet(s, who(), now), G=g();
-  var key=C.itemKey(G && G.problem);
-  var firstReal=item.checks.length>=1 && C.realGuess(item.checks[0].v, item.checks[0].t-item.t0, []);
-  var r=C.noteItem(P, {game:GAME, mode:run.mode, key:key, ok:ok, realMiss:item.realMiss, realFirst:ok && firstReal, now:now});
-  C.noteMath(P, now); // home corner mood: maths finished (any mode, pet on or off). Saved with the rest below.
-  var S=run.sum; S.items++; if(ok && !item.miss) S.firstTry++; if(r.fix) S.fixes++; if(r.gf) S.gf++; if(r.spaced) S.spaced++; if(r.real) S.real++;
-  sessionSide(s);
-  if(item.miss){ S.nyItems++; S.fxItems++; var W=C.week(s, now); (s.on?W.on:W.off).fx++; }
+  var s=load(), n=who(), h=C.heroOf(s, n), E=C.evOf(s, n), rev=run.mode==="review";
+  var acc=rev ? (reviewNumber()===1 || !E.review ? C.newAcc(h) : E.review) : (run.acc||C.newAcc(h));
+  C.noteItem(s, n, {game:GAME, ok:ok, notYet:!ok, now:Date.now()}, acc); // the date only names the SGT day of this right answer
   if(roundOver){
-    var mathSec=(now-run.t0)/1000; C.week(s, now).mathSec+=Math.round(mathSec);
-    if(run.mode==="lesson") P.lessons++;
-    if(run.mode==="review"){ var acc=s.revAcc||{fixes:0,gf:0,spaced:0,real:0,notYets:0,mathSec:0}; ["fixes","gf","spaced","real","notYets"].forEach(function(k){ acc[k]+=S[k]; }); acc.mathSec+=mathSec;
-      acc.kind="review"; acc.player=who(); acc.at=now; s.pending=acc; s.revAcc=null; }
-    C.advance(P, now); save(s);
-    // a finished Lesson may offer one "Guess the bar" round (same game); it is keyed by this lesson session
-    if(run.mode==="lesson" && s.on) later(S, mathSec, {sid:run.sid, game:GAME, items:S.items, firstRight:S.firstTry});
+    var card=C.finishRound(s, n, {game:GAME, mode:run.mode}, acc);
+    if(rev){ E.review=null; s.pending=s.on ? {player:n, card:card} : null; } // the page goes home: the card waits there
+    run.acc=null; save(s);
+    if(!rev) later(card);
   } else {
-    if(run.mode==="review"){ var a=s.revAcc||{fixes:0,gf:0,spaced:0,real:0,notYets:0,mathSec:0}; ["fixes","gf","spaced","real","notYets"].forEach(function(k){ a[k]+=S[k]; }); a.mathSec+=(now-run.t0)/1000; s.revAcc=a;
-      run.sum={kind:"review", fixes:0, gf:0, spaced:0, real:0, notYets:0, items:0, firstTry:0, nyItems:0, fxItems:0}; run.t0=now; }
-    C.advance(P, now); save(s);
+    if(rev) E.review=acc; else run.acc=acc;
+    save(s);
   }
-  newItem();
 }
-// a finished "Test yourself" (mode "test", every question answered): counted once per test run
+// a finished "Test yourself" (mode "test", every question answered): counted once per test id
 H.record=function(o){
   var r=_record.apply(H, arguments);
-  try{ if(o && o.mode==="test" && o.done>0){
-    var s=load(), now=Date.now(), P=C.pet(s, who(), now);
-    C.noteMath(P, now); // a Test question answered: maths finished (home corner mood)
-    if(o.total>0 && o.done>=o.total && C.testDone(P, GAME, o.id)){
-      var W=C.week(s, now); (s.on?W.on:W.off).sess++; var ms=Math.max(0,(now-(o.t0||now))/1000); W.mathSec+=Math.round(ms);
-      C.advance(P, now); save(s);
-      if(s.on) later({kind:"test", fixes:0, gf:0, spaced:0, real:1, notYets:0}, ms);
-    } else save(s); } }catch(e){}
+  try{ if(o && o.mode==="test" && o.total>0 && o.done>=o.total){
+    var s=load(), n=who(), card=C.finishTest(s, n, {game:GAME, id:o.id, total:o.total, done:o.done, correct:o.correct});
+    if(card){ save(s); later(card); } } }catch(e){}
   return r;
 };
-function later(sum, mathSec, play){
-  setTimeout(function(){ var s=load(); if(!s.on || MathPetUI.isOpen()) return;
-    MathPetUI.moment({store:s, save:save, player:who(), base:BASE, sum:sum, mathSec:mathSec, play:play||null}); }, 700);
+function later(card){
+  setTimeout(function(){ var s=load(); if(!s.on || MathHeroUI.isOpen()) return;
+    MathHeroUI.victory({store:s, save:save, player:who(), base:BASE, card:card}); }, 700);
 }
+// the carry-over from the Curlings pet runs the first time this player is seen on any page
+try{ var s0=C.normal(read("mathgames.hero.v1")), c0=C.carryOver(s0, read("mathgames.pet.v1"), who()); if(c0.done) save(c0.store); }catch(e){}
 newRun();
-window.MathPetGame={load:load, game:GAME};
+window.MathHeroGame={load:load, game:GAME};
 })();
 </script>
-<!--GAME-PET-END-->
+<!--GAME-HERO-END-->
 <!--CHECKUP-START-->
 <style>
 /* Check-up ("Test yourself") */
