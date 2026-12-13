@@ -257,6 +257,12 @@
   .fc-row.fc-best .fc-lab{background:#e6f7ea;border-radius:10px;box-shadow:0 0 0 3px #4caf50}
   .fc-guide{position:absolute;top:2px;bottom:2px;width:0;border-left:2px dashed rgba(43,43,58,.35);pointer-events:none}
   .fc-guide.hl{border-left-color:#d99a00;border-left-width:3px}
+  /* angles (Angles): choice answer buttons (classify / compare), stacked and full width (>= 48 px) */
+  .achoices{flex-direction:column}
+  .achoices .choice{flex:1 1 100%;min-height:56px;text-align:left;padding:10px 14px}
+  .ckangle{margin:8px 0 4px}
+  /* Angles: the highlighted angle, shape or corner tester glows like the bar model */
+  .angle-svg .hl{filter:drop-shadow(0 0 3px #ffbe00) drop-shadow(0 0 6px rgba(255,190,0,.8))}
 </style>
 </head>
 <body>
@@ -322,9 +328,9 @@ a.revlesson{display:inline-block;margin:8px 0;font-weight:700;color:#4b3fd6}
    Times are Singapore (+08:00). */
 var MathReview=(function(){
 "use strict";
-var GAMES=["transfer","move-until","times-as-many","packed-left","total-difference","boxes-needed","more-or-fewer","time-line","money-steps","area-perimeter","mass-volume","fractions-compare","bar-graphs"];
-var TITLES={"transfer":"Moving Between Groups","move-until":"Move Until…","times-as-many":"Times as Many","packed-left":"Packed with Some Left","total-difference":"Total and Difference","boxes-needed":"Boxes Needed?","more-or-fewer":"More, Fewer, Altogether","time-line":"Time Jumps","money-steps":"Money Steps","area-perimeter":"Inside and Around","mass-volume":"Mass and Volume","fractions-compare":"Comparing Fractions","bar-graphs":"Bar Graphs","times-tables":"Times Tables 6, 7, 8, 9"};
-var TOPICS=[{id:"add-subtract",name:"Whole numbers: adding and taking away",games:["transfer","total-difference","more-or-fewer"]},{id:"multiply-divide",name:"Multiplication and division",games:["times-as-many","move-until","packed-left","boxes-needed","times-tables"]},{id:"fractions",name:"Fractions",games:["fractions-compare"]},{id:"money",name:"Money",games:["money-steps"]},{id:"length-mass-volume",name:"Length, mass and volume",games:["mass-volume"]},{id:"time",name:"Time",games:["time-line"]},{id:"area-perimeter",name:"Area and perimeter",games:["area-perimeter"]},{id:"bar-graphs",name:"Bar graphs",games:["bar-graphs"]}];
+var GAMES=["transfer","move-until","times-as-many","packed-left","total-difference","boxes-needed","more-or-fewer","time-line","money-steps","area-perimeter","mass-volume","fractions-compare","bar-graphs","angles"];
+var TITLES={"transfer":"Moving Between Groups","move-until":"Move Until…","times-as-many":"Times as Many","packed-left":"Packed with Some Left","total-difference":"Total and Difference","boxes-needed":"Boxes Needed?","more-or-fewer":"More, Fewer, Altogether","time-line":"Time Jumps","money-steps":"Money Steps","area-perimeter":"Inside and Around","mass-volume":"Mass and Volume","fractions-compare":"Comparing Fractions","bar-graphs":"Bar Graphs","angles":"Angles","times-tables":"Times Tables 6, 7, 8, 9"};
+var TOPICS=[{id:"add-subtract",name:"Whole numbers: adding and taking away",games:["transfer","total-difference","more-or-fewer"]},{id:"multiply-divide",name:"Multiplication and division",games:["times-as-many","move-until","packed-left","boxes-needed","times-tables"]},{id:"fractions",name:"Fractions",games:["fractions-compare"]},{id:"money",name:"Money",games:["money-steps"]},{id:"length-mass-volume",name:"Length, mass and volume",games:["mass-volume"]},{id:"time",name:"Time",games:["time-line"]},{id:"area-perimeter",name:"Area and perimeter",games:["area-perimeter"]},{id:"bar-graphs",name:"Bar graphs",games:["bar-graphs"]},{id:"angles",name:"Angles",games:["angles"]}];
 var RKEY="mathgames.review.v1", HKEY="mathgames.history.v1", PKEY="mathgames.player", REW="mathgames.rewards.v1", TKEY="mathgames.tables.v1";
 var ISO=/^(\d{4})-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00$/;
 var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -760,7 +766,7 @@ var XP={FIRST:8, FIXED:6, WRONG:0, LESSON:40, PRACTICE:30, REVIEW:50, TEST:60, T
 var CONQUER={ITEMS:8, DAYS:2};
 var TOPIC_OF={"transfer":"add","total-difference":"add","more-or-fewer":"add","money-steps":"add",
   "times-as-many":"mul","move-until":"mul","packed-left":"mul","boxes-needed":"mul","times-tables":"mul","fractions-compare":"mul",
-  "time-line":"meas","area-perimeter":"meas","mass-volume":"meas","bar-graphs":"meas"}; // = pet-core.js TOPIC_OF
+  "time-line":"meas","area-perimeter":"meas","mass-volume":"meas","bar-graphs":"meas","angles":"meas"}; // = pet-core.js TOPIC_OF
 var TOPICS={add:"Adding and taking away", mul:"Times and sharing", meas:"Measures and shapes"};
 var KINDS={lesson:"Lesson finished", practice:"Practice finished", review:"Mixed review finished", test:"Test yourself finished", tables:"Times tables finished"};
 
@@ -1454,6 +1460,9 @@ html.ckopen, html.ckopen body{overflow:hidden}
 .ckunits{display:inline-flex;gap:6px}
 .ckunit{border:2px solid #9aa;background:#fff;border-radius:10px;padding:6px 14px;font-size:19px;cursor:pointer}
 .ckunit.on{border-color:#2a8a4a;background:#e3f6e8;font-weight:700}.ckunit[disabled]{opacity:.7}
+.ckchoices{display:flex;flex-direction:column;gap:10px;margin:12px 0 6px}
+.ckchoice{min-height:56px;border:2px solid #9aa;background:#fff;border-radius:14px;padding:10px 16px;font-size:20px;font-family:system-ui,-apple-system,sans-serif;text-align:left;cursor:pointer;color:#234}
+.ckchoice.on{border-color:#2a8a4a;background:#e3f6e8;font-weight:700}.ckchoice[disabled]{opacity:.75;cursor:default}
 .ckpad{display:grid;grid-template-columns:repeat(3,72px);gap:8px;justify-content:center;margin:8px 0}
 .ckpad button{height:56px;font-size:24px;border-radius:12px;border:0;background:#eef1f6;box-shadow:0 1px 3px #0002;cursor:pointer}
 .ckfb{min-height:28px;margin:8px 0;font-family:system-ui,-apple-system,sans-serif;font-size:19px;line-height:1.45;border-radius:10px;padding:0 4px}
@@ -1495,7 +1504,7 @@ html.ckopen, html.ckopen body{overflow:hidden}
 </style>
 <script>
 var CHECKUP_GAME = "fractions-compare", CHECKUP_TITLE = "Comparing Fractions";
-var CHECKUP_MASTERY = {"transfer": "You can now solve moving-between-groups problems: when some move from one group to the other, both bars change.", "move-until": "You can now solve move-until problems: how many to give so two people have the same, or one has twice as many.", "times-as-many": "You can now solve times-as-many problems: find 1 unit first, then the bigger group or the total.", "packed-left": "You can now solve packed-with-some-left problems: equal groups, plus the ones left over.", "total-difference": "You can now solve total-and-difference problems: take away the difference first, then share by 2.", "boxes-needed": "You can now solve boxes-needed problems: you can tell when the ones left over need one more box.", "more-or-fewer": "You can now solve more, fewer and altogether problems: find the missing bar, then put both bars together.", "time-line": "You can now solve time problems: jump to the o'clock time to find a start time, an end time or how long.", "money-steps": "You can now solve money problems with steps: find the money spent first, then the change.", "area-perimeter": "You can now solve area and perimeter problems for rectangles and squares.", "mass-volume": "You can now solve capacity and mass problems: change ℓ into mℓ (or kg into g), and check your answer by working backwards.", "fractions-compare": "You can now compare fractions: make equal parts with the same denominator, then compare.", "bar-graphs": "You can now read bar graphs: find what 1 step is worth, read each bar, then compare, add or find a missing bar."};
+var CHECKUP_MASTERY = {"transfer": "You can now solve moving-between-groups problems: when some move from one group to the other, both bars change.", "move-until": "You can now solve move-until problems: how many to give so two people have the same, or one has twice as many.", "times-as-many": "You can now solve times-as-many problems: find 1 unit first, then the bigger group or the total.", "packed-left": "You can now solve packed-with-some-left problems: equal groups, plus the ones left over.", "total-difference": "You can now solve total-and-difference problems: take away the difference first, then share by 2.", "boxes-needed": "You can now solve boxes-needed problems: you can tell when the ones left over need one more box.", "more-or-fewer": "You can now solve more, fewer and altogether problems: find the missing bar, then put both bars together.", "time-line": "You can now solve time problems: jump to the o'clock time to find a start time, an end time or how long.", "money-steps": "You can now solve money problems with steps: find the money spent first, then the change.", "area-perimeter": "You can now solve area and perimeter problems for rectangles and squares.", "mass-volume": "You can now solve capacity and mass problems: change ℓ into mℓ (or kg into g), and check your answer by working backwards.", "fractions-compare": "You can now compare fractions: make equal parts with the same denominator, then compare.", "bar-graphs": "You can now read bar graphs: find what 1 step is worth, read each bar, then compare, add or find a missing bar.", "angles": "You can now test angles with a right-angle corner: right, smaller or greater, and count the angles in a shape."};
 var CHECKUP_CLIPS = {"All three right on the first try earns this game's badge.": "../audio-shared/luna-a56ad4bc803bd7d1598c.mp3", "All three were right on the first try. This badge is yours.": "../audio-shared/luna-b9e0d2385b6fdfd49ff1.mp3", "Choose the unit too.": "../audio-shared/luna-e0f87138b663113269c4.mp3", "Go back to the lesson to see this step again. Then come back to your test.": "../audio-shared/luna-d243230ec73c6036a189.mp3", "Here is a new one like it, with new numbers.": "../audio-shared/luna-ee8d78dbbd600f4a8732.mp3", "Here is the worked solution. Read why each line is there.": "../audio-shared/luna-18bc8eb7c465099be4e4.mp3", "Not yet.": "../audio-shared/luna-46438371960f0974b3c1.mp3", "Read the question again, then check your working one line at a time. What does the question ask for?": "../audio-shared/luna-1e0641e53b60a409f7b1.mp3", "Test yourself. Three questions, like in your exam.": "../audio-shared/luna-e191ad6df1b5c914b2ba.mp3", "Type the time with the minutes last, like 4 1 5 for 4:15. Then choose am or pm.": "../audio-shared/luna-3c6e60c989a4d339fdaa.mp3", "Type your answer on the number pad.": "../audio-shared/luna-fd60e3511af6a13d9e9c.mp3", "Welcome back to your test.": "../audio-shared/luna-77458fcf31dd84c283f5.mp3", "Write the cents with two digits, like this: 4 dollars 50 cents is 4.50.": "../audio-shared/luna-78afde4392ecccc0e0ce.mp3", "Write your working and draw the model on your paper. Then type your answer.": "../audio-shared/luna-6a25eab3ed260e0429e1.mp3", "Yes, that's right this time. Check your paper against the worked solution.": "../audio-shared/luna-a742319dfb746f0c24b7.mp3", "Yes, that's right. Now check your paper against the worked solution.": "../audio-shared/luna-06fc12c7b957de6d0408.mp3", "You finished the check-up. Every question is done.": "../audio-shared/luna-a3dfa006dbc9408c8008.mp3"};
 /* Check-up ("Test yourself") question-bank helpers. Shared by every game's bank file.
    Original stories and numbers only (modelled on the TYPE of free P3 sample-paper questions; no exam text). */
@@ -1513,7 +1522,8 @@ var CK = (function(){
   // the answer as it is written on the answer line
   // grams or millilitres -> "1 kg 66 g" / "1 \u2113 775 m\u2113" (two-unit answers, P3 exam style)
   function two(v,big,small){ var L=Math.floor(v/1000), r=v%1000; return (L?L+" "+big:"")+(L&&r?" ":"")+(r||!L?r+" "+small:""); }
-  function ansText(p){ if(p.type==="fraction") return frac.text(p.answer); return p.type==="two" ? two(p.answer,p.big,p.small) : p.type==="money" ? money(p.answer, /\$\d+\.\d\d/.test(p.ans)) : (p.type==="time" ? clock(p.answer) : String(p.answer)); }
+  function ansText(p){ if(p.type==="choice"){ var c=(p.choices||[]).filter(function(x){ return x[0]===p.answer; })[0]; return c?c[1]:String(p.answer); }
+    if(p.type==="fraction") return frac.text(p.answer); return p.type==="two" ? two(p.answer,p.big,p.small) : p.type==="money" ? money(p.answer, /\$\d+\.\d\d/.test(p.ans)) : (p.type==="time" ? clock(p.answer) : String(p.answer)); }
   // fractions (type "fraction", Comparing Fractions): written "a/b", stored as numerator*1000 + denominator, compared by
   // value with whole numbers only (a*d = c*b). The format lines are the same words as in the game, so they share one recording.
   var frac={
@@ -1534,6 +1544,9 @@ var CK = (function(){
   // a problem may be used when its question text does not show the answer and it has a wrong value we can diagnose
   function usable(p, q){
     if(!p || !(p.answer>0) || Math.floor(p.answer)!==p.answer) return false;
+    // choice answers (classify): the labels ARE the buttons, so a label in the question is fine; the stored answer is an opaque code
+    if(p.type==="choice"){ p.wrongs=(p.wrongs||[]).filter(function(w){ return Math.floor(w[0])===w[0] && w[0]!==p.answer; });
+      return Array.isArray(p.choices) && p.choices.length>=2 && p.wrongs.length>0; }
     var fixed=""; if(q){ for(var k in q.diag) fixed+=" "+q.diag[k][0]; if(q.unitMsg) fixed+=" "+q.unitMsg[0]; }
     var toks=String(p.text+" "+fixed).match(/\$?\d+(?:[.:]\d+)?(?: [ap]m)?/g)||[], at=ansText(p);
     if(toks.indexOf(at)>=0 || toks.indexOf(String(p.answer))>=0) return false;
@@ -3080,6 +3093,7 @@ var SAY={
   paper:"Write your working and draw the model on your paper. Then type your answer.",
   unit:"Choose the unit too.",
   type:"Type your answer on the number pad.",
+  choice:"Tap your answer.",
   right:"Yes, that's right. Now check your paper against the worked solution.",
   rightRetry:"Yes, that's right this time. Check your paper against the worked solution.",
   notYet:"Not yet.",
@@ -3100,7 +3114,15 @@ function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&a
 var FR=!!BK.frac;
 function tx(s){ return (FR && window.MathFrac && MathFrac.html) ? MathFrac.html(String(s)) : esc(s); }
 function isFrac(){ return run && run.p && run.p.type==="fraction"; }
+function isChoice(){ return run && run.p && run.p.type==="choice"; }   // a tap-a-label answer (Angles classify): big buttons, no pad
 function typedHTML(){ return (isFrac() && window.MathFrac && MathFrac.typed) ? MathFrac.typed(run.typed) : esc(showTyped()); }
+// a stable mixed order for the choice buttons (so the right answer is not always first), fixed per question text
+function ckHash(t){ var h=2166136261; t=String(t); for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function ckOrder(n, seed){ var idx=[],i; for(i=0;i<n;i++) idx.push(i); var x=ckHash(seed)||1;
+  for(i=n-1;i>0;i--){ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; var j=x%(i+1), t=idx[i]; idx[i]=idx[j]; idx[j]=t; } return idx; }
+function choiceBtns(active){ var p=run.p, ord=ckOrder(p.choices.length, p.text);
+  return '<div class="ckchoices" role="group" aria-label="your answer">'+ord.map(function(i){ var c=p.choices[i];
+    return '<button type="button" class="ckchoice'+(run.choice===c[0]?' on':'')+'" id="ckChoice-'+i+'" data-ckc="'+c[0]+'"'+(active?'':' disabled')+'>'+esc(c[1])+'</button>'; }).join("")+'</div>'; }
 function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function jget(k,d){ try{ var v=JSON.parse(get(k)||"null"); return v==null?d:v; }catch(e){ return d; } }
@@ -3157,7 +3179,7 @@ function myStars(){ var P=rewards().players[player()]; return P?(+P.stars||0):0;
 var run=null, open=false;
 function fresh(){
   var t=Date.now();
-  return {v:1, id:newId(t), player:player(), t0:t, slot:0, attempt:1, p:CK.gen(QS[0], true), phase:"intro", typed:"", unit:"", res:QS.map(function(){ return {first:null, got:false, tries:0, stars:0, paper:false}; }),
+  return {v:1, id:newId(t), player:player(), t0:t, slot:0, attempt:1, p:CK.gen(QS[0], true), phase:"intro", typed:"", unit:"", choice:null, res:QS.map(function(){ return {first:null, got:false, tries:0, stars:0, paper:false}; }),
     stars:0, wrongs:0, diag:null, sol:false, bonus:0, badge:false, saved:false, done:false};
 }
 function load(){ var r=jget(RUNKEY,null); if(r && r.v===1 && r.p && r.res && r.res.length===QS.length && !r.done && r.player===player()) return r; return null; }
@@ -3189,6 +3211,7 @@ function showTyped(){
 // returns {v:value} or {msg:format help}
 function parse(){
   var t=run.typed, p=run.p;
+  if(p.type==="choice") return run.choice!=null ? {v:run.choice} : {msg:SAY.choice};
   if(t==="") return {msg:SAY.type};
   if(p.type==="fraction") return CK.frac.check(t,p);
   if(p.type==="two"){ var w=/^(\d+)\.(\d{1,3})$/.exec(t);
@@ -3249,6 +3272,7 @@ function paperQ(){
   var h='<div class="ckpaper"><div class="ckqhead"><b>Question '+(run.slot+1)+' of '+QS.length+'</b>'+(run.attempt>1?' <span class="cknew">New numbers</span>':'')+'<span class="ckmarks">['+Q.marks+' marks]</span></div>';
   h+='<p class="cktext" id="ckText"><span class="cknum">'+(run.slot+1)+'.</span> '+tx(p.text)+'</p>';
   if(p.graph && window.MathGraph && MathGraph.html) h+=MathGraph.html(p.graph); // a bar graph bank (Bar Graphs): the game's own drawing, plain
+  if(p.pic && window.MathAngle && MathAngle.html) h+=MathAngle.html(p.pic); // an angle picture (Angles): the game's own drawing, plain
   if(Q.kind==="work"){ var R=run.res[run.slot];
     h+='<div class="ckwork">✏️ Show your working clearly. Write your working and draw the model on your paper.</div>';
     // optional: ticking it earns 1 star for the working, once per question (a new try at the same question keeps the tick)
@@ -3292,15 +3316,15 @@ function draw(){
       '<ul class="ckrules"><li>⭐⭐ for each question right on the first try</li><li>⭐ for a question right on a new try</li><li>⭐ for writing your working on paper (questions 2 and 3)</li><li>+'+STAR_FINISH+' ⭐ for finishing the test</li><li>🏅 the Test badge for all 3 right on the first try</li></ul>'+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckStart">Start the test ▶</button><button type="button" class="ckbtn ghost" id="ckLater">Not now</button></div></div>';
   } else if(run.phase==="q"){
-    h+=paperQ()+ansLine(true)+pad()+'<div class="ckfb'+(run.fb?' '+run.fb.cls:'')+'" id="ckFb">'+(run.fb?tx(run.fb.msg):'')+'</div>'+
+    h+=paperQ()+(isChoice()?choiceBtns(true):ansLine(true)+pad())+'<div class="ckfb'+(run.fb?' '+run.fb.cls:'')+'" id="ckFb">'+(run.fb?tx(run.fb.msg):'')+'</div>'+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckCheck">Check ✓</button></div></div>';
   } else if(run.phase==="right"){
     var R=run.res[run.slot];
-    h+=paperQ()+ansLine(false)+'<div class="ckfb ok" id="ckFb">✅ Yes! <b>'+tx(ansShown())+'</b> answers the question. <span class="ckearn">+'+starsTxt(R.stars)+'</span></div>'+solution()+
+    h+=paperQ()+(isChoice()?choiceBtns(false):ansLine(false))+'<div class="ckfb ok" id="ckFb">✅ Yes! <b>'+tx(ansShown())+'</b> answers the question. <span class="ckearn">+'+starsTxt(R.stars)+'</span></div>'+solution()+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckNext">'+(run.slot<QS.length-1?'Next question ➡️':'See my result ➡️')+'</button></div></div>';
   } else if(run.phase==="wrong"){
     var L=LS[run.diag.go]||LS[q().go];
-    h+=paperQ()+ansLine(false)+'<div class="ckfb try" id="ckFb"><b>Not yet.</b> '+tx(run.diag.msg)+'</div>'+
+    h+=paperQ()+(isChoice()?choiceBtns(false):ansLine(false))+'<div class="ckfb try" id="ckFb"><b>Not yet.</b> '+tx(run.diag.msg)+'</div>'+
       '<div class="cklesson"><button type="button" class="ckbtn blue" id="ckLesson">📘 Go back to the lesson</button><span class="ckll" id="ckLessonLabel">'+tx(L.label)+'</span></div>'+
       '<div class="ckrow"><button type="button" class="ckbtn green" id="ckRetry">🔁 Try a new one like it</button>'+
       (run.sol?'':'<button type="button" class="ckbtn ghost" id="ckShowSol">👀 See the worked solution</button>')+
@@ -3333,10 +3357,11 @@ function bind(){
     else if(run.typed.length<lim) run.typed=(run.typed==="0"?"":run.typed)+k;
     $("ckBox").innerHTML=typedHTML()||"&nbsp;"; save(); }; });
   o.querySelectorAll("[data-u]").forEach(function(b){ b.onclick=function(){ run.unit=b.getAttribute("data-u"); o.querySelectorAll("[data-u]").forEach(function(x){ x.classList.toggle("on", x===b); }); save(); }; });
+  o.querySelectorAll("[data-ckc]").forEach(function(b){ b.onclick=function(){ run.choice=+b.getAttribute("data-ckc"); save(); draw(); }; });
   if($("ckCheck")) $("ckCheck").onclick=check;
   if($("ckNext")) $("ckNext").onclick=next;
   if($("ckSkip")) $("ckSkip").onclick=function(){ run.res[run.slot].skipped=true; next(); };
-  if($("ckRetry")) $("ckRetry").onclick=function(){ run.p=CK.gen(q(), false, run.p.text); run.attempt++; run.typed=""; run.unit=""; run.phase="q"; run.diag=null; run.sol=false; save(); draw(); say(SAY.retry, run.p.text); };
+  if($("ckRetry")) $("ckRetry").onclick=function(){ run.p=CK.gen(q(), false, run.p.text); run.attempt++; run.typed=""; run.unit=""; run.choice=null; run.phase="q"; run.diag=null; run.sol=false; save(); draw(); say(SAY.retry, run.p.text); };
   if($("ckShowSol")) $("ckShowSol").onclick=function(){ run.sol=true; save(); draw(); var s=$("ckSol"); if(s && s.scrollIntoView) s.scrollIntoView({block:"start"}); say.apply(null,[SAY.sol].concat(solutionLines(run.p))); };
   if($("ckLesson")) $("ckLesson").onclick=goLesson;
   if($("ckShow")) $("ckShow").onclick=function(){ showView(); };
@@ -3353,7 +3378,7 @@ function readAloud(){
   else say(SAY.intro);
 }
 function next(){
-  if(run.slot<QS.length-1){ run.slot++; run.attempt=1; run.p=CK.gen(QS[run.slot], true); run.typed=""; run.unit=""; run.phase="q"; run.diag=null; run.sol=false; save(); draw(); readQ(); return; }
+  if(run.slot<QS.length-1){ run.slot++; run.attempt=1; run.p=CK.gen(QS[run.slot], true); run.typed=""; run.unit=""; run.choice=null; run.phase="q"; run.diag=null; run.sol=false; save(); draw(); readQ(); return; }
   // the end: bonus for finishing, the badge for all right first try
   run.bonus=STAR_FINISH; run.stars+=STAR_FINISH; addStars(STAR_FINISH);
   if(firstCount(run)===QS.length){ run.badge=true; addBadge(); }
@@ -3425,7 +3450,7 @@ window.addEventListener("pagehide", function(){ if(run && !run.done){ save(); hi
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden" && run && !run.done){ save(); history(false); } });
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", drawBtn); else drawBtn();
 function solutionLines(p){var a=[];p.lines.forEach(function(l){a.push(l[0]+". "+l[1]+" Why this line? "+l[2]);});a.push(p.ans);if(p.check)a.push("Check. "+p.check[0]+". "+p.check[1]);return a;}
-function allLunaLines(){var a=Object.keys(SAY).map(function(k){return SAY[k];});a.push(CAN);QS.forEach(function(q){Object.keys(q.diag||{}).forEach(function(k){a.push(q.diag[k][0]);});if(q.unitMsg)a.push(q.unitMsg[0]);q.fixed.forEach(function(p){if(p.type==="fraction")Object.keys(CK.frac.MSG).forEach(function(k){a.push(CK.frac.MSG[k]);});a.push(p.text,"Yes! "+CK.ansText(p)+(p.unit&&p.type!=="time"&&p.type!=="money"&&p.type!=="two"?" "+p.unit:"")+" answers the question.");a=a.concat(solutionLines(p));});});return a;}
+function allLunaLines(){var hasCh=QS.some(function(q){return (q.fixed||[]).some(function(p){return p.type==="choice";});});var a=Object.keys(SAY).filter(function(k){return k!=="choice"||hasCh;}).map(function(k){return SAY[k];}); a.push(CAN);QS.forEach(function(q){Object.keys(q.diag||{}).forEach(function(k){a.push(q.diag[k][0]);});if(q.unitMsg)a.push(q.unitMsg[0]);q.fixed.forEach(function(p){if(p.type==="fraction")Object.keys(CK.frac.MSG).forEach(function(k){a.push(CK.frac.MSG[k]);});a.push(p.text,"Yes! "+CK.ansText(p)+(p.unit&&p.type!=="time"&&p.type!=="money"&&p.type!=="two"?" "+p.unit:"")+" answers the question.");a=a.concat(solutionLines(p));});});return a;}
 return {allLunaLines:allLunaLines,SAY:SAY, start:start, unlock:unlock, unlocked:unlocked, get open(){ return open; }, get run(){ return run; }, rewards:rewards, QS:QS, LS:LS, slug:SLUG, can:CAN, showView:showView, paperStar:paperStar};
 })();
 </script>
@@ -4086,13 +4111,14 @@ function NUMS(t,p){ return G.numsIn ? G.numsIn(t,p) : numsIn(t); }
 function ansText(p){ return G.answerText ? G.answerText(p) : String(p.answer); }
 // every line the child sees before the answer must not give the answer away
 function revealOK(p){
-  var a=p.answer, story=NUMS(G.story(p)+" "+G.question(p),p);
-  if((!G.answerText || (G.answerChoice && G.answerChoice(p))) && story.indexOf(a)>=0) return true;
+  var a=p.answer, choiceAns=!!(G.answerChoice && G.answerChoice(p)), story=NUMS(G.story(p)+" "+G.question(p),p);
+  if((!G.answerText || choiceAns) && story.indexOf(a)>=0) return true;
   var texts=G.hints(p).concat(G.wrongCandidates(p).filter(function(v){return v!==a;}).map(function(v){return G.wrongMsg(p,v);}));
   G.build(p).forEach(function(s){ texts.push(s.ask); (s.choices||[]).forEach(function(c){ if(c[2]) texts.push(c[2]); }); if(s.low) texts.push(s.low,s.high); });
   var g=G.guess(p,0), g2=G.guess(p,1); texts.push(g.q,g2.q);
-  var at=G.answerText?ansText(p):null; if(at && /^\d+$/.test(at)) at=null; // numbers are checked above; only times etc. by text
-  return texts.every(function(t){ return NUMS(t,p).indexOf(a)<0 && !(at && String(t).indexOf(at)>=0); });
+  var at=G.answerText?ansText(p):null; if(at && /^\d+$/.test(at)) at=null; // numbers are checked above; only times/words/choice labels by text
+  // for a choice answer (classify: the class; compare: the letter) the stored answer is an opaque code, so only the label check applies
+  return texts.every(function(t){ return (choiceAns || NUMS(t,p).indexOf(a)<0) && !(at && String(t).indexOf(at)>=0); });
 }
 function verify(p){
   try{
@@ -4288,7 +4314,8 @@ function renderBarBtns(){ var el=$("csslot")||$("barbtns"); el.innerHTML=(cur &&
 var CK_SAY={intro:"Want a star? Check your answer by working backwards. Work out this sum on your paper, then type what you get.",
   no:"Not yet. Work it again on your paper, one step at a time, then type what you get.", type:"Type the number you get on the small number pad.", later:"That's fine. You can check it later."};
 function ckLine(){ var ls=cur.plan.lines; for(var i=ls.length-1;i>=0;i--) if(ls[i].check) return ls[i]; return null; }
-function ckStart(){ var L=ckLine(); if(!L) return null; var ok=L.choices.filter(function(c){ return c.ok; })[0], rhs=L.eq.split(" = ")[1];
+// the typed "Check your answer" reward step is numeric; big-button (tap-a-label) answers keep a check line in the working but no typed step
+function ckStart(){ if(G.answerChoices && G.answerChoices(P)) return null; var L=ckLine(); if(!L) return null; var ok=L.choices.filter(function(c){ return c.ok; })[0], rhs=L.eq.split(" = ")[1];
   return {state:"open", typed:"", fb:null, tries:0, expr:ok.t, rhs:rhs, money:/^\$/.test(rhs), target:G.ckParse?G.ckParse(rhs):evalExpr(rhs), stmt:L.stmt}; }
 function ckVal(t,c){ if(G.ckParse) return G.ckParse(t); if(c.money){ var m=/^(\d+)(?:\.(\d\d))?$/.exec(t); return m ? (+m[1])*100+(m[2]?+m[2]:0) : null; } return /^\d+$/.test(t) ? parseInt(t,10) : null; }
 function ckShow(c){ return G.typedHTML ? G.typedHTML(c.typed,P) : (c.money&&c.typed?'$':'')+esc(c.typed); }
@@ -4347,13 +4374,23 @@ function renderPanel(){
     h+='<div class="feedback'+(cur.bfb?' try':'')+'" id="bfb">'+(cur.bfb?tx(cur.bfb.msg):'')+'</div>';
     h+='<p class="muted">Step '+(cur.b+1)+' of '+steps.length+'</p>';
   } else if(cur.phase==="answer"){
-    var al=G.answerLine(P);
+    var acs=answerChoices();
     h+='<h2>3. Your answer</h2>';
-    h+='<div class="ansline"><span>'+tx(al[0])+'</span><span class="ansbox" id="ansbox">'+(typedHTML()||"&nbsp;")+'</span><span>'+tx(al[1])+'</span></div>';
-    h+='<div class="pad">'+[1,2,3,4,5,6,7,8,9].map(function(k){return '<button data-k="'+k+'">'+k+'</button>';}).join("")+(fracPad()?'<button data-k="/" class="fkey" id="padFrac" aria-label="fraction bar">/</button><button data-k="0">0</button><button data-k="del" aria-label="delete">⌫</button><button data-k="clr" class="padwide">C</button>':dotPad()?'<button data-k="." aria-label="'+(padSep()?esc(padSep()):'point')+'"'+(padSep()?' class="sepkey"':'')+'>'+(padSep()?esc(padSep()):'.')+'</button><button data-k="0">0</button><button data-k="del" aria-label="delete">⌫</button><button data-k="clr" class="padwide">C</button>':'<button data-k="del" aria-label="delete">⌫</button><button data-k="0">0</button><button data-k="clr">C</button>')+'</div>';
-    h+='<div class="feedback'+(cur.fb?' '+cur.fb.cls:'')+'" id="feedback">'+(cur.fb?tx(cur.fb.msg):'')+'</div>';
-    h+=hintHTML();
-    h+='<div class="rowbtns"><button class="big green" id="checkBtn">Check ✓</button>'+(cur.hints<3?'<button class="ghost" id="hintBtn">Hint '+(cur.hints+1)+' of 3</button>':'')+'</div>';
+    if(acs){
+      // choice answer (classify / compare): big buttons replace the pad, mixed in a stable per-problem order
+      h+='<p class="wask" id="aask">'+tx(G.answerAsk(P))+'</p>';
+      h+='<div class="choices achoices">'+choiceOrder(acs.length, buildSeed("a")).map(function(i){ return '<button class="choice'+(cur.afb===i?' no':'')+'" id="ansChoice-'+i+'" data-ac="'+i+'">'+tx(acs[i][1])+'</button>'; }).join("")+'</div>';
+      h+='<div class="feedback'+(cur.fb?' '+cur.fb.cls:'')+'" id="feedback">'+(cur.fb?tx(cur.fb.msg):'')+'</div>';
+      h+=hintHTML();
+      h+='<div class="rowbtns">'+(cur.hints<3?'<button class="ghost" id="hintBtn">Hint '+(cur.hints+1)+' of 3</button>':'')+'</div>';
+    } else {
+      var al=G.answerLine(P);
+      h+='<div class="ansline"><span>'+tx(al[0])+'</span><span class="ansbox" id="ansbox">'+(typedHTML()||"&nbsp;")+'</span><span>'+tx(al[1])+'</span></div>';
+      h+='<div class="pad">'+[1,2,3,4,5,6,7,8,9].map(function(k){return '<button data-k="'+k+'">'+k+'</button>';}).join("")+(fracPad()?'<button data-k="/" class="fkey" id="padFrac" aria-label="fraction bar">/</button><button data-k="0">0</button><button data-k="del" aria-label="delete">⌫</button><button data-k="clr" class="padwide">C</button>':dotPad()?'<button data-k="." aria-label="'+(padSep()?esc(padSep()):'point')+'"'+(padSep()?' class="sepkey"':'')+'>'+(padSep()?esc(padSep()):'.')+'</button><button data-k="0">0</button><button data-k="del" aria-label="delete">⌫</button><button data-k="clr" class="padwide">C</button>':'<button data-k="del" aria-label="delete">⌫</button><button data-k="0">0</button><button data-k="clr">C</button>')+'</div>';
+      h+='<div class="feedback'+(cur.fb?' '+cur.fb.cls:'')+'" id="feedback">'+(cur.fb?tx(cur.fb.msg):'')+'</div>';
+      h+=hintHTML();
+      h+='<div class="rowbtns"><button class="big green" id="checkBtn">Check ✓</button>'+(cur.hints<3?'<button class="ghost" id="hintBtn">Hint '+(cur.hints+1)+' of 3</button>':'')+'</div>';
+    }
     if(isReview() && cur.tries>0) h+='<a class="revlesson" id="revLesson" href="./">See the lesson</a>';
   } else if(cur.phase==="working"){
     h+=renderWorking();
@@ -4363,6 +4400,8 @@ function renderPanel(){
   el.innerHTML=h; bindPanel();
 }
 function dotPad(){ return !!(G.decimalPad && G.decimalPad(P)); }
+// a game may answer by tapping (classify/compare): G.answerChoices(p) -> [[value,label],...]; falsy keeps the typed pad
+function answerChoices(){ return (cur.phase==="answer" && G.answerChoices) ? G.answerChoices(P) : null; }
 function padSep(){ return G.padSep ? G.padSep(P) : null; }
 function typedShow(){ return G.fmtTyped ? G.fmtTyped(cur.typed, P) : cur.typed; }
 function fracPad(){ return !!(G.fracPad && G.fracPad(P)); }
@@ -4382,6 +4421,16 @@ function check(){
     startWorking(); renderAll(); tell(G.praise(P), workingEntryLines().join(" ")); return;
   }
   cur.tries++; MathHistory.miss("answer"); var msg=G.wrongMsg(P,v); msg=notYet(msg); feedback("try",msg); tell.apply(null, notYetSay(msg));
+  if(isReview() && window.MathReview) MathReview.bindLessonLink(MODE_KEY);
+}
+// tapping a choice answer: the same right/wrong handling as check(), no typed pad
+function checkChoice(idx, val){
+  if(val===P.answer){
+    cur.solved=true; cur.afb=null; S.results[S.idx]={prediction:cur.prediction, predictionRight:cur.prediction===cur.guess.right, tries:cur.tries+1, hints:cur.hints};
+    startWorking(); renderAll(); tell(G.praise(P), workingEntryLines().join(" ")); return;
+  }
+  cur.tries++; MathHistory.miss("answer"); cur.afb=idx; var msg=notYet(G.wrongMsg(P,val));
+  cur.fb={cls:"try",msg:msg}; renderPanel(); tell.apply(null, notYetSay(msg));
   if(isReview() && window.MathReview) MathReview.bindLessonLink(MODE_KEY);
 }
 /* ---------- life cards ---------- */
@@ -4482,6 +4531,7 @@ function bindPanel(){
     else if(k==="."){ if(cur.typed.indexOf(".")<0 && cur.typed.length<lim) cur.typed=(cur.typed===""?"0":cur.typed)+"."; }
     else if(cur.typed.length<lim) cur.typed=(cur.typed==="0"?"":cur.typed)+k;
     $("ansbox").innerHTML=typedHTML()||"&nbsp;"; }; });
+  el.querySelectorAll("[data-ac]").forEach(function(b){ b.onclick=function(){ var acs=G.answerChoices(P), i=+b.getAttribute("data-ac"); checkChoice(i, acs[i][0]); }; });
   if($("hintBtn")) $("hintBtn").onclick=function(){ if(cur.hints<3) MathHistory.hint(); cur.hints=Math.min(3,cur.hints+1); if(cur.hints>=2) cur.hl=G.hintHL(P); renderBars(); renderPanel(); tell("Here's a hint. "+hintList()[cur.hints-1].replace(/___/g,"blank")); };
   if($("checkBtn")) $("checkBtn").onclick=check;
   if($("revLesson")) $("revLesson").onclick=function(e){ e.preventDefault(); try{ localStorage.setItem(MODE_KEY,"lesson"); }catch(err){} location.href="./"; };
