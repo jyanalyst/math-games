@@ -385,8 +385,54 @@ return {gameId:GAME_ID, key:KEY,
 .heroswitch[aria-checked="true"]{background:#5a4bd6}
 .heroknob{position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .2s}
 .heroswitch[aria-checked="true"] .heroknob{left:32px}
+/* Quick battle: a short maths spar to try the equipped gear */
+.herobattlebtn{background:#b4452f;border-color:#b4452f;color:#fff}
+.herobattle .herohelp{margin:2px 0 10px}
+.qbstage{display:flex;justify-content:center;margin:4px 0 12px}
+.qbfig{position:relative;width:170px;height:214px}
+.qbstrikebox{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.qbstrikebox .qbsvg{width:100%;height:100%;overflow:visible}
+.qbq{margin:6px 0 12px;font-size:22px;font-weight:700;text-align:center}
+.qbans{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.qbinput{box-sizing:border-box;width:150px;min-height:54px;padding:6px 12px;border:2px solid #c9cbe6;border-radius:14px;background:#fff;color:var(--hr-ink);font-size:28px;font-weight:700;text-align:center}
+.qbinput:focus-visible,.qbchoice:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+.qbchoice{font-size:19px}
+.qbfb{min-height:26px;margin:12px 0 0;text-align:center;font-size:18px;font-weight:700}
+.qbfb-ok{color:#2f6b1f}
+.qbfb-no{color:#8a1c1c}
+.qbend{margin-top:10px;padding:18px 20px;border-radius:18px;background:#fff8e6;border:2px solid #f5cf7a;text-align:center}
+.qbendmsg{margin:0;font-size:22px;font-weight:800;color:#7a4c00}
+/* the strike: shape by class (slash / star burst / arrow volley), size + colour + glow + flourish by rarity; Legendary is a lot grander */
+.qbsvg .qbslash path{fill:none;stroke-width:6;stroke-linecap:round}
+.qbsvg .qbrays line,.qbsvg .qbvolley line{stroke-width:4;stroke-linecap:round}
+.qbsvg .qbstarshape,.qbsvg .qbvolley polygon{stroke:none}
+.qbsvg .qbflourish{fill:none;stroke:#ffd76a;stroke-width:3;opacity:0}
+.qbstrike-rare .qbsvg{transform:scale(.68)}
+.qbstrike-rare .qbslash path,.qbstrike-rare .qbrays line,.qbstrike-rare .qbvolley line{stroke:#8fb3ff}
+.qbstrike-rare .qbstarshape,.qbstrike-rare .qbvolley polygon{fill:#8fb3ff}
+.qbstrike-epic .qbsvg{transform:scale(.9);filter:drop-shadow(0 0 6px #b98bff)}
+.qbstrike-epic .qbslash path,.qbstrike-epic .qbrays line,.qbstrike-epic .qbvolley line{stroke:#c58bff}
+.qbstrike-epic .qbstarshape,.qbstrike-epic .qbvolley polygon{fill:#c58bff}
+.qbstrike-legendary .qbsvg{transform:scale(1.18);filter:drop-shadow(0 0 14px #ffcf5e) drop-shadow(0 0 28px #ffae2e)}
+.qbstrike-legendary .qbslash path,.qbstrike-legendary .qbrays line,.qbstrike-legendary .qbvolley line{stroke:#ffcf5e}
+.qbstrike-legendary .qbstarshape,.qbstrike-legendary .qbvolley polygon{fill:#ffcf5e}
+.qbstrike-legendary .qbslash path{stroke-width:9}
+.qbstrike-legendary .qbflourish{opacity:1}
+/* motion plays once; prefers-reduced-motion keeps a still, still-grand pose */
+.qbstrike .qbsvg{animation:qbpop .5s ease-out}
+.qbstrike-legendary .qbslash{animation:qbsweep .6s ease-out}
+.qbstrike-legendary .qbstar{animation:qbspin .7s ease-out}
+.qbstrike-legendary .qba1{animation:qbfly .5s ease-out}
+.qbstrike-legendary .qba2{animation:qbfly .5s ease-out .06s}
+.qbstrike-legendary .qba3{animation:qbfly .5s ease-out .12s}
+.qbstrike-legendary .qbflourish{animation:qbring .7s ease-out}
+@keyframes qbpop{0%{opacity:.25;transform:scale(.5)}60%{opacity:1}}
+@keyframes qbsweep{0%{opacity:0;transform:translate(-18px,12px)}100%{opacity:1;transform:none}}
+@keyframes qbspin{0%{opacity:.3;transform:rotate(-40deg) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes qbfly{0%{opacity:0;transform:translateX(-30px)}100%{opacity:1;transform:none}}
+@keyframes qbring{0%{opacity:.9;transform:scale(.3)}100%{opacity:1;transform:scale(1.25)}}
 @media (max-width:600px){.herofig{width:150px;height:190px}.heroslots{grid-template-columns:repeat(2,minmax(0,1fr))}.herocode{font-size:22px}}
-@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob{transition:none}.herolevelup{animation:none}}
+@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob{transition:none}.herolevelup{animation:none}.qbstrike .qbsvg,.qbstrike-legendary .qbslash,.qbstrike-legendary .qbstar,.qbstrike-legendary .qbarrow,.qbstrike-legendary .qbflourish{animation:none}}
 </style>
 <script>
 /* ===== Crystal Quest Hero for Math Game: pure logic (no DOM). Local only: no network, no speech, no audio. =====
@@ -893,6 +939,105 @@ return {KEY:KEY, PET_KEY:PET_KEY, PLAYER_KEY:PLAYER_KEY, RARITIES:RARITIES, RARI
   carryOver:carryOver, itemXp:itemXp, newAcc:newAcc, accSane:accSane, noteItem:noteItem, finishRound:finishRound, finishTest:finishTest};
 });
 
+/* Quick battle for the Crystal Quest Hero: a short, optional maths spar to try the equipped gear in a fight.
+   Pure logic only (no DOM here; the dialog lives in hero-ui.js). Reads the hero to pick the strike look; it NEVER
+   changes XP, level or gear, and saves nothing. Local only: no network, no clocks, no rush, no spoken lines, no audio.
+
+   Questions are short mixed-topic Primary 3 problems she already practises (adding and taking away, times and sharing,
+   money, measures, fractions, angles, lines). The wording is this project's own, not from any exam or textbook. A wrong
+   answer returns a pointer only, never the answer. The strike look comes from the equipped weapon's rarity and the hero's
+   class: Rare a small strike, Epic a clearer strike, Legendary a lot grander and matched to the class. No weapon = Rare look.
+   Shape (slash / star burst / arrow volley) is chosen by class; the SVG carries no xmlns and no URL. */
+(function(root, make){
+  var C = (typeof module==="object" && module.exports) ? require("./hero-core.js") : root.MathHeroCore;
+  var M = make(C);
+  if(typeof module==="object" && module.exports) module.exports=M; else root.MathHeroBattle=M;
+})(this, function(C){
+"use strict";
+if(!C) return null;
+
+var COUNT=5; // questions in one battle
+
+/* q = the question shown; a = the answer (as the exact text she must match); why = the pointer after a wrong try (holds
+   NO answer); choices (optional) = the buttons for a pick-one question. Numbers are answered by typing digits. */
+var BANK=[
+  // times and sharing (she already has her times tables)
+  {q:"6 × 7 = ?", a:"42", why:"Count on in sixes, or use 6 × 6 and add one more six."},
+  {q:"8 × 4 = ?", a:"32", why:"Double 8 to make two fours, then double again."},
+  {q:"9 × 6 = ?", a:"54", why:"Nine sixes is one six less than ten sixes."},
+  {q:"7 × 7 = ?", a:"49", why:"Start from 7 × 6 and add one more seven."},
+  {q:"56 ÷ 8 = ?", a:"7", why:"How many eights make 56? Walk up the eight times table."},
+  {q:"45 ÷ 5 = ?", a:"9", why:"Count in fives up to 45 and keep track of the jumps."},
+  {q:"Mei has 6 shells. Ravi has 3 times as many. How many does Ravi have?", a:"18", why:"Three times as many means three groups of 6."},
+  {q:"A box holds 4 pens. How many pens are in 7 boxes?", a:"28", why:"Seven groups of 4 — use the four times table."},
+  // adding and taking away
+  {q:"A baker made 120 buns and sold 45. How many are left?", a:"75", why:"Take 45 away from 120: take away 40 first, then 5."},
+  {q:"235 + 148 = ?", a:"383", why:"Add the hundreds, then the tens, then the ones."},
+  {q:"300 − 176 = ?", a:"124", why:"Count up from 176 to 300, or take away in parts."},
+  {q:"A shop had 500 apples. 260 were red and the rest were green. How many were green?", a:"240", why:"Take the red apples away from the whole lot."},
+  // money
+  {q:"A toy costs $8. You pay with a $20 note. How much change do you get, in dollars?", a:"12", why:"Count up from 8 to 20."},
+  {q:"Siti saves $15 each week. How much has she saved after 4 weeks, in dollars?", a:"60", why:"Four groups of 15 — add 15 four times."},
+  // measures
+  {q:"How many millilitres are in 2 ℓ?", a:"2000", why:"One litre is 1000 mℓ, so count 1000 for each litre."},
+  {q:"How many grams are in 3 kg?", a:"3000", why:"One kilogram is 1000 g."},
+  {q:"A square has sides of 5 cm. What is its perimeter, in cm?", a:"20", why:"A square has four equal sides — add them all, or use four groups."},
+  {q:"A rectangle is 6 cm long and 3 cm wide. What is its perimeter, in cm?", a:"18", why:"Add all four sides: two lengths and two widths."},
+  {q:"A show starts at 2 o'clock and lasts 3 hours. What hour does it end? (give the hour)", a:"5", why:"Jump forward 3 hours from 2 o'clock."},
+  {q:"On a bar graph, 1 grid step stands for 5 books. A bar reaches 4 steps. How many books is that?", a:"20", why:"Each step is worth 5, so count 5 for every step."},
+  // fractions, angles and lines (pick one)
+  {q:"Which fraction is greater: 2/5 or 3/5?", a:"3/5", choices:["2/5","3/5"], why:"The parts are the same size (fifths), so more parts means greater."},
+  {q:"Which fraction is greater: 1/4 or 1/3?", a:"1/3", choices:["1/4","1/3"], why:"When the whole is the same, thirds are bigger pieces than quarters."},
+  {q:"Two lines meet and make a right angle. Are they perpendicular or parallel?", a:"Perpendicular", choices:["Perpendicular","Parallel"], why:"A right angle where two lines meet is the clue to look for."},
+  {q:"Two lines stay the same distance apart and never meet. Are they perpendicular or parallel?", a:"Parallel", choices:["Perpendicular","Parallel"], why:"Think of lines that never cross, like rail tracks."},
+  {q:"A door opened only a little makes an angle that is...", a:"Smaller than a right angle", choices:["Smaller than a right angle","A right angle","Bigger than a right angle"], why:"Compare the opening with a square corner."}
+];
+
+function shuffle(a, rng){ var r=a.slice(); for(var i=r.length-1;i>0;i--){ var j=Math.floor(rng()*(i+1)); var t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
+
+/* draw n distinct questions (default 5). rng optional (tests may pass a seeded one); defaults to Math.random. */
+function draw(n, rng){
+  n=(n==null) ? COUNT : Math.max(1, Math.min(BANK.length, n|0));
+  rng=(typeof rng==="function") ? rng : Math.random;
+  return shuffle(BANK, rng).slice(0, n);
+}
+
+/* check an answer. Returns {ok, pointer}: pointer is the question's "why" on a miss (never the answer), null when right. */
+function check(q, input){
+  if(!q) return {ok:false, pointer:""};
+  var ok;
+  if(q.choices){ ok = String(input)===q.a; }
+  else { var digits=String(input==null?"":input).replace(/[^0-9]/g, ""); ok = digits!=="" && String(parseInt(digits, 10))===q.a; }
+  return {ok:ok, pointer: ok ? null : q.why};
+}
+
+/* the strike look for a correct answer: shape by class, size/glow/flourish by the equipped weapon's rarity.
+   No weapon equipped -> the Rare look. Returns the CSS classes to put on the strike box. */
+function strikeOf(h){
+  var w = C.equipped(h, "weapon");
+  var rarity = (w && C.RARITY[w.rarity]) ? w.rarity : "rare";
+  var cls = (h && C.CLASSES[h.cls]) ? h.cls : "warrior";
+  return {rarity:rarity, cls:cls, klass:"qbstrike qbstrike-"+rarity+" qbstrike-"+cls};
+}
+
+/* inline SVG for the strike shape (no xmlns, no URL). Warrior = slash, Mage = star burst, Ranger = arrow volley.
+   Size, colour, glow and the legendary flourish ring are all decided in the CSS from the klass above. */
+function svg(cls){
+  var flourish='<circle class="qbflourish" cx="50" cy="50" r="34"/>';
+  if(cls==="mage") return '<svg class="qbsvg" viewBox="0 0 100 100" aria-hidden="true">'+flourish+
+    '<g class="qbstar"><polygon class="qbstarshape" points="50,8 59,39 90,39 65,58 74,90 50,70 26,90 35,58 10,39 41,39"/>'+
+    '<g class="qbrays"><line x1="50" y1="1" x2="50" y2="17"/><line x1="50" y1="83" x2="50" y2="99"/><line x1="1" y1="50" x2="17" y2="50"/><line x1="83" y1="50" x2="99" y2="50"/></g></g></svg>';
+  if(cls==="ranger") return '<svg class="qbsvg" viewBox="0 0 100 100" aria-hidden="true">'+flourish+
+    '<g class="qbvolley"><g class="qbarrow qba1"><line x1="6" y1="28" x2="74" y2="28"/><polygon points="74,22 90,28 74,34"/></g>'+
+    '<g class="qbarrow qba2"><line x1="6" y1="50" x2="74" y2="50"/><polygon points="74,44 90,50 74,56"/></g>'+
+    '<g class="qbarrow qba3"><line x1="6" y1="72" x2="74" y2="72"/><polygon points="74,66 90,72 74,78"/></g></g></svg>';
+  return '<svg class="qbsvg" viewBox="0 0 100 100" aria-hidden="true">'+flourish+
+    '<g class="qbslash"><path class="qbslash1" d="M14 84 L86 20"/><path class="qbslash2" d="M22 92 L92 30"/></g></svg>';
+}
+
+return {COUNT:COUNT, BANK:BANK, draw:draw, check:check, strikeOf:strikeOf, svg:svg};
+});
+
 /* Crystal Quest Hero: the DOM layer (window.MathHeroUI). Silent: no spoken lines, no audio. Local only.
    - the Hero screen: portrait, class and Male/Female pickers, stats, the 4 equipped slots, the Bag with compare arrows
    - the Victory card after a finished round: XP bar (LEVEL UP), the chest item with stats and compare, Equip now / Keep in bag
@@ -1034,6 +1179,9 @@ function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
       var keep=btn("Keep in bag", "heroKeep", "herobtn heroquiet"); keep.onclick=function(){ picked=null; draw(); }; acts.appendChild(keep);
       pane.appendChild(acts); card.appendChild(pane); }
     var foot=el("div", null, "herofoot");
+    if(window.MathHeroBattle && MathHeroBattle.draw){ var qb=btn("Quick battle", "heroQuickBattle", "herobtn herobattlebtn");
+      qb.onclick=function(){ d.close(true); battle({store:o.store, player:o.player, base:base, onClose:function(){ heroScreen(o); }}); };
+      foot.appendChild(qb); }
     var br=btn("Bring Hero to Crystal Quest", "heroBringBtn", "herobtn herobring"); br.onclick=function(){ d.close(true); bring({store:o.store, player:o.player, base:base, onClose:o.onClose}); };
     foot.appendChild(br); card.appendChild(foot); d.refocus();
   }
@@ -1097,7 +1245,55 @@ function bring(o){ // o = {store, player, base, onClose}
   d.show(); return d;
 }
 
-return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, portrait:portrait, itemTile:itemTile, xpBar:xpBar,
+/* ---------- Quick battle: a short, optional maths spar to try the equipped gear ----------
+   Five short questions, then a calm end screen. She can leave at any time with no penalty; nothing is clocked. A right answer
+   plays the strike for her equipped weapon (the Rare look if no weapon). A wrong answer says "Not yet." plus a pointer and
+   never shows the answer; she tries again. The battle reads the hero but changes no XP, level or gear, and saves nothing. */
+function battle(o){ // o = {store, player, base, onClose}
+  var B=window.MathHeroBattle; if(!B || !B.draw) return false;
+  var base=o.base, d=dialog("heroBattle", "Quick battle", o.onClose), card=d.card, h=C.heroOf(o.store, o.player), qs=B.draw(B.COUNT), i=0;
+  card.classList.add("herobattle");
+  function end(){
+    var box=el("div", null, "qbend"); box.appendChild(el("p", "Battle finished. Every answer you worked out counts.", "qbendmsg")); card.appendChild(box);
+    var foot=el("div", null, "herofoot"), done=btn("Done", "heroBattleDone", "herobtn herogo"); done.onclick=function(){ d.close(); }; foot.appendChild(done); card.appendChild(foot); d.refocus();
+  }
+  function render(){
+    card.innerHTML="";
+    var head=el("div", null, "herohead"); head.appendChild(el("h2", "Quick battle", "herotitle"));
+    if(i<qs.length){ var lv=btn("Leave", "heroBattleLeave", "herobtn heroquiet"); lv.onclick=function(){ d.close(); }; head.appendChild(lv); }
+    card.appendChild(head);
+    if(i>=qs.length){ end(); return; }
+    var q=qs[i];
+    card.appendChild(el("p", "Battle "+(i+1)+" of "+qs.length+". Answer, then strike. You can leave any time.", "herohelp")).id="heroBattleProg";
+    var stage=el("div", null, "qbstage"), fig=el("div", null, "herofig qbfig"); fig.appendChild(portrait(h, base, "heroBattlePortrait"));
+    var strikeBox=el("div", null, "qbstrikebox"); strikeBox.id="heroBattleStrike"; fig.appendChild(strikeBox); stage.appendChild(fig); card.appendChild(stage);
+    card.appendChild(el("p", q.q, "qbq")).id="heroBattleQ";
+    var ans=el("div", null, "qbans"), fb=el("p", "", "qbfb"); fb.id="heroBattleFb"; fb.setAttribute("aria-live", "polite");
+    var next=btn(i===qs.length-1 ? "Finish" : "Next", "heroBattleNext", "herobtn herogo"); next.style.display="none"; next.onclick=function(){ i++; render(); };
+    function correct(){
+      var s=B.strikeOf(h); strikeBox.className="qbstrikebox "+s.klass; strikeBox.innerHTML=B.svg(s.cls); // the equipped gear's strike
+      fb.textContent="Yes! A clean hit."; fb.className="qbfb qbfb-ok";
+      Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; });
+      next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} // Next is ready at once: the strike never blocks it
+    }
+    function miss(ptr){ fb.textContent="Not yet. "+ptr; fb.className="qbfb qbfb-no"; }
+    if(q.choices){
+      q.choices.forEach(function(ch){ var b=btn(ch, null, "herobtn qbchoice"); b.setAttribute("data-choice", ch);
+        b.onclick=function(){ var r=B.check(q, ch); if(r.ok) correct(); else miss(r.pointer); }; ans.appendChild(b); });
+    } else {
+      var inp=el("input", null, "qbinput"); inp.type="text"; inp.setAttribute("inputmode", "numeric"); inp.setAttribute("aria-label", "Your answer"); inp.id="heroBattleInput";
+      var chk=btn("Check", "heroBattleCheck", "herobtn herogo");
+      chk.onclick=function(){ var r=B.check(q, inp.value); if(r.ok) correct(); else { miss(r.pointer); try{ inp.focus(); inp.select(); }catch(e){} } };
+      inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); chk.click(); } });
+      ans.appendChild(inp); ans.appendChild(chk);
+    }
+    card.appendChild(ans); card.appendChild(fb);
+    var foot=el("div", null, "herofoot"); foot.appendChild(next); card.appendChild(foot); d.refocus();
+  }
+  render(); d.show(); return true;
+}
+
+return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, battle:battle, portrait:portrait, itemTile:itemTile, xpBar:xpBar,
   isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(true); }};
 })();
 
