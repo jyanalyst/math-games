@@ -622,8 +622,84 @@ return {gameId:GAME_ID, key:KEY,
 @keyframes qbspin{0%{opacity:.3;transform:rotate(-40deg) scale(.6)}100%{opacity:1;transform:none}}
 @keyframes qbfly{0%{opacity:0;transform:translateX(-30px)}100%{opacity:1;transform:none}}
 @keyframes qbring{0%{opacity:.9;transform:scale(.3)}100%{opacity:1;transform:scale(1.25)}}
-@media (max-width:600px){.herofig{width:150px;height:190px}.heroslots{grid-template-columns:repeat(2,minmax(0,1fr))}.herocode{font-size:22px}}
-@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob{transition:none}.herolevelup{animation:none}.qbstrike .qbsvg,.qbstrike-legendary .qbslash,.qbstrike-legendary .qbstar,.qbstrike-legendary .qbarrow,.qbstrike-legendary .qbflourish{animation:none}}
+/* Big boss challenge: the entry button, the boss ladder picker, and the fight (boss art + HP bar + hero) */
+.herobossbtn{background:#6d28d9;border-color:#6d28d9;color:#fff}
+.bosspicker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.bosscard{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 12px;border-radius:18px;border:3px solid #d5d7ee;background:#fff;cursor:pointer;color:var(--hr-ink);font:inherit;min-height:48px;text-align:center}
+.bosscard:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+.bosscardart{display:flex;align-items:center;justify-content:center;width:100%;height:120px;border-radius:14px;background:radial-gradient(circle at 50% 40%,#4a2b6b,#241032);overflow:hidden}
+.bosscardart img{max-width:100%;max-height:100%;object-fit:contain}
+.bossname{font-size:17px;font-weight:800;line-height:1.15}
+.bossstars{font-size:15px;color:#f59e0b;letter-spacing:1px}
+.bossdefeated{display:inline-block;padding:2px 10px;border-radius:999px;background:#2f6b1f;color:#fff;font-size:13px;font-weight:800}
+.heroboss .herohelp{margin:2px 0 10px}
+.bossstage{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:4px 0 10px}
+.bossfig{position:relative;flex:0 0 auto;width:180px;height:180px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#4a2b6b,#241032);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.bossart{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.bosshpwrap{flex:1 1 170px;min-width:150px}
+.bosshp{min-height:22px}
+.bosshpbar{height:22px;border-radius:999px;background:#efd9d9;overflow:hidden;border:2px solid #c98b8b}
+.bosshpbar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#ff5a5a,#c81d1d);transition:width .8s ease-out}
+.bosshero{width:150px;height:188px}
+.bossstrikebox{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.bossstrikebox .bosssvg{width:100%;height:100%;overflow:visible}
+.bosshint{margin:6px 0 2px;text-align:center;font-size:17px;font-weight:700;color:#5a4bd6}
+.heroboss .qbq{margin:4px 0 12px}
+.bosswintitle{color:#7a4c00}
+.bosswin{margin-bottom:6px}
+/* the boss hit-reel (recoil + flash), a gentle boss move on a miss, the Legendary screen shake and full-screen gold flash */
+.bosshit{animation:bosshit .45s ease-out}
+@keyframes bosshit{0%{transform:none;filter:none}20%{transform:translateX(10px) scale(.96);filter:brightness(2) saturate(.4)}60%{transform:translateX(-6px)}100%{transform:none;filter:none}}
+.bossmiss{animation:bossmiss .5s ease-in-out}
+@keyframes bossmiss{0%,100%{transform:none}25%{transform:translateX(-8px) rotate(-2deg)}50%{transform:translateX(8px) rotate(2deg)}75%{transform:translateX(-4px)}}
+.bossflash{position:fixed;inset:0;z-index:9500;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff6d5,#ffcf5e 40%,rgba(255,174,46,0) 75%);opacity:0;animation:bossflash 1.3s ease-out}
+@keyframes bossflash{0%{opacity:0}12%{opacity:.92}40%{opacity:.5}100%{opacity:0}}
+.bossshake{animation:bossshake .6s ease-in-out}
+@keyframes bossshake{0%,100%{transform:none}10%{transform:translate(-8px,4px) rotate(-.6deg)}30%{transform:translate(7px,-5px) rotate(.6deg)}50%{transform:translate(-6px,3px)}70%{transform:translate(5px,-3px) rotate(.4deg)}90%{transform:translate(-3px,2px)}}
+/* the boss strike: shape by class (cross-slash / star burst / arrow volley), size + colour + glow by rarity; Legendary a lot grander and multi-stage */
+.bosssvg,.bosssvg g,.bosssvg circle{transform-box:fill-box;transform-origin:center}
+.bosssvg .bossslash path{fill:none;stroke-width:7;stroke-linecap:round}
+.bosssvg .bossrays line,.bosssvg .bossvolley line{stroke-width:5;stroke-linecap:round}
+.bosssvg .bossbow{fill:none;stroke-width:5;stroke-linecap:round}
+.bosssvg .bossstarshape,.bosssvg .bossvolley polygon{stroke:none}
+.bosssvg .bosssparks circle,.bosssvg .bossgather circle,.bosssvg .bosscharge{opacity:0}
+.bosssvg .bosscharge{fill:none;stroke-width:4}
+.bossstrike-rare .bosssvg{transform:scale(.6)}
+.bossstrike-rare .bossslash path,.bossstrike-rare .bossrays line,.bossstrike-rare .bossvolley line,.bossstrike-rare .bossbow{stroke:#8fb3ff}
+.bossstrike-rare .bossstarshape,.bossstrike-rare .bossvolley polygon{fill:#8fb3ff}
+.bossstrike-epic .bosssvg{transform:scale(.82);filter:drop-shadow(0 0 7px #b98bff)}
+.bossstrike-epic .bossslash path,.bossstrike-epic .bossrays line,.bossstrike-epic .bossvolley line,.bossstrike-epic .bossbow{stroke:#c58bff}
+.bossstrike-epic .bossstarshape,.bossstrike-epic .bossvolley polygon{fill:#c58bff}
+.bossstrike-legendary .bosssvg{transform:scale(1.5);filter:drop-shadow(0 0 16px #ffcf5e) drop-shadow(0 0 34px #ffae2e)}
+.bossstrike-legendary .bossslash path,.bossstrike-legendary .bossrays line,.bossstrike-legendary .bossvolley line,.bossstrike-legendary .bossbow{stroke:#ffcf5e}
+.bossstrike-legendary .bossstarshape,.bossstrike-legendary .bossvolley polygon{fill:#ffcf5e}
+.bossstrike-legendary .bossslash path{stroke-width:11}
+.bossstrike-legendary .bosscharge{opacity:1;stroke:#fff1c0}
+.bossstrike-legendary .bosssparks circle,.bossstrike-legendary .bossgather circle{opacity:1;fill:#fff1c0}
+/* Rare / Epic: one quick pop. Legendary: a larger multi-stage per-class animation (~1.2-1.6 s), never blocking the next question */
+.bossstrike .bosssvg{animation:bosspop .5s ease-out}
+.bossstrike-legendary .bosssvg{animation:bossgrow 1.4s ease-out}
+.bossstrike-legendary .bosscharge{animation:bosscharge 1.3s ease-out}
+.bossstrike-legendary .bossslash{animation:bossslash 1.3s ease-out}
+.bossstrike-legendary .bossgather circle{animation:bossgather 1.3s ease-out}
+.bossstrike-legendary .bossstar{animation:bossstar 1.3s ease-out}
+.bossstrike-legendary .bossbow{animation:bossdraw 1.3s ease-out}
+.bossstrike-legendary .ba{animation:bossfly .8s ease-out}
+.bossstrike-legendary .ba2{animation-delay:.1s}
+.bossstrike-legendary .ba3{animation-delay:.2s}
+.bossstrike-legendary .ba4{animation-delay:.3s}
+.bossstrike-legendary .bosssparks circle{animation:bossspark 1.3s ease-out}
+@keyframes bosspop{0%{opacity:.25;transform:scale(.5)}60%{opacity:1}}
+@keyframes bossgrow{0%{opacity:.2;transform:scale(.4)}45%{opacity:1;transform:scale(1.65)}100%{transform:scale(1.5)}}
+@keyframes bosscharge{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1)}60%{opacity:.5}100%{opacity:1}}
+@keyframes bossslash{0%{opacity:0;transform:translate(-26px,18px) scale(.6)}45%{opacity:.4}55%{opacity:1;transform:none}100%{opacity:1}}
+@keyframes bossgather{0%{opacity:0;transform:scale(2.4)}45%{opacity:1;transform:scale(1)}100%{opacity:1}}
+@keyframes bossstar{0%{opacity:0;transform:rotate(-60deg) scale(.3)}50%{opacity:.4}60%{opacity:1;transform:rotate(0) scale(1)}100%{opacity:1}}
+@keyframes bossdraw{0%{opacity:0;transform:scaleX(.2)}40%{opacity:1;transform:scaleX(1)}100%{opacity:1}}
+@keyframes bossfly{0%{opacity:0;transform:translateX(-60px)}50%{opacity:0}70%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes bossspark{0%{opacity:0;transform:scale(.2)}55%{opacity:0}70%{opacity:1;transform:scale(1.4)}100%{opacity:.8;transform:scale(1)}}
+@media (max-width:600px){.herofig{width:150px;height:190px}.heroslots{grid-template-columns:repeat(2,minmax(0,1fr))}.herocode{font-size:22px}.bosspicker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob,.bosshpbar i{transition:none}.herolevelup{animation:none}.qbstrike .qbsvg,.qbstrike-legendary .qbslash,.qbstrike-legendary .qbstar,.qbstrike-legendary .qbarrow,.qbstrike-legendary .qbflourish{animation:none}.bosshit,.bossmiss,.bossshake,.bossstrike .bosssvg,.bossstrike-legendary .bosscharge,.bossstrike-legendary .bossslash,.bossstrike-legendary .bossgather circle,.bossstrike-legendary .bossstar,.bossstrike-legendary .bossbow,.bossstrike-legendary .ba,.bossstrike-legendary .bosssparks circle{animation:none}.bossflash{animation:none;opacity:0}}
 </style>
 <script>
 /* ===== Crystal Quest Hero for Math Game: pure logic (no DOM). Local only: no network, no speech, no audio. =====
@@ -1028,18 +1104,22 @@ function clean(n){ return String(n||"").replace(/\s+/g," ").trim().slice(0,24); 
 function who(n){ return clean(n)||"Player"; }
 function p2(n){ return (n<10 ? "0" : "")+n; }
 function ymd(t){ var d=new Date((+t||0)+8*3600000); return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate()); } // SGT day
-function freshStore(){ return {v:1, on:true, heroes:{}, ev:{}, carried:{}, pending:null}; }
+function freshStore(){ return {v:1, on:true, heroes:{}, ev:{}, carried:{}, bosses:{}, pending:null}; }
 function parse(raw){ if(typeof raw!=="string") return raw; try{ return JSON.parse(raw); }catch(e){ return null; } }
 function normal(raw){
   var s=parse(raw);
   if(!isObj(s) || s.v!==1) return freshStore();
-  var o={v:1, on:typeof s.on==="boolean" ? s.on : true, heroes:{}, ev:{}, carried:{}, pending:null};
+  var o={v:1, on:typeof s.on==="boolean" ? s.on : true, heroes:{}, ev:{}, carried:{}, bosses:{}, pending:null};
   if(isObj(s.heroes)) for(var n in s.heroes) if(own(s.heroes, n)) o.heroes[n]=sane(s.heroes[n]);
   if(isObj(s.ev)) for(var e in s.ev) if(own(s.ev, e)) o.ev[e]=evSane(s.ev[e]);
   if(isObj(s.carried)) for(var c in s.carried) if(own(s.carried, c) && s.carried[c]) o.carried[c]=true;
+  if(isObj(s.bosses)) for(var bn in s.bosses) if(own(s.bosses, bn)) o.bosses[bn]=bossSane(s.bosses[bn]); // boss-defeated flags, kept per player
   if(isObj(s.pending) && typeof s.pending.player==="string" && isObj(s.pending.card)) o.pending={player:s.pending.player, card:s.pending.card};
   return o;
 }
+/* boss-defeated flags for one player: {<bossId>: 1}. Defensive only (hero-boss owns the boss ids); keeps truthy string
+   keys so hero-boss.js never has its flags stripped, and an old save with no bosses field simply loads as {}. */
+function bossSane(x){ var o={}; if(isObj(x)) for(var k in x) if(own(x, k) && x[k] && typeof k==="string" && k.length<=40) o[k]=1; return o; }
 function evSane(x){
   var E={topics:{}, tests:{}, testIds:[], lessons:{}, conquered:{}, review:null};
   if(!isObj(x)) return E;
@@ -1229,6 +1309,166 @@ function svg(cls){
 return {COUNT:COUNT, BANK:BANK, draw:draw, check:check, strikeOf:strikeOf, svg:svg};
 });
 
+/* Big boss challenges for the Crystal Quest Hero: a longer, optional, harder maths fight against one of 6 bosses.
+   Pure logic only (no DOM here; the picker and the fight dialogs live in hero-ui.js). Local only: no network, no clocks,
+   no rush, no spoken lines, no audio.
+
+   6 bosses in a ladder of rising difficulty (slime, golem, owl, fox, knight, dragon). Each has its own fixed bank of
+   6-10 harder multi-step Primary 3 word problems (four operations within the P3 range, fractions of a set / equivalent /
+   like fractions, money in $ and cents, length / mass / volume with unit conversion, time and duration). The wording is
+   this project's own, not from any exam or textbook. Every answer is a typed whole number (the unit is named in the
+   question). A wrong answer returns a pointer only, never the answer, and never a number equal to the answer.
+
+   HP is split so the last correct answer brings the boss to 0 (hpAfter) and never rises on a miss. The only new state is
+   the boss-defeated flags, kept in the store under store.bosses[player] (hero-core keeps that field; old saves load).
+   The strike look (strikeOf) reuses the equipped weapon's rarity + the hero class from hero-battle: Rare a small strike,
+   Epic a clearer strike, Legendary a lot grander and matched to the class. The SVG carries no xmlns and no URL. */
+(function(root, make){
+  var C = (typeof module==="object" && module.exports) ? require("./hero-core.js") : root.MathHeroCore;
+  var B = (typeof module==="object" && module.exports) ? require("./hero-battle.js") : root.MathHeroBattle;
+  var M = make(C, B);
+  if(typeof module==="object" && module.exports) module.exports=M; else root.MathHeroBoss=M;
+})(this, function(C, B){
+"use strict";
+if(!C) return null;
+
+/* Each question: q = the text shown (names its unit), a = the answer as the exact whole-number text she must match,
+   why = the pointer after a miss (a strategy nudge that holds NO digits, so it can never contain the answer).
+   More questions and more steps the higher the boss. Numbers stay within the Singapore P3 range (whole numbers to 10 000). */
+var BOSSES=[
+  {id:"slime", name:"Puddle the Slime", stars:1, hp:55, questions:[
+    {q:"Mei had 24 stickers. She gave 9 to Ravi and 7 to Siti. How many stickers does Mei have left?", a:"8", why:"Take away what she gave, one part at a time, from what she started with."},
+    {q:"A ribbon is 3 m long. How many centimetres is that? Give your answer in cm.", a:"300", why:"Each metre is made of a hundred centimetres, so count a hundred for every metre."},
+    {q:"Ravi buys 4 pencils. Each pencil costs 15 cents. How much does he pay, in cents?", a:"60", why:"Four equal costs means four groups of the price. Add the price once for each pencil."},
+    {q:"There are 6 tables. Each table seats 8 children. How many children can sit down altogether?", a:"48", why:"Each table holds the same number, so add that number once for every table."},
+    {q:"A jug holds 2 litres of water. Siti pours out 350 ml. How many millilitres are left in the jug? Give your answer in ml.", a:"1650", why:"Change the litres to millilitres first, then take away what was poured out."},
+    {q:"Mei reads 5 pages each day. How many pages does she read in one week?", a:"35", why:"A week has seven days, so add the daily pages once for every day of the week."}
+  ]},
+  {id:"golem", name:"Pebble the Rock Golem", stars:2, hp:70, questions:[
+    {q:"Aisha has 132 beads. Kai has 148 beads. They put all the beads in one box. How many beads are in the box?", a:"280", why:"Put the two amounts together to find the whole."},
+    {q:"A baker made 500 buns. He sold 275 in the morning. How many buns are left?", a:"225", why:"Start from the whole batch and take away the ones that were sold."},
+    {q:"Priya shares 56 sweets equally among 8 friends. How many sweets does each friend get?", a:"7", why:"Sharing equally means splitting the whole into equal groups, one for each friend."},
+    {q:"A box holds 9 cupcakes. Farid fills 7 boxes. How many cupcakes is that altogether?", a:"63", why:"Each box holds the same number, so add that number once for every box."},
+    {q:"A rope is 4 m 25 cm long. How long is it in centimetres? Give your answer in cm.", a:"425", why:"Change the metres to centimetres, then add on the extra centimetres."},
+    {q:"Nadia saves $8 each week. How much has she saved after 6 weeks, in dollars?", a:"48", why:"Each week adds the same amount, so add it once for every week."},
+    {q:"A film lasts 1 hour 45 minutes. How many minutes long is the film? Give your answer in minutes.", a:"105", why:"Change the hour into minutes, then add on the extra minutes."}
+  ]},
+  {id:"owl", name:"Professor Owl", stars:3, hp:85, questions:[
+    {q:"There are 20 marbles. 3/5 of them are blue. How many marbles are blue?", a:"12", why:"Split the whole into equal parts first, then take as many parts as the top number tells you."},
+    {q:"Mei has 35 cards. 2/7 of them are shiny. How many cards are NOT shiny?", a:"25", why:"Find the shiny ones first, then take them away from the whole set."},
+    {q:"Ravi ate 1/8 of a pizza and Siti ate 3/8 of the same pizza. How many eighths of the pizza did they eat altogether? Give your answer as a number of eighths.", a:"4", why:"The parts are the same size, so add how many parts each person ate."},
+    {q:"A shop has 1250 apples and 1480 oranges. How many pieces of fruit are there altogether?", a:"2730", why:"Put the two groups of fruit together to find the whole."},
+    {q:"6 children share 48 stickers equally. Then 2 more children join and they share the same stickers again, equally. How many stickers does each child get the second time?", a:"6", why:"Work out how many children share in the end, then split the whole set among them."},
+    {q:"A tank holds 5 litres. It is 3/5 full. How many millilitres of water are in the tank? Give your answer in ml.", a:"3000", why:"Change the litres to millilitres, split into equal parts, then take the right number of parts."},
+    {q:"Kai buys 3 toy cars at $12 each. He pays with a $50 note. How much change does he get, in dollars?", a:"14", why:"Find the total cost first, then take it away from the money he handed over."},
+    {q:"A classroom has 8 rows of chairs with 7 chairs in each row. 9 chairs are empty. How many chairs have a child on them?", a:"47", why:"Find all the chairs first, then take away the empty ones."}
+  ]},
+  {id:"fox", name:"Rusty the Fox", stars:4, hp:100, questions:[
+    {q:"Siti had $5. She bought a drink for $1 and 35 cents. How much money does she have left, in cents?", a:"365", why:"Change the dollars to cents, work out the cost in cents, then take it away."},
+    {q:"A farmer packs 6 eggs in each tray. He has 92 eggs. He fills as many full trays as he can. How many eggs are left over?", a:"2", why:"Share the eggs into equal full trays; what cannot fill another tray is what is left over."},
+    {q:"Mei makes 4 glasses of juice. Each glass holds 250 ml. How many millilitres of juice does she make altogether? Give your answer in ml.", a:"1000", why:"Each glass holds the same, so add that amount once for every glass."},
+    {q:"A library has 2400 books. 1350 are story books and the rest are picture books. How many picture books are there?", a:"1050", why:"Take the story books away from the whole collection to find the rest."},
+    {q:"Ravi buys 7 stamps at 20 cents each and 1 envelope for 30 cents. How much does he spend altogether, in cents?", a:"170", why:"Find the cost of the stamps first, then add on the envelope."},
+    {q:"A ribbon 3 m long is cut into pieces each 50 cm long. How many pieces are there?", a:"6", why:"Change the length to centimetres, then see how many equal pieces fit."},
+    {q:"There are 9 baskets. Each basket holds 6 oranges. The oranges are shared equally among 3 shops. How many oranges does each shop get?", a:"18", why:"Find all the oranges first, then split them equally among the shops."},
+    {q:"A play starts at 7:15 p.m. and ends at 8:40 p.m. How many minutes long is the play? Give your answer in minutes.", a:"85", why:"Count on from the start to the next whole hour, then on to the end."}
+  ]},
+  {id:"knight", name:"Sir Clank the Knight", stars:5, hp:115, questions:[
+    {q:"A shop sold 1250 cups in January and 2380 cups in February. How many cups did it sell in the two months altogether?", a:"3630", why:"Put the two months together to find the whole."},
+    {q:"Hui Min has 4 boxes. Each box has 25 crayons. She gives away 30 crayons. How many crayons does she have left?", a:"70", why:"Find all the crayons first, then take away the ones she gave."},
+    {q:"A tank holds 8 litres of water. 2/4 of it is used. How many millilitres are left? Give your answer in ml.", a:"4000", why:"Change the litres to millilitres, then work out the part that is still there."},
+    {q:"A toy robot costs $45. Marcus has saved $28. How much more money does he need, in dollars?", a:"17", why:"Compare what it costs with what he has; the gap is what is missing."},
+    {q:"There are 7 shelves. Each shelf holds 8 books. 6 books are borrowed. How many books are left on the shelves?", a:"50", why:"Find all the books first, then take away the borrowed ones."},
+    {q:"A string is 6 m long. Zara cuts off 175 cm. How many centimetres of string are left? Give your answer in cm.", a:"425", why:"Change the metres to centimetres, then take away the piece she cut off."},
+    {q:"A bakery makes 96 cookies on Monday and 48 on Tuesday. It packs all of them equally into 12 bags. How many cookies are in each bag?", a:"12", why:"Add both days to find the whole, then split it equally among the bags."},
+    {q:"Aisha reads 15 pages each day for 6 days. The book has 120 pages. How many pages has she still to read?", a:"30", why:"Find how many pages she has read in all, then take that from the whole book."},
+    {q:"A film lasts 2 hours 20 minutes. A second film lasts 95 minutes. How many minutes do the two films last altogether? Give your answer in minutes.", a:"235", why:"Change the hours to minutes and add on the extra, then add on the second film."}
+  ]},
+  {id:"dragon", name:"Old Ember the Dragon", stars:6, hp:130, questions:[
+    {q:"A hall has 3500 seats. 1780 adults and 920 children are seated. How many seats are still empty?", a:"800", why:"Add the people seated to find how many seats are taken, then take that from all the seats."},
+    {q:"Farid buys 3 books at $8 each and 2 pens at $2 each. He pays with a $50 note. How much change does he get, in dollars?", a:"22", why:"Find the cost of the books and the pens, add them, then take the total from the money he paid."},
+    {q:"A jug holds 2 litres. Mei fills 6 cups, each holding 150 ml, from the jug. How many millilitres are left in the jug? Give your answer in ml.", a:"1100", why:"Change the litres to millilitres, find how much fills the cups, then take it away."},
+    {q:"There are 8 crates. Each crate holds 9 melons. The melons are shared equally among 6 shops. How many melons does each shop get?", a:"12", why:"Find all the melons first, then split them equally among the shops."},
+    {q:"A ribbon is 5 m long. Siti cuts it into pieces each 25 cm long. How many pieces does she get?", a:"20", why:"Change the length to centimetres, then see how many equal pieces fit."},
+    {q:"A shop had 1000 apples. It sold 2/5 of them. How many apples are left?", a:"600", why:"Split the whole into equal parts, find the part that was sold, then take it away."},
+    {q:"Ravi saves $6 each week for 8 weeks. He then spends $15 on a present. How much money does he have left, in dollars?", a:"33", why:"Find how much he saves in all first, then take away what he spends."},
+    {q:"One classroom has 6 rows with 7 chairs in each row. Another classroom has 45 chairs. How many chairs are there in the two classrooms altogether?", a:"87", why:"Find the chairs in the first room, then add on the chairs in the second room."},
+    {q:"A box of 8 toy cars costs $96. Kai buys 3 of the cars. How much does he pay, in dollars?", a:"36", why:"Find the cost of one car first, then pay for as many cars as he buys."},
+    {q:"A water tank holds 9 litres. It is 2/3 full. How many more millilitres are needed to fill it completely? Give your answer in ml.", a:"3000", why:"Change the litres to millilitres, find how much is already in, then find the gap up to full."}
+  ]}
+];
+
+/* the number of right answers so far decides the boss HP. It is split so the last correct answer brings HP to exactly 0,
+   and it only ever goes down (a miss does not change the count, so HP never rises). */
+function hpAfter(boss, correctCount){
+  if(!boss || !boss.questions || !boss.questions.length) return 0;
+  var n=boss.questions.length, k=Math.max(0, Math.min(n, correctCount|0));
+  return boss.hp - Math.round(boss.hp*k/n);
+}
+
+/* check a typed answer for question i of this boss. Returns {ok, pointer}: pointer is the question's "why" on a miss
+   (never the answer, never a number equal to it), null when right. */
+function check(boss, i, text){
+  var q=boss && boss.questions ? boss.questions[i] : null;
+  if(!q) return {ok:false, pointer:""};
+  var digits=String(text==null ? "" : text).replace(/[^0-9]/g, "");
+  var ok = digits!=="" && String(parseInt(digits, 10))===q.a;
+  return {ok:ok, pointer: ok ? null : q.why};
+}
+
+/* ---- the only new state: boss-defeated flags in store.bosses[player] (hero-core keeps this field; old saves load) ---- */
+function bag(store, player){
+  if(!store || typeof store!=="object") return {};
+  if(!store.bosses || typeof store.bosses!=="object") store.bosses={};
+  var n=C.who(player);
+  if(!store.bosses[n] || typeof store.bosses[n]!=="object") store.bosses[n]={};
+  return store.bosses[n];
+}
+function defeated(store, player){ // the flags for this player, as a plain {id:1} snapshot
+  var b=bag(store, player), out={};
+  for(var k in b) if(Object.prototype.hasOwnProperty.call(b, k) && b[k]) out[k]=1;
+  return out;
+}
+function isDefeated(store, player, id){ return !!bag(store, player)[id]; }
+function markDefeated(store, player, id){ // only adds a flag; never touches XP, level or gear
+  if(byId(id)) bag(store, player)[id]=1;
+  return store;
+}
+function byId(id){ for(var i=0;i<BOSSES.length;i++) if(BOSSES[i].id===id) return BOSSES[i]; return null; }
+
+/* the strike look for a correct answer, reusing the equipped weapon's rarity + the hero class (no weapon = Rare look).
+   Returns the CSS classes for the boss strike box: Legendary differs from Rare and Epic, and differs by class. */
+function strikeOf(h){
+  var s = (B && B.strikeOf) ? B.strikeOf(h) : {rarity:"rare", cls:"warrior"};
+  var rarity = (C.RARITY[s.rarity]) ? s.rarity : "rare";
+  var cls = (C.CLASSES[s.cls]) ? s.cls : "warrior";
+  return {rarity:rarity, cls:cls, klass:"bossstrike bossstrike-"+rarity+" bossstrike-"+cls};
+}
+
+/* inline SVG for the boss strike shape (no xmlns, no URL). Warrior = charge glow then a giant cross-slash; Mage =
+   gathering stars then a huge star burst; Ranger = a drawn-bow glow then a sky-wide arrow volley. A shared spark layer
+   and the per-class stage groups are revealed and timed by the CSS: small for Rare / Epic, a lot grander for Legendary. */
+function svg(cls){
+  var sparks='<g class="bosssparks"><circle cx="18" cy="60" r="3"/><circle cx="102" cy="58" r="3"/><circle cx="60" cy="16" r="3"/>'+
+    '<circle cx="60" cy="104" r="3"/><circle cx="34" cy="34" r="2.4"/><circle cx="86" cy="36" r="2.4"/><circle cx="34" cy="86" r="2.4"/><circle cx="86" cy="86" r="2.4"/></g>';
+  if(cls==="mage") return '<svg class="bosssvg" viewBox="0 0 120 120" aria-hidden="true">'+sparks+
+    '<g class="bossgather"><circle cx="18" cy="18" r="4"/><circle cx="102" cy="22" r="4"/><circle cx="22" cy="102" r="4"/><circle cx="102" cy="102" r="4"/></g>'+
+    '<g class="bossstar"><polygon class="bossstarshape" points="60,8 71,46 110,46 79,70 90,110 60,85 30,110 41,70 10,46 49,46"/>'+
+    '<g class="bossrays"><line x1="60" y1="0" x2="60" y2="22"/><line x1="60" y1="98" x2="60" y2="120"/><line x1="0" y1="60" x2="22" y2="60"/><line x1="98" y1="60" x2="120" y2="60"/></g></g></svg>';
+  if(cls==="ranger") return '<svg class="bosssvg" viewBox="0 0 120 120" aria-hidden="true">'+sparks+
+    '<path class="bossbow" d="M34 12 A 64 64 0 0 1 34 108"/>'+
+    '<g class="bossvolley"><g class="ba ba1"><line x1="8" y1="30" x2="92" y2="30"/><polygon points="92,23 112,30 92,37"/></g>'+
+    '<g class="ba ba2"><line x1="8" y1="50" x2="92" y2="50"/><polygon points="92,43 112,50 92,57"/></g>'+
+    '<g class="ba ba3"><line x1="8" y1="70" x2="92" y2="70"/><polygon points="92,63 112,70 92,77"/></g>'+
+    '<g class="ba ba4"><line x1="8" y1="90" x2="92" y2="90"/><polygon points="92,83 112,90 92,97"/></g></g></svg>';
+  return '<svg class="bosssvg" viewBox="0 0 120 120" aria-hidden="true">'+sparks+
+    '<circle class="bosscharge" cx="60" cy="60" r="36"/>'+
+    '<g class="bossslash"><path class="bl1" d="M14 104 L106 20"/><path class="bl2" d="M106 104 L14 20"/><path class="bl3" d="M24 110 L110 32"/></g></svg>';
+}
+
+return {BOSSES:BOSSES, hpAfter:hpAfter, check:check, defeated:defeated, isDefeated:isDefeated, markDefeated:markDefeated, byId:byId, strikeOf:strikeOf, svg:svg};
+});
+
 /* Crystal Quest Hero: the DOM layer (window.MathHeroUI). Silent: no spoken lines, no audio. Local only.
    - the Hero screen: portrait, class and Male/Female pickers, stats, the 4 equipped slots, the Bag with compare arrows
    - the Victory card after a finished round: XP bar (LEVEL UP), the chest item with stats and compare, Equip now / Keep in bag
@@ -1373,6 +1613,9 @@ function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
     if(window.MathHeroBattle && MathHeroBattle.draw){ var qb=btn("Quick battle", "heroQuickBattle", "herobtn herobattlebtn");
       qb.onclick=function(){ d.close(true); battle({store:o.store, player:o.player, base:base, onClose:function(){ heroScreen(o); }}); };
       foot.appendChild(qb); }
+    if(window.MathHeroBoss && MathHeroBoss.BOSSES){ var bc=btn("Boss challenge", "heroBossChallenge", "herobtn herobossbtn");
+      bc.onclick=function(){ d.close(true); bossPicker({store:o.store, save:o.save, player:o.player, base:base, onClose:function(){ heroScreen(o); }}); };
+      foot.appendChild(bc); }
     var br=btn("Bring Hero to Crystal Quest", "heroBringBtn", "herobtn herobring"); br.onclick=function(){ d.close(true); bring({store:o.store, player:o.player, base:base, onClose:o.onClose}); };
     foot.appendChild(br); card.appendChild(foot); d.refocus();
   }
@@ -1484,7 +1727,93 @@ function battle(o){ // o = {store, player, base, onClose}
   render(); d.show(); return true;
 }
 
-return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, battle:battle, portrait:portrait, itemTile:itemTile, xpBar:xpBar,
+/* ---------- Big boss challenge: a longer, optional, harder fight against one of 6 bosses ----------
+   Opened from the Hero screen. The picker shows 6 bosses in a rising ladder (all open to pick); the fight shows the boss
+   with an HP bar, the hero portrait, and a harder multi-step question with the steady hint "Draw the bars first." A right
+   answer plays the strike and drains the boss HP (the last right answer brings it to 0); a wrong answer says "Not yet."
+   plus a pointer, plays a gentle boss move, and lets her retry the same question — nothing is ever lost and the answer is
+   never shown. When HP reaches 0 the boss-defeated flag is saved and a victory screen appears. She can leave any time. */
+function stars(n){ var s=""; for(var i=0;i<6;i++) s+= i<n ? "★" : "☆"; return s; }
+function bossPicker(o){ // o = {store, save, player, base, onClose}
+  var B=window.MathHeroBoss; if(!B || !B.BOSSES) return false;
+  var base=o.base, d=dialog("heroBossPicker", "Boss challenge", o.onClose), card=d.card;
+  var head=el("div", null, "herohead"); head.appendChild(el("h2", "Boss challenge", "herotitle"));
+  var x=btn("Close", "heroBossPickerClose", "herobtn heroquiet"); x.onclick=function(){ d.close(); }; head.appendChild(x); card.appendChild(head);
+  card.appendChild(el("p", "Pick a boss. They get harder down the ladder, but you may try any one. Draw your bar models on paper. You can leave a fight any time.", "herohelp"));
+  var flags=B.defeated(o.store, o.player), grid=el("div", null, "bosspicker"); grid.id="heroBossList";
+  B.BOSSES.forEach(function(bd){
+    var b=btn("", "heroBoss-"+bd.id, "bosscard"); b.setAttribute("data-boss", bd.id); b.setAttribute("data-stars", String(bd.stars));
+    var fig=el("span", null, "bosscardart"); fig.appendChild(img(base + "boss-" + bd.id + ".webp")); b.appendChild(fig);
+    b.appendChild(el("span", bd.name, "bossname"));
+    var st=el("span", stars(bd.stars), "bossstars"); st.setAttribute("aria-hidden", "true"); b.appendChild(st);
+    if(flags[bd.id]) b.appendChild(el("span", "Defeated", "bossdefeated"));
+    b.setAttribute("aria-label", bd.name+", difficulty "+bd.stars+" of 6"+(flags[bd.id] ? ", defeated" : ""));
+    b.onclick=function(){ d.close(true); boss({store:o.store, save:o.save, player:o.player, base:base, boss:bd, onClose:function(){ bossPicker(o); }}); };
+    grid.appendChild(b);
+  });
+  card.appendChild(grid); d.show(); return d;
+}
+function boss(o){ // o = {store, save, player, base, boss, onClose}
+  var B=window.MathHeroBoss; if(!B || !o.boss) return false;
+  var base=o.base, bd=o.boss, d=dialog("heroBoss", "Boss challenge: "+bd.name, o.onClose), card=d.card;
+  var h=C.heroOf(o.store, o.player), qs=bd.questions, i=0, right=0, won=false;
+  card.classList.add("herobattle", "heroboss");
+  function victory(){
+    card.innerHTML="";
+    var head=el("div", null, "herohead"); head.appendChild(el("h2", "Boss defeated!", "herotitle bosswintitle")); card.appendChild(head);
+    var stage=el("div", null, "bossstage bosswin");
+    var bf=el("div", null, "bossfig"); bf.appendChild(img(base + "boss-" + bd.id + ".webp", "bossart")); stage.appendChild(bf);
+    var hf=el("div", null, "herofig bosshero"); hf.appendChild(portrait(h, base, "heroBossHero")); stage.appendChild(hf);
+    card.appendChild(stage);
+    card.appendChild(el("p", bd.name+" is beaten. Every step you worked out on paper brought the boss down. You can fight any boss again whenever you like.", "qbendmsg")).id="heroBossWinMsg";
+    var foot=el("div", null, "herofoot"), done=btn("Back to the bosses", "heroBossWinDone", "herobtn herogo"); done.onclick=function(){ d.close(); }; foot.appendChild(done); card.appendChild(foot); d.refocus();
+  }
+  function render(){
+    card.innerHTML="";
+    var head=el("div", null, "herohead"); head.appendChild(el("h2", bd.name, "herotitle"));
+    var lv=btn("Leave", "heroBossLeave", "herobtn heroquiet"); lv.onclick=function(){ d.close(); }; head.appendChild(lv); card.appendChild(head);
+    card.appendChild(el("p", "Question "+(i+1)+" of "+qs.length+". Answer to strike. You never lose anything here, and you can leave any time.", "herohelp")).id="heroBossProg";
+    var stage=el("div", null, "bossstage");
+    var bf=el("div", null, "bossfig"); bf.id="heroBossFig"; bf.appendChild(img(base + "boss-" + bd.id + ".webp", "bossart")); stage.appendChild(bf);
+    var bar=el("div", null, "bosshp"); bar.id="heroBossHp"; bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-valuemin", "0");
+    bar.setAttribute("aria-valuemax", String(bd.hp)); bar.setAttribute("aria-valuenow", String(B.hpAfter(bd, right))); bar.setAttribute("aria-label", bd.name+" health");
+    var barIn=el("div", null, "bosshpbar"), fill=el("i"); fill.style.width=pct(B.hpAfter(bd, right), bd.hp)+"%"; barIn.appendChild(fill); bar.appendChild(barIn);
+    var hpWrap=el("div", null, "bosshpwrap"); hpWrap.appendChild(bar); stage.appendChild(hpWrap);
+    var hf=el("div", null, "herofig bosshero"), strikeBox=el("div", null, "bossstrikebox"); strikeBox.id="heroBossStrike";
+    hf.appendChild(portrait(h, base, "heroBossHero")); hf.appendChild(strikeBox); stage.appendChild(hf);
+    card.appendChild(stage);
+    card.appendChild(el("p", "Draw the bars first.", "bosshint")).id="heroBossHint";
+    card.appendChild(el("p", qs[i].q, "qbq")).id="heroBossQ";
+    var ans=el("div", null, "qbans"), fb=el("p", "", "qbfb"); fb.id="heroBossFb"; fb.setAttribute("aria-live", "polite");
+    var next=btn(right+1>=qs.length ? "See your win" : "Next", "heroBossNext", "herobtn herogo"); next.style.display="none";
+    next.onclick=function(){ if(won){ victory(); } else { i++; render(); } };
+    function strike(){
+      var s=B.strikeOf(h); strikeBox.className="bossstrikebox "+s.klass; strikeBox.innerHTML=B.svg(s.cls); // the equipped gear's strike
+      bf.classList.remove("bosshit"); void bf.offsetWidth; bf.classList.add("bosshit"); // boss hit-reel: recoil + flash
+      right++; fill.style.width=pct(B.hpAfter(bd, right), bd.hp)+"%"; bar.setAttribute("aria-valuenow", String(B.hpAfter(bd, right))); // HP drains, never rises
+      if(s.rarity==="legendary"){ // Legendary: screen shake of the dialog + a full-screen gold flash overlay
+        card.classList.add("bossshake"); var flash=el("div", null, "bossflash"); if(d.ov) d.ov.appendChild(flash);
+        setTimeout(function(){ card.classList.remove("bossshake"); if(flash.parentNode) flash.parentNode.removeChild(flash); }, 1500); }
+      if(right>=qs.length){ won=true; B.markDefeated(o.store, o.player, bd.id); if(o.save) o.save(o.store); } // save the defeated flag at 0 HP
+    }
+    function correct(){
+      strike(); fb.textContent="Yes! A clean hit."; fb.className="qbfb qbfb-ok";
+      Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; });
+      next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} // Next is ready at once: the strike never blocks it
+    }
+    function miss(ptr){ fb.textContent="Not yet. "+ptr; fb.className="qbfb qbfb-no";
+      bf.classList.remove("bossmiss"); void bf.offsetWidth; bf.classList.add("bossmiss"); } // a gentle boss move; nothing is taken away and HP stays
+    var inp=el("input", null, "qbinput"); inp.type="text"; inp.setAttribute("inputmode", "numeric"); inp.setAttribute("aria-label", "Your answer"); inp.id="heroBossInput";
+    var chk=btn("Check", "heroBossCheck", "herobtn herogo");
+    chk.onclick=function(){ var r=B.check(bd, i, inp.value); if(r.ok) correct(); else { miss(r.pointer); try{ inp.focus(); inp.select(); }catch(e){} } };
+    inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); chk.click(); } });
+    ans.appendChild(inp); ans.appendChild(chk); card.appendChild(ans); card.appendChild(fb);
+    var foot=el("div", null, "herofoot"); foot.appendChild(next); card.appendChild(foot); d.refocus();
+  }
+  render(); d.show(); return true;
+}
+
+return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, battle:battle, bossPicker:bossPicker, boss:boss, portrait:portrait, itemTile:itemTile, xpBar:xpBar,
   isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(true); }};
 })();
 
