@@ -622,13 +622,13 @@ return {gameId:GAME_ID, key:KEY,
 .heroboss .qbq{margin:4px 0 12px}
 .bosswintitle{color:#7a4c00}
 .bosswin{margin-bottom:6px}
-/* the boss hit-reel (recoil + flash), a gentle boss move on a miss, the Legendary screen shake and full-screen gold flash */
+/* the boss hit-reel (recoil + flash), a gentle boss move on a miss, the Legendary dialog shake and the soft gold flash confined to the boss figure */
 .bosshit{animation:bosshit .45s ease-out}
 @keyframes bosshit{0%{transform:none;filter:none}20%{transform:translateX(10px) scale(.96);filter:brightness(2) saturate(.4)}60%{transform:translateX(-6px)}100%{transform:none;filter:none}}
 .bossmiss{animation:bossmiss .5s ease-in-out}
 @keyframes bossmiss{0%,100%{transform:none}25%{transform:translateX(-8px) rotate(-2deg)}50%{transform:translateX(8px) rotate(2deg)}75%{transform:translateX(-4px)}}
-.bossflash{position:fixed;inset:0;z-index:9500;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff6d5,#ffcf5e 40%,rgba(255,174,46,0) 75%);opacity:0;animation:bossflash 1.3s ease-out}
-@keyframes bossflash{0%{opacity:0}12%{opacity:.92}40%{opacity:.5}100%{opacity:0}}
+.bossflash{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#ffe08a,#f2b24a 48%,rgba(242,178,74,0) 80%);opacity:0;animation:bossflash 1.3s ease-out}
+@keyframes bossflash{0%{opacity:0}18%{opacity:.42}55%{opacity:.22}100%{opacity:0}}
 .bossshake{animation:bossshake .6s ease-in-out}
 @keyframes bossshake{0%,100%{transform:none}10%{transform:translate(-8px,4px) rotate(-.6deg)}30%{transform:translate(7px,-5px) rotate(.6deg)}50%{transform:translate(-6px,3px)}70%{transform:translate(5px,-3px) rotate(.4deg)}90%{transform:translate(-3px,2px)}}
 /* the boss strike: shape by class (cross-slash / star burst / arrow volley), size + colour + glow by rarity; Legendary a lot grander and multi-stage */
@@ -1749,13 +1749,14 @@ function boss(o){ // o = {store, save, player, base, boss, onClose}
     var lv=btn("Leave", "heroBossLeave", "herobtn heroquiet"); lv.onclick=function(){ d.close(); }; head.appendChild(lv); card.appendChild(head);
     card.appendChild(el("p", "Question "+(i+1)+" of "+qs.length+". Answer to strike. You never lose anything here, and you can leave any time.", "herohelp")).id="heroBossProg";
     var stage=el("div", null, "bossstage");
-    var bf=el("div", null, "bossfig"); bf.id="heroBossFig"; bf.appendChild(img(base + "boss-" + bd.id + ".webp", "bossart")); stage.appendChild(bf);
+    var bf=el("div", null, "bossfig"); bf.id="heroBossFig"; bf.appendChild(img(base + "boss-" + bd.id + ".webp", "bossart"));
+    var strikeBox=el("div", null, "bossstrikebox"); strikeBox.id="heroBossStrike"; bf.appendChild(strikeBox); stage.appendChild(bf); // the strike + gold flash play over the boss, clipped to this figure
     var bar=el("div", null, "bosshp"); bar.id="heroBossHp"; bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", String(bd.hp)); bar.setAttribute("aria-valuenow", String(B.hpAfter(bd, right))); bar.setAttribute("aria-label", bd.name+" health");
     var barIn=el("div", null, "bosshpbar"), fill=el("i"); fill.style.width=pct(B.hpAfter(bd, right), bd.hp)+"%"; barIn.appendChild(fill); bar.appendChild(barIn);
     var hpWrap=el("div", null, "bosshpwrap"); hpWrap.appendChild(bar); stage.appendChild(hpWrap);
-    var hf=el("div", null, "herofig bosshero"), strikeBox=el("div", null, "bossstrikebox"); strikeBox.id="heroBossStrike";
-    hf.appendChild(portrait(h, base, "heroBossHero")); hf.appendChild(strikeBox); stage.appendChild(hf);
+    var hf=el("div", null, "herofig bosshero");
+    hf.appendChild(portrait(h, base, "heroBossHero")); stage.appendChild(hf);
     card.appendChild(stage);
     card.appendChild(el("p", "Draw the bars first.", "bosshint")).id="heroBossHint";
     card.appendChild(el("p", qs[i].q, "qbq")).id="heroBossQ";
@@ -1763,11 +1764,11 @@ function boss(o){ // o = {store, save, player, base, boss, onClose}
     var next=btn(right+1>=qs.length ? "See your win" : "Next", "heroBossNext", "herobtn herogo"); next.style.display="none";
     next.onclick=function(){ if(won){ victory(); } else { i++; render(); } };
     function strike(){
-      var s=B.strikeOf(h); strikeBox.className="bossstrikebox "+s.klass; strikeBox.innerHTML=B.svg(s.cls); // the equipped gear's strike
+      var s=B.strikeOf(h); strikeBox.className="bossstrikebox "+s.klass; strikeBox.innerHTML=B.svg(s.cls); // the equipped gear's strike, over the boss
       bf.classList.remove("bosshit"); void bf.offsetWidth; bf.classList.add("bosshit"); // boss hit-reel: recoil + flash
       right++; fill.style.width=pct(B.hpAfter(bd, right), bd.hp)+"%"; bar.setAttribute("aria-valuenow", String(B.hpAfter(bd, right))); // HP drains, never rises
-      if(s.rarity==="legendary"){ // Legendary: screen shake of the dialog + a full-screen gold flash overlay
-        card.classList.add("bossshake"); var flash=el("div", null, "bossflash"); if(d.ov) d.ov.appendChild(flash);
+      if(s.rarity==="legendary"){ // Legendary: a dialog shake + a soft gold flash confined to the boss figure (never the screen or the card)
+        card.classList.add("bossshake"); var flash=el("div", null, "bossflash"); bf.insertBefore(flash, strikeBox); // clipped to the boss area by .bossfig overflow; sits under the strike
         setTimeout(function(){ card.classList.remove("bossshake"); if(flash.parentNode) flash.parentNode.removeChild(flash); }, 1500); }
       if(right>=qs.length){ won=true; B.markDefeated(o.store, o.player, bd.id); if(o.save) o.save(o.store); } // save the defeated flag at 0 HP
     }
