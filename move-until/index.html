@@ -34,6 +34,7 @@
   .progress{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
   .progress span{width:26px;height:26px;border-radius:50%;background:#ece7f8;display:flex;align-items:center;justify-content:center;font-size:16px}
   .progress span.done{background:#ffd84d}
+  .progress span.skip{background:#ece7f8;color:#6b6f86}
   .progress span.cur{outline:3px solid var(--a)}
   .story{font-size:22px;margin:0 0 6px}
   .question{font-size:22px;font-weight:700;margin:6px 0 0;color:#4b3fc4}
@@ -116,6 +117,14 @@
   .seg.diffbox{top:2px;height:68px;background:rgba(255,216,77,.30);border:3px dashed #d99a00;border-radius:10px;z-index:3;pointer-events:none}
   .question.hl{background:#fff3c4;border-radius:10px;box-shadow:0 0 0 4px #ffd84d;padding:0 6px}
   @keyframes glow{50%{box-shadow:0 0 0 6px #ffd84d,0 0 22px 8px rgba(255,190,0,.9)}}
+  /* Smarter "Not yet" (brief 13): a wrong-answer highlight is a calm static glow, never pulsing */
+  .bars.nywrong .seg.hl{animation:none}
+  .nyctl{font-size:17px;flex:0 1 auto}
+  .replay{width:100%;background:#f4f1ff;border:2px solid #d9d2ff;border-radius:14px;padding:8px 12px;text-align:center}
+  .rpcap{font-size:17px;font-weight:700;color:#4b3fc4;margin-bottom:6px}
+  .rpnav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .rpstep{font-size:16px;font-weight:700;color:#6b6f86;min-width:84px}
+  .rphide{margin-top:8px;font-size:15px;min-height:44px}
   .sheet{background:#fffdf5;border:2px solid #efe6c8;border-left:6px solid #f2a7a7;border-radius:12px;padding:4px 10px;margin:4px 0 8px}
   .wline{display:flex;align-items:flex-start;gap:10px;padding:5px 4px;border-bottom:1px dashed #e8dfc4;width:100%;text-align:left;background:none;border-radius:8px}
   .wline:last-child{border-bottom:none}
@@ -142,7 +151,7 @@
   .tick .box{font-size:22px}
   .big[disabled]{opacity:.45}
   .wlist{margin:4px 0 8px;padding-left:22px;font-size:18px}
-  @media (prefers-reduced-motion:reduce){ .bigstar,.lab.flash,.seg.hl{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .bigstar,.lab.flash,.seg.hl{animation:none} .bars.replaymode .seg{transition:none} }
   @media (max-width:600px){ .rowname{width:80px;flex-basis:80px;font-size:18px} header h1{font-size:20px} }
   /* iPad landscape (1024px): keep the header on one row */
   @media (min-width:900px) and (max-width:1180px){
@@ -3762,7 +3771,7 @@ var P, cur;
 function startProblem(quiet){
   if(S.idx>=ROUND_SIZE){ renderSummary(); return; }
   P=S.problems[S.idx];
-  cur={phase:"predict", guessType:guessTypeFor(S.idx), prediction:null, moved:0, animating:false, typed:"", hints:0, tries:0, solved:false, hl:[], work:null, plan:null, fb:null};
+  cur={phase:"predict", guessType:guessTypeFor(S.idx), prediction:null, moved:0, animating:false, typed:"", hints:0, tries:0, solved:false, hl:[], work:null, plan:null, fb:null, wrongHL:false, replay:null};
   renderAll();
   if(!quiet) tell(introLines());
 }
@@ -3798,7 +3807,7 @@ function renderHeader(){
   $("stars").textContent="★ "+S.totalStars;
   $("smallToggle").setAttribute("aria-pressed", S.small?"true":"false");
   $("smallToggle").style.display = isLesson() ? "none" : "";
-  var h=""; for(var i=0;i<ROUND_SIZE;i++){ var cls=i<S.idx?"done":(i===S.idx?"cur":""); h+='<span class="'+cls+'">'+(i<S.idx?"★":(i+1))+'</span>'; }
+  var h=""; for(var i=0;i<ROUND_SIZE;i++){ var r=S.results[i], sk=i<S.idx&&r&&r.skipped; var cls=i<S.idx?(sk?"skip":"done"):(i===S.idx?"cur":""); h+='<span class="'+cls+'">'+(i<S.idx?(sk?"·":"★"):(i+1))+'</span>'; }
   $("progress").innerHTML=h;
 }
 function renderStory(){
@@ -3813,6 +3822,7 @@ function afterShown(){ return cur.phase!=="predict"; }
 function moveDone(){ return cur.moved===P.M && !cur.animating && cur.phase!=="predict" && cur.phase!=="move"; }
 /* bars: drawn from the concrete numbers. After = Before with `moved` taken from G and given to R. */
 function renderBars(){
+  var barsEl=$("bars"); if(barsEl){ barsEl.classList.toggle("nywrong", !!(cur && cur.wrongHL && !cur.replay)); barsEl.classList.toggle("replaymode", !!(cur && cur.replay)); }
   var tG0=$("tG0"), W=tG0.clientWidth||500, maxV=Math.max(P.Gb,P.Rb,P.Ra);
   var sc=(W-118)/maxV, x=function(v){return v*sc;}, m=cur.moved;
   var blk=P.small?' blocks':'', st=function(l,w){ return ' style="'+(P.small?'--u:'+sc+'px;':'')+'left:'+x(l)+'px;width:'+x(w)+'px"'; };
@@ -3862,12 +3872,54 @@ function finalCaption(){
   return "After the move, "+esc(n.r)+" is <b>2 units</b> and "+esc(n.g)+" is <b>1 unit</b>: 3 equal units. The total is <b>still "+P.T+"</b>.";
 }
 function renderBarBtns(){
+  if(cur.phase==="answer" && cur.replay){ $("barbtns").innerHTML=replayHTML(); bindReplay(); return; } // brief 13: step replay takes over the controls
   var h="";
   if(cur.phase==="move" && !cur.animating) h+='<button class="big orange" id="moveBtn">Move them ▶</button>';
   if(cur.phase!=="predict" && cur.phase!=="move" && !cur.animating) h+='<button class="ghost" id="replayBtn">↺ Replay the move</button>';
+  if(cur.phase==="answer" && !cur.animating){ // brief 13: 2nd miss offers the step replay, 3rd miss the skip valve
+    if(cur.tries>=2) h+='<button class="ghost nyctl" id="showStepsBtn">🪜 Show the bars step by step</button>';
+    if(cur.tries>=3) h+='<button class="ghost nyctl" id="tryAnotherBtn">Try another question ➡️</button>';
+  }
   $("barbtns").innerHTML=h;
   if($("moveBtn")) $("moveBtn").onclick=function(){runMove(false);};
   if($("replayBtn")) $("replayBtn").onclick=function(){runMove(true);};
+  if($("showStepsBtn")) $("showStepsBtn").onclick=openReplay;
+  if($("tryAnotherBtn")) $("tryAnotherBtn").onclick=skipProblem;
+}
+/* ---------- Smarter "Not yet" (brief 13): wrong-answer highlight, step replay, "Try another question" (silent) ---------- */
+function wrongHL(p,v){
+  var gap=Math.abs(p.Gb-p.Rb);
+  if(p.kind==="equal" && v===gap) return ["move"];                              // gave the whole gap: only the move piece crosses
+  if(p.kind==="equal" && v===p.E) return ["units1","move"];                     // gave "each after"; asks how many move
+  if(p.kind==="twice" && v===p.u) return ["unitG"];                            // gave 1 unit, what g keeps
+  if(p.kind==="twice" && v===2*p.u) return ["units1","move"];                   // gave r's number after the move
+  if(p.kind==="twice" && p.T%2===0 && v===p.Gb-p.T/2) return ["units1"];        // that would make them equal
+  if(v===p.T) return ["total0","total1"];                                      // gave the total (it does not change)
+  return ["units1","total1"];                                                  // fallback: the hint-2 highlight
+}
+function replayFrames(){ return [0, P.M]; } // Before (nothing moved yet) -> After (fully moved)
+function replayHTML(){
+  var frames=cur.replay.frames, total=frames.length, step=cur.replay.step+1, last=step>=total;
+  return '<div class="replay" id="replayBox"><div class="rpcap">'+(last?'Now draw the bars on your paper.':'Draw this step on your paper.')+'</div>'+
+    '<div class="rpnav"><button class="ghost" id="rpBack"'+(step<=1?' disabled':'')+'>◀ Back</button>'+
+    '<span class="rpstep">Step '+step+' of '+total+'</span>'+
+    '<button class="ghost" id="rpNext"'+(last?' disabled':'')+'>Next step ▶</button></div>'+
+    '<button class="ghost rphide" id="rpHide">Hide the steps</button></div>';
+}
+function replayShow(){ cur.moved=cur.replay.frames[cur.replay.step]; renderBars(); renderBarBtns(); } // structure only: solved stays false, so labels stay "?"
+function bindReplay(){
+  if($("rpBack")) $("rpBack").onclick=function(){ if(cur.replay && cur.replay.step>0){ cur.replay.step--; replayShow(); } };
+  if($("rpNext")) $("rpNext").onclick=function(){ if(cur.replay && cur.replay.step<cur.replay.frames.length-1){ cur.replay.step++; replayShow(); } };
+  if($("rpHide")) $("rpHide").onclick=function(){ cur.replay=null; cur.moved=P.M; cur.hl=[]; cur.wrongHL=false; renderBars(); renderBarBtns(); setCaption(finalCaption()); };
+}
+function openReplay(){ if(cur.animating) return; cur.replay={step:0, frames:replayFrames()}; cur.hl=[]; cur.wrongHL=false; setCaption("Build the bars, one step at a time."); replayShow(); }
+function skipProblem(){ // move on with no answer shown, no star, recorded as not solved; never a loop
+  Voice.stop();
+  if(isReview()){ var nxt=MathReview.finishItem(false), next=nxt.plan && nxt.plan.items[nxt.plan.idx];
+    if(!nxt.done && next && next.game===slug()){ S=loadReview(next); startProblem(); return; }
+    location.href=nxt.redirect; return; }
+  S.results[S.idx]={skipped:true, prediction:cur.prediction, predictionRight:cur.prediction===guessRight(), tries:cur.tries, hints:cur.hints};
+  S.idx++; S.everPlayed=true; save(); MathHistory.item(false, S.idx>=ROUND_SIZE); startProblem();
 }
 /* ---------- animation ---------- */
 var SPEED=1;
@@ -3959,18 +4011,22 @@ function notYet(m){ return /^Not yet\b/.test(m) ? m : "Not yet. "+m; }
 function notYetSay(m){ return ["Not yet.", String(m).replace(/^Not yet\.\s*/,"")]; }
 function check(){
   if(cur.typed===""){ feedback("try","Type how many move on the number pad."); tell("Type how many move on the number pad."); return; }
+  if(cur.replay){ cur.replay=null; cur.moved=P.M; } // a real answer closes the step replay and restores the After bars
   var v=parseInt(cur.typed,10);
   if(v===P.M){
     cur.solved=true; S.results[S.idx]={prediction:cur.prediction, predictionRight:cur.prediction===guessRight(), tries:cur.tries+1, hints:cur.hints};
     startWorking(); renderAll(); tell(praiseLine(), workingEntryLines().join(" ")); return;
   }
-  cur.tries++; MathHistory.miss("answer"); var msg=wrongMsg(P,v); msg=notYet(msg); feedback("try",msg); tell.apply(null, notYetSay(msg));
+  cur.tries++; MathHistory.miss("answer"); var msg=wrongMsg(P,v); msg=notYet(msg);
+  cur.hl=wrongHL(P,v); cur.wrongHL=true; cur.replay=null; renderBars(); renderBarBtns(); // highlight the slip from miss 1; keep what she typed
+  feedback("try",msg); tell.apply(null, notYetSay(msg));
   if(isReview() && window.MathReview) MathReview.bindLessonLink(MODE_KEY);
 }
 /* ---------- working step UI (same pattern as Game 1) ---------- */
 var FAST_FROM=3;
 function isMemoryProblem(){ return S.idx===2; } // problem 3 of 5
 function startWorking(){
+  cur.wrongHL=false; cur.replay=null; // clear the wrong-answer highlight / step replay once she gets it right
   cur.plan=workingPlan(P);
   var memory=isMemoryProblem(), offer=!memory && S.idx>=FAST_FROM;
   if(memory||offer) MathHistory.paperOffer();
@@ -4042,9 +4098,12 @@ function bindPanel(){
   el.querySelectorAll("[data-pred]").forEach(function(b){ b.onclick=function(){ cur.prediction=b.getAttribute("data-pred"); cur.phase="move"; renderAll();
     tell("Okay. Let's find out. Tap the orange Move button and watch the total."); }; });
   el.querySelectorAll("[data-k]").forEach(function(b){ b.onclick=function(){ var k=b.getAttribute("data-k");
+    if(cur.wrongHL && !cur.replay){ cur.wrongHL=false; cur.hl=[]; renderBars(); } // a new attempt clears the wrong-answer highlight
     if(k==="del") cur.typed=cur.typed.slice(0,-1); else if(k==="clr") cur.typed=""; else if(cur.typed.length<5) cur.typed=(cur.typed==="0"?"":cur.typed)+k;
     $("ansbox").innerHTML=cur.typed||"&nbsp;"; }; });
-  if($("hintBtn")) $("hintBtn").onclick=function(){ if(cur.hints<3) MathHistory.hint(); cur.hints=Math.min(3,cur.hints+1); if(cur.hints>=2) cur.hl=["units1","total1"]; renderBars(); renderPanel(); tell("Here's a hint. "+hintList()[cur.hints-1].replace(/___/g,"blank")); };
+  if($("hintBtn")) $("hintBtn").onclick=function(){ if(cur.hints<3) MathHistory.hint(); cur.hints=Math.min(3,cur.hints+1);
+    if(cur.hints>=2) cur.hl=["units1","total1"]; else if(cur.wrongHL) cur.hl=[]; cur.wrongHL=false; cur.replay=null; cur.moved=P.M; // a hint clears the wrong-answer highlight / step replay
+    renderBars(); renderBarBtns(); renderPanel(); tell("Here's a hint. "+hintList()[cur.hints-1].replace(/___/g,"blank")); };
   if($("checkBtn")) $("checkBtn").onclick=check;
   if($("revLesson")) $("revLesson").onclick=function(e){ e.preventDefault(); try{ localStorage.setItem(MODE_KEY,"lesson"); }catch(err){} location.href="./"; };
   bindWorking(el);
@@ -4066,7 +4125,8 @@ function completeProblem(){
 }
 function renderSummary(){
   renderHeader(); var res=S.results.filter(Boolean), pr=res.filter(function(r){return r.predictionRight;}).length;
-  $("story").textContent="Round "+S.round+" finished! You got all "+ROUND_SIZE+" stars this round."; $("question").textContent=""; $("steps").innerHTML="";
+  var skipped=res.filter(function(r){return r.skipped;}).length, got=ROUND_SIZE-skipped; // "Try another question" problems earned no star
+  $("story").textContent= skipped ? ("Round "+S.round+" finished! You earned "+got+" "+(got===1?"star":"stars")+" this round.") : ("Round "+S.round+" finished! You got all "+ROUND_SIZE+" stars this round."); $("question").textContent=""; $("steps").innerHTML="";
   setCaption("Your guesses were right "+pr+" out of "+res.length+" times. Remember: moving inside the group never changes the total!");
   ["tG0","tR0","tG1","tR1"].forEach(function(id){ $(id).innerHTML=""; }); ["nameG0","nameR0","nameG1","nameR1"].forEach(function(id){ $(id).textContent=""; });
   ["brace0","bracelab0","brace1","bracelab1"].forEach(function(id){ $(id).style.display="none"; });

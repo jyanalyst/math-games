@@ -34,6 +34,7 @@
   .progress{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
   .progress span{width:26px;height:26px;border-radius:50%;background:#ece7f8;display:flex;align-items:center;justify-content:center;font-size:16px}
   .progress span.done{background:#ffd84d}
+  .progress span.skip{background:#ece7f8;color:var(--soft)}
   .progress span.cur{outline:3px solid var(--a)}
   .story{font-size:22px;margin:0 0 6px}
   .question{font-size:22px;font-weight:700;margin:6px 0 0;color:#4b3fc4}
@@ -116,6 +117,8 @@
   .seg.diffbox{top:2px;height:68px;background:rgba(255,216,77,.30);border:3px dashed #d99a00;border-radius:10px;z-index:3;pointer-events:none}
   .question.hl{background:#fff3c4;border-radius:10px;box-shadow:0 0 0 4px #ffd84d;padding:0 6px}
   @keyframes glow{50%{box-shadow:0 0 0 6px #ffd84d,0 0 22px 8px rgba(255,190,0,.9)}}
+  /* Smarter "Not yet" (brief 13): a wrong-answer highlight is a calm static glow, never pulsing (hint/working glow is unchanged) */
+  .bars.nywrong .seg.hl{animation:none}
   .sheet{background:#fffdf5;border:2px solid #efe6c8;border-left:6px solid #f2a7a7;border-radius:12px;padding:4px 10px;margin:4px 0 8px}
   .wline{display:flex;align-items:flex-start;gap:10px;padding:5px 4px;border-bottom:1px dashed #e8dfc4;width:100%;text-align:left;background:none;border-radius:8px}
   .wline:last-child{border-bottom:none}
@@ -142,7 +145,7 @@
   .tick .box{font-size:22px}
   .big[disabled]{opacity:.45}
   .wlist{margin:4px 0 8px;padding-left:22px;font-size:18px}
-  @media (prefers-reduced-motion:reduce){ .bigstar,.lab.flash,.seg.hl{animation:none} }
+  @media (prefers-reduced-motion:reduce){ .bigstar,.lab.flash,.seg.hl,.seg.fresh{animation:none} .bars.replaymode .seg{transition:none} }
   @media (max-width:600px){ .rowname{width:80px;flex-basis:80px;font-size:18px} header h1{font-size:20px} }
   /* iPad landscape (1024px): keep the header on one row */
   @media (min-width:900px) and (max-width:1180px){
@@ -186,6 +189,13 @@
   .emptyrow{color:var(--soft);font-size:16px;padding-top:18px}
   .counter{margin-top:4px}
   .seg.ghostu .inlab{color:#5a4fc0;text-shadow:none}
+  /* Smarter "Not yet" (brief 13): the "Show the bars step by step" / "Try another question" controls and the step replay, under the model (silent) */
+  .nyctl{font-size:17px;flex:0 1 auto}
+  .replay{width:100%;background:#f4f1ff;border:2px solid #d9d2ff;border-radius:14px;padding:8px 12px;text-align:center}
+  .rpcap{font-size:17px;font-weight:700;color:#4b3fc4;margin-bottom:6px}
+  .rpnav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .rpstep{font-size:16px;font-weight:700;color:var(--soft);min-width:84px}
+  .rphide{margin-top:8px;font-size:15px;min-height:44px}
   /* timeline (time game) */
   .tl{position:relative;height:210px;margin:4px 14px 0}
   .tl-line{position:absolute;left:0;right:0;top:112px;height:5px;background:#4b3fc4;border-radius:3px}
@@ -266,6 +276,8 @@
   /* Perpendicular and Parallel Lines: the highlighted lines, shape or tester glow like the bar model */
   .cklines{margin:8px 0 4px}
   .lines-svg .hl{filter:drop-shadow(0 0 3px #ffbe00) drop-shadow(0 0 6px rgba(255,190,0,.8))}
+  /* Smarter "Not yet" (brief 13): under reduced motion the step replay frames are static, including the grow-in of a newly drawn piece */
+  @media (prefers-reduced-motion:reduce){ .seg.fresh, .bars.replaymode .seg.fresh, .bars.replaymode .seg{animation:none;transition:none} }
 </style>
 </head>
 <body>
@@ -3901,7 +3913,7 @@ var P, cur;
 function startProblem(quiet){
   if(S.idx>=ROUND_SIZE){ renderSummary(); return; }
   P=S.problems[S.idx];
-  cur={phase:"predict", guess:G.guess(P,S.idx), prediction:null, b:0, count:0, bfb:null, typed:"", hints:0, tries:0, solved:false, hl:[], work:null, plan:null, fb:null, fresh:-1};
+  cur={phase:"predict", guess:G.guess(P,S.idx), prediction:null, b:0, count:0, bfb:null, typed:"", hints:0, tries:0, solved:false, hl:[], work:null, plan:null, fb:null, fresh:-1, wrongHL:false, replay:null};
   renderAll();
   if(!quiet) tell(introLines());
 }
@@ -3926,7 +3938,7 @@ function renderHeader(){
   $("stars").textContent="★ "+S.totalStars;
   $("smallToggle").setAttribute("aria-pressed", S.small?"true":"false");
   $("smallToggle").style.display = isLesson() ? "none" : "";
-  var h=""; for(var i=0;i<ROUND_SIZE;i++){ var cls=i<S.idx?"done":(i===S.idx?"cur":""); h+='<span class="'+cls+'">'+(i<S.idx?"★":(i+1))+'</span>'; }
+  var h=""; for(var i=0;i<ROUND_SIZE;i++){ var r=S.results[i], sk=i<S.idx&&r&&r.skipped; var cls=i<S.idx?(sk?"skip":"done"):(i===S.idx?"cur":""); h+='<span class="'+cls+'">'+(i<S.idx?(sk?"·":"★"):(i+1))+'</span>'; }
   $("progress").innerHTML=h;
 }
 var PHASES=[["predict","1 Guess"],["build","2 Draw"],["answer","3 Answer"],["working","4 Working"]];
@@ -3936,9 +3948,19 @@ function renderStory(){
   $("steps").innerHTML=PHASES.map(function(n,i){return '<span class="'+(i===ci?"on":(i<ci?"past":""))+'">'+n[1]+'</span>';}).join("");
 }
 function hlOn(k){ return !!(cur && cur.hl && cur.hl.indexOf(k)>=0); }
+/* Smarter "Not yet" (brief 13): a bar-model game opts in by defining wrongHL(p,v). The 6 inline-SVG games
+   (angles, area-perimeter, bar-graphs, fractions-compare, lines, time-line) do not define it, so their
+   wrong-answer behaviour, the step replay and the "Try another question" valve are all off for them. */
+function smartNY(){ return !!G.wrongHL; }
 /* generic bar model: G.model(P, view) -> {maxV, rows:[{name, cls, segs:[{v, at?, cls, label, hl, fresh}], unders:[{from,to,label,hl}], tail:{label,hl}}], braces:[{from,to,label,hl}]} */
-function view(){ return {b:cur.b, count:cur.count, solved:cur.solved, phase:cur.phase, building:cur.phase==="build", step:cur.b, fresh:cur.fresh}; }
+function view(){
+  // second-miss replay (brief 13): redraw the model being built, one build step at a time, with no answer shown.
+  // solved stays false so "?" labels stay "?"; count/fresh are neutral so nothing animates or counts up.
+  if(cur && cur.replay){ var rb=cur.replay.step; return {b:rb, count:0, solved:false, phase:"build", building:true, step:rb, fresh:-1, replay:true}; }
+  return {b:cur.b, count:cur.count, solved:cur.solved, phase:cur.phase, building:cur.phase==="build", step:cur.b, fresh:cur.fresh};
+}
 function renderBars(){
+  var barsEl=$("bars"); if(barsEl){ barsEl.classList.toggle("nywrong", !!(cur && cur.wrongHL && !cur.replay)); barsEl.classList.toggle("replaymode", !!(cur && cur.replay)); }
   if(G.render){ var bx=$("model"); bx.innerHTML=G.render(P, view(), {hlOn:hlOn, esc:esc, W:bx.clientWidth||560}); $("question").classList.toggle("hl", hlOn("question")); return; }
   var M=G.model(P, view()), box=$("model"), W=box.clientWidth||560, nameW=120;
   var hasBrace=(M.braces||[]).length>0, tailRoom=M.rows.some(function(r){return r.tail;})?62:0;
@@ -4001,6 +4023,50 @@ function bindCk(){ var c=cur && cur.ck, box=$("csslot")||$("barbtns"); if(!c || 
     c.tries++; c.typed=""; c.fb={cls:"try",msg:CK_SAY.no}; renderBarBtns(); tell(CK_SAY.no); };
   if($("csLater")) $("csLater").onclick=function(){ c.state="closed"; renderBarBtns(); tell(CK_SAY.later); };
   if($("csOpen")) $("csOpen").onclick=function(){ c.state="open"; renderBarBtns(); tell(CK_SAY.intro); };
+}
+
+/* ---------- Smarter "Not yet" (brief 13): wrong-answer highlight, step replay, "Try another question" ----------
+   All silent on-screen; no new spoken clips. Only active in the 7 bar-model games (those define G.wrongHL). */
+// the small controls under the model in the answer phase: a step replay (2nd miss) and a skip valve (3rd miss)
+function renderBelowModel(){
+  var el=$("barbtns"); if(!el) return;             // #barbtns holds only these controls (the Check step lives in #csslot)
+  if(!(smartNY() && cur && cur.phase==="answer")){ el.innerHTML=""; return; }
+  if(cur.replay){ el.innerHTML=replayHTML(); bindReplay(); return; }
+  var h="";
+  if(cur.tries>=2) h+='<button class="ghost nyctl" id="showStepsBtn">🪜 Show the bars step by step</button>';
+  if(cur.tries>=3) h+='<button class="ghost nyctl" id="tryAnotherBtn">Try another question ➡️</button>';
+  el.innerHTML=h;
+  if($("showStepsBtn")) $("showStepsBtn").onclick=openReplay;
+  if($("tryAnotherBtn")) $("tryAnotherBtn").onclick=skipProblem;
+}
+function replayHTML(){
+  var total=cur.replay.total, step=cur.replay.step, last=step>=total;
+  return '<div class="replay" id="replayBox"><div class="rpcap">'+(last?'Now draw the bars on your paper.':'Draw this step on your paper.')+'</div>'+
+    '<div class="rpnav"><button class="ghost" id="rpBack"'+(step<=1?' disabled':'')+'>◀ Back</button>'+
+    '<span class="rpstep">Step '+step+' of '+total+'</span>'+
+    '<button class="ghost" id="rpNext"'+(last?' disabled':'')+'>Next step ▶</button></div>'+
+    '<button class="ghost rphide" id="rpHide">Hide the steps</button></div>';
+}
+function replayRefresh(){ renderBars(); renderBelowModel(); setCaption(finalCaption()); } // view() reports the build phase, so the caption stays neutral (no worked answer)
+function bindReplay(){
+  if($("rpBack")) $("rpBack").onclick=function(){ if(cur.replay && cur.replay.step>1){ cur.replay.step--; replayRefresh(); } };
+  if($("rpNext")) $("rpNext").onclick=function(){ if(cur.replay && cur.replay.step<cur.replay.total){ cur.replay.step++; replayRefresh(); } };
+  if($("rpHide")) $("rpHide").onclick=function(){ cur.replay=null; cur.hl=[]; cur.wrongHL=false; renderBars(); renderBelowModel(); setCaption(finalCaption()); };
+}
+// open the step replay: structure only, no answer, never gates the pad/Check/hints (silent)
+function openReplay(){ if(!cur) return; cur.replay={step:1, total:Math.max(1,G.build(P).length)}; cur.hl=[]; cur.wrongHL=false; replayRefresh(); }
+// "Try another question" valve (3rd miss): move on, no answer shown, no star/XP, recorded as not solved. Never a loop.
+function skipProblem(){
+  Voice.stop();
+  if(isReview()){
+    var nxt=MathReview.finishItem(false), next=nxt.plan && nxt.plan.items[nxt.plan.idx];
+    if(!nxt.done && next && next.game===slug()){ S=loadReview(next); startProblem(); return; }
+    location.href=nxt.redirect; return;
+  }
+  S.results[S.idx]={skipped:true, prediction:cur.prediction, predictionRight:cur.prediction===cur.guess.right, tries:cur.tries, hints:cur.hints};
+  S.idx++; S.everPlayed=true; save();
+  MathHistory.item(false, S.idx>=ROUND_SIZE); // recorded as done-but-not-correct; no reward star is added
+  startProblem();
 }
 
 /* ---------- choice order (12 Dec 2026): games write the right Draw-the-model choice first, so the shared renderer
@@ -4081,7 +4147,9 @@ function check(){
     cur.solved=true; S.results[S.idx]={prediction:cur.prediction, predictionRight:cur.prediction===cur.guess.right, tries:cur.tries+1, hints:cur.hints};
     startWorking(); renderAll(); tell(G.praise(P), workingEntryLines().join(" ")); return;
   }
-  cur.tries++; MathHistory.miss("answer"); var msg=G.wrongMsg(P,v); msg=notYet(msg); feedback("try",msg); tell.apply(null, notYetSay(msg));
+  cur.tries++; MathHistory.miss("answer"); var msg=G.wrongMsg(P,v); msg=notYet(msg);
+  if(smartNY()){ cur.hl=G.wrongHL(P,v)||[]; cur.wrongHL=true; cur.replay=null; renderBars(); renderBelowModel(); } // highlight from miss 1; keep what she typed
+  feedback("try",msg); tell.apply(null, notYetSay(msg));
   if(isReview() && window.MathReview) MathReview.bindLessonLink(MODE_KEY);
 }
 // tapping a choice answer: the same right/wrong handling as check(), no typed pad
@@ -4091,7 +4159,9 @@ function checkChoice(idx, val){
     startWorking(); renderAll(); tell(G.praise(P), workingEntryLines().join(" ")); return;
   }
   cur.tries++; MathHistory.miss("answer"); cur.afb=idx; var msg=notYet(G.wrongMsg(P,val));
-  cur.fb={cls:"try",msg:msg}; renderPanel(); tell.apply(null, notYetSay(msg));
+  cur.fb={cls:"try",msg:msg};
+  if(smartNY()){ cur.hl=G.wrongHL(P,val)||[]; cur.wrongHL=true; cur.replay=null; }
+  renderPanel(); renderBars(); renderBelowModel(); tell.apply(null, notYetSay(msg));
   if(isReview() && window.MathReview) MathReview.bindLessonLink(MODE_KEY);
 }
 /* ---------- life cards ---------- */
@@ -4102,6 +4172,7 @@ function lifeHTML(L){ return '<div class="life" id="lifeCard"><div class="lemoji
 var FAST_FROM=3;
 function isMemoryProblem(){ return S.idx===2; } // problem 3 of 5: write it all from memory first
 function startWorking(){
+  cur.wrongHL=false; cur.replay=null; // the wrong-answer highlight / step replay are cleared once she gets it right
   cur.plan=workingPlan(P);
   var memory=isMemoryProblem(), offer=!memory && S.idx>=FAST_FROM;
   if(memory||offer) MathHistory.paperOffer();
@@ -4186,6 +4257,7 @@ function bindPanel(){
   if($("cDone")) $("cDone").onclick=function(){ var s=G.build(P)[cur.b];
     if(cur.count===s.target) buildDone(s); else { MathHistory.miss("model"); var m=cur.count<s.target?s.low:s.high; cur.bfb={i:-1,msg:m}; renderPanel(); tell(m); } };
   el.querySelectorAll("[data-k]").forEach(function(b){ b.onclick=function(){ var k=b.getAttribute("data-k");
+    if(cur.wrongHL && !cur.replay){ cur.wrongHL=false; cur.hl=[]; renderBars(); } // a new attempt clears the wrong-answer highlight
     var lim=dotPad()?7:5;
     if(k==="del") cur.typed=cur.typed.slice(0,-1); else if(k==="clr") cur.typed="";
     else if(k==="/"){ if(fracPad() && cur.typed.indexOf("/")<0 && cur.typed.length<lim) cur.typed+="/"; }
@@ -4193,7 +4265,9 @@ function bindPanel(){
     else if(cur.typed.length<lim) cur.typed=(cur.typed==="0"?"":cur.typed)+k;
     $("ansbox").innerHTML=typedHTML()||"&nbsp;"; }; });
   el.querySelectorAll("[data-ac]").forEach(function(b){ b.onclick=function(){ var acs=G.answerChoices(P), i=+b.getAttribute("data-ac"); checkChoice(i, acs[i][0]); }; });
-  if($("hintBtn")) $("hintBtn").onclick=function(){ if(cur.hints<3) MathHistory.hint(); cur.hints=Math.min(3,cur.hints+1); if(cur.hints>=2) cur.hl=G.hintHL(P); renderBars(); renderPanel(); tell("Here's a hint. "+hintList()[cur.hints-1].replace(/___/g,"blank")); };
+  if($("hintBtn")) $("hintBtn").onclick=function(){ if(cur.hints<3) MathHistory.hint(); cur.hints=Math.min(3,cur.hints+1);
+    if(cur.hints>=2) cur.hl=G.hintHL(P); else if(cur.wrongHL) cur.hl=[]; cur.wrongHL=false; cur.replay=null; // a hint replaces/clears the wrong-answer highlight
+    renderBars(); renderBelowModel(); renderPanel(); tell("Here's a hint. "+hintList()[cur.hints-1].replace(/___/g,"blank")); };
   if($("checkBtn")) $("checkBtn").onclick=check;
   if($("revLesson")) $("revLesson").onclick=function(e){ e.preventDefault(); try{ localStorage.setItem(MODE_KEY,"lesson"); }catch(err){} location.href="./"; };
   bindWorking(el);
@@ -4215,7 +4289,8 @@ function completeProblem(){
 }
 function renderSummary(){
   renderHeader(); var res=S.results.filter(Boolean), pr=res.filter(function(r){return r.predictionRight;}).length;
-  $("story").textContent="Round "+S.round+" finished! You got all "+ROUND_SIZE+" stars this round."; $("question").textContent=""; $("steps").innerHTML="";
+  var skipped=res.filter(function(r){return r.skipped;}).length, got=ROUND_SIZE-skipped; // "Try another question" problems earned no star
+  $("story").textContent= skipped ? ("Round "+S.round+" finished! You earned "+got+" "+(got===1?"star":"stars")+" this round.") : ("Round "+S.round+" finished! You got all "+ROUND_SIZE+" stars this round."); $("question").textContent=""; $("steps").innerHTML="";
   setCaption("Your guesses were right "+pr+" out of "+res.length+" times. "+G.summaryRule);
   $("model").innerHTML=""; $("barbtns").innerHTML=""; if($("csslot")) $("csslot").innerHTML="";
   var L=lifeCard(S.lifeCount||0); S.lifeCount=(S.lifeCount||0)+1; save();
@@ -4231,7 +4306,7 @@ function renderSummary(){
 function renderAll(){
   renderHeader(); renderStory();
   setCaption(cur.phase==="working"?workCaption():finalCaption());
-  renderBars(); renderBarBtns(); renderPanel();
+  renderBars(); renderBarBtns(); renderBelowModel(); renderPanel();
 }
 /* ---------- controls ---------- */
 $("smallToggle").onclick=function(){
