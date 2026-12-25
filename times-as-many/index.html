@@ -1031,9 +1031,32 @@ return {gameId:GAME_ID, key:KEY,
 .qblunge[data-rarity="epic"] .heroportrait{animation:herocharge .6s ease-out}
 .qblunge[data-rarity="legendary"]{animation:herolungeL .72s ease-out}
 .qblunge[data-rarity="legendary"] .heroportrait{animation:herochargeL .72s ease-out}
-@media (max-width:600px){.herofig{width:150px;height:190px}.heroslots{grid-template-columns:repeat(2,minmax(0,1fr))}.herocode{font-size:22px}.bosspicker{grid-template-columns:repeat(2,minmax(0,1fr))}.bossfig{width:126px;height:126px}.bosshero{width:112px;height:140px}.hpbar{max-width:150px}.hpbar-boss{max-width:190px}.hpname{font-size:12px}.herocosmetics{grid-template-columns:repeat(2,minmax(0,1fr))}.herocombinegrid{grid-template-columns:1fr}}
-@media (max-width:400px){.bossstage{padding:12px 8px 10px;gap:4px}.bossfig{width:100px;height:100px}.bosshero{width:90px;height:112px}.hpbar{max-width:120px}.hpbar-boss{max-width:150px}.hpname{font-size:11px}}
-@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob,.bosshpbar i,.hpfill,.hpghost{transition:none}.herolevelup{animation:none}.qbstrike .qbsvg,.qbstrike-legendary .qbslash,.qbstrike-legendary .qbstar,.qbstrike-legendary .qbarrow,.qbstrike-legendary .qbflourish,.qbstage .heroportrait,.qblunge,.qblunge .heroportrait{animation:none}.bosshit,.bossmiss,.bossshake,.bossstrike .bosssvg,.bossstrike-legendary .bosscharge,.bossstrike-legendary .bossslash,.bossstrike-legendary .bossgather circle,.bossstrike-legendary .bossstar,.bossstrike-legendary .bossbow,.bossstrike-legendary .ba,.bossstrike-legendary .bosssparks circle,.bossstage .heroportrait,.bossstage .bossart,.herolunge,.heroguard,.heroportraitwrap,.arenafx,.arenafx .arenasvg,.arenafx .afxbolt,.arenafx-counter .cxorb,.arenafx-counter .cxlines path,.heroguardfx::before,.heroguardfx::after,.arenafx-sig-warrior .sigribbon-a,.arenafx-sig-warrior .sigribbon-b,.arenafx-sig-warrior .signova,.arenafx-sig-mage .sigcircle,.arenafx-sig-mage .sigbeam,.arenafx-sig-mage .sigorbit,.arenafx-sig-mage .sigsuper,.arenafx-sig-ranger .sigw1,.arenafx-sig-ranger .sigw2,.arenafx-sig-ranger .sigw3,.arenafx-sig-ranger .sigr1,.arenafx-sig-ranger .sigr2,.arenafx-sig-ranger .sigr3,.arenafx-sig-ranger .sigs1,.arenafx-sig-ranger .sigbow,.bossdmg,.cfpiece,.bosspoof,.bossfig.bosspoof::before,.herohop,.cosaura,.bossrest .heroportrait,.bossstrikebox.bossstrike-epic::after,.bossstrikebox.bossstrike-legendary::after,.bossgonehp,.bosscloud{animation:none}.bossflash{animation:none;opacity:0}.bossgonehp{opacity:.25}}
+/* ===== Co-op Battles: the mode selector, the Import Partner dialog, the Partner card, and the two-hero arena ===== */
+.heropartnerbtn{background:#0e7490;border-color:#0e7490;color:#fff}
+.herocoopmodes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.heromodebtn{flex:1 1 auto}
+.herocoopimport{display:block;width:100%;margin:2px 0 10px;font-size:16px;background:#eef0fb}
+.heropartnerinput{width:100%;max-width:360px;text-align:left;font-size:22px;letter-spacing:1px}
+.heropartnererror:empty{display:none}
+.heropartnercard{margin:6px 0 2px;padding:14px;border-radius:18px;background:#eef3ff;border:2px solid #bcd0ff}
+.heropartnercard .herofig{width:150px;height:188px}
+.heropartnerpills{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.heropartnerstats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.heroseat2{margin:8px 0;padding:16px 18px;border-radius:18px;background:linear-gradient(170deg,#eef3ff,#f6edff);text-align:center}
+.heroseat2 .herorow{justify-content:center;margin-top:8px}
+/* the arena with both heroes on the left: a pair of smaller figures, each with a small label, that never cover the HP bar */
+.bosspair{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+.bossfigwrap{display:flex;flex-direction:column;align-items:center;gap:3px}
+.bossfigwrap:nth-child(2){transform:translateY(10px)} /* a gentle stagger so the two read as a team, never overlapping */
+.cooplabel{font-size:12px;font-weight:800;color:var(--hr-ink);line-height:1}
+.bosspair .bosshero.coopfig{width:106px;height:132px}
+.coopactive{outline:3px solid #ffd76a;outline-offset:2px;animation:coopglow 1.8s ease-in-out infinite}
+@keyframes coopglow{0%,100%{outline-color:#ffd76a}50%{outline-color:#ffe9a8}}
+.heroturnbanner{margin:4px 0 2px;text-align:center;font-size:19px;font-weight:800;color:#5a4bd6}
+.heroturnbanner[data-seat="partner"]{color:#a8338a}
+@media (max-width:600px){.herofig{width:150px;height:190px}.heroslots{grid-template-columns:repeat(2,minmax(0,1fr))}.herocode{font-size:22px}.bosspicker{grid-template-columns:repeat(2,minmax(0,1fr))}.bossfig{width:126px;height:126px}.bosshero{width:112px;height:140px}.bosspair .bosshero.coopfig{width:86px;height:108px}.bosspair{gap:6px}.hpbar{max-width:150px}.hpbar-boss{max-width:190px}.hpname{font-size:12px}.herocosmetics{grid-template-columns:repeat(2,minmax(0,1fr))}.herocombinegrid{grid-template-columns:1fr}.heropartnercard .herofig{width:132px;height:166px}.heromodebtn{flex:1 1 100%}}
+@media (max-width:400px){.bossstage{padding:12px 8px 10px;gap:4px}.bossfig{width:100px;height:100px}.bosshero{width:90px;height:112px}.bosspair .bosshero.coopfig{width:64px;height:80px}.bosspair{gap:4px}.cooplabel{font-size:11px}.bossfigwrap:nth-child(2){transform:translateY(7px)}.hpbar{max-width:120px}.hpbar-boss{max-width:150px}.hpname{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob,.bosshpbar i,.hpfill,.hpghost{transition:none}.herolevelup{animation:none}.qbstrike .qbsvg,.qbstrike-legendary .qbslash,.qbstrike-legendary .qbstar,.qbstrike-legendary .qbarrow,.qbstrike-legendary .qbflourish,.qbstage .heroportrait,.qblunge,.qblunge .heroportrait{animation:none}.bosshit,.bossmiss,.bossshake,.bossstrike .bosssvg,.bossstrike-legendary .bosscharge,.bossstrike-legendary .bossslash,.bossstrike-legendary .bossgather circle,.bossstrike-legendary .bossstar,.bossstrike-legendary .bossbow,.bossstrike-legendary .ba,.bossstrike-legendary .bosssparks circle,.bossstage .heroportrait,.bossstage .bossart,.herolunge,.heroguard,.heroportraitwrap,.arenafx,.arenafx .arenasvg,.arenafx .afxbolt,.arenafx-counter .cxorb,.arenafx-counter .cxlines path,.heroguardfx::before,.heroguardfx::after,.arenafx-sig-warrior .sigribbon-a,.arenafx-sig-warrior .sigribbon-b,.arenafx-sig-warrior .signova,.arenafx-sig-mage .sigcircle,.arenafx-sig-mage .sigbeam,.arenafx-sig-mage .sigorbit,.arenafx-sig-mage .sigsuper,.arenafx-sig-ranger .sigw1,.arenafx-sig-ranger .sigw2,.arenafx-sig-ranger .sigw3,.arenafx-sig-ranger .sigr1,.arenafx-sig-ranger .sigr2,.arenafx-sig-ranger .sigr3,.arenafx-sig-ranger .sigs1,.arenafx-sig-ranger .sigbow,.bossdmg,.cfpiece,.bosspoof,.bossfig.bosspoof::before,.herohop,.cosaura,.bossrest .heroportrait,.bossstrikebox.bossstrike-epic::after,.bossstrikebox.bossstrike-legendary::after,.bossgonehp,.bosscloud,.coopactive{animation:none}.bossflash{animation:none;opacity:0}.bossgonehp{opacity:.25}}
 </style>
 <script>
 /* ===== Crystal Quest Hero for Math Game: pure logic (no DOM). Local only: no network, no speech, no audio. =====
@@ -1513,19 +1536,39 @@ function clean(n){ return String(n||"").replace(/\s+/g," ").trim().slice(0,24); 
 function who(n){ return clean(n)||"Player"; }
 function p2(n){ return (n<10 ? "0" : "")+n; }
 function ymd(t){ var d=new Date((+t||0)+8*3600000); return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate()); } // SGT day
-function freshStore(){ return {v:1, on:true, heroes:{}, ev:{}, carried:{}, bosses:{}, pending:null}; }
+function freshStore(){ return {v:1, on:true, heroes:{}, ev:{}, carried:{}, bosses:{}, partners:{}, pending:null}; }
 function parse(raw){ if(typeof raw!=="string") return raw; try{ return JSON.parse(raw); }catch(e){ return null; } }
 function normal(raw){
   var s=parse(raw);
   if(!isObj(s) || s.v!==1) return freshStore();
-  var o={v:1, on:typeof s.on==="boolean" ? s.on : true, heroes:{}, ev:{}, carried:{}, bosses:{}, pending:null};
+  var o={v:1, on:typeof s.on==="boolean" ? s.on : true, heroes:{}, ev:{}, carried:{}, bosses:{}, partners:{}, pending:null};
   if(isObj(s.heroes)) for(var n in s.heroes) if(own(s.heroes, n)) o.heroes[n]=sane(s.heroes[n]);
   if(isObj(s.ev)) for(var e in s.ev) if(own(s.ev, e)) o.ev[e]=evSane(s.ev[e]);
   if(isObj(s.carried)) for(var c in s.carried) if(own(s.carried, c) && s.carried[c]) o.carried[c]=true;
   if(isObj(s.bosses)) for(var bn in s.bosses) if(own(s.bosses, bn)) o.bosses[bn]=bossSane(s.bosses[bn]); // boss-defeated flags, kept per player
+  if(isObj(s.partners)) for(var ptn in s.partners) if(own(s.partners, ptn)){ var psn=partnerSane(s.partners[ptn]); if(psn) o.partners[ptn]=psn; } // Co-op Partner Hero, kept per player (a broken one is dropped; a missing field loads as {})
   if(isObj(s.pending) && typeof s.pending.player==="string" && isObj(s.pending.card)) o.pending={player:s.pending.player, card:s.pending.card};
   return o;
 }
+/* ---------- Partner Hero: a decoded CQ1- hero kept for Co-op, inside store.partners[player] (additive; no name, no date) ----------
+   The snapshot is a plain hero (cls, gender, level, xp, wins, the equipped gear as its bag + eq) plus the canonical CQ1-
+   code it came from. It is rebuilt from that code on load and re-read on getPartner, so a hand-edited body self-heals. */
+function partnerFrom(hero, code){ var h=sane(hero);
+  return {v:1, cls:h.cls, gender:h.gender, level:h.level, xp:h.xp, wins:h.wins, seq:h.seq, drops:h.drops, bag:h.bag, eq:h.eq, code:code}; }
+function partnerSane(x){ if(!isObj(x) || typeof x.code!=="string") return null; var r=decodeCode(x.code); return r.ok ? partnerFrom(r.hero, r.code) : null; }
+function heroLinkCode(s){ var t=String(s==null ? "" : s).trim(), i=t.toLowerCase().indexOf("#hero="); return i>=0 ? t.slice(i+6) : t; } // a pasted deep link: the part after #hero=
+function readPartnerCode(code){ var r=decodeCode(heroLinkCode(code)); return r.ok ? {ok:true, partner:partnerFrom(r.hero, r.code), error:null} : {ok:false, partner:null, error:r.error}; }
+function setPartner(store, player, code){ var r=readPartnerCode(code); if(!r.ok) return {ok:false, partner:null, error:r.error};
+  if(!isObj(store.partners)) store.partners={}; store.partners[who(player)]=r.partner; return {ok:true, partner:r.partner, error:null}; }
+function getPartner(store, player){ var p=isObj(store) && isObj(store.partners) ? store.partners[who(player)] : null;
+  if(!isObj(p) || typeof p.code!=="string") return null; var r=decodeCode(p.code); return r.ok ? partnerFrom(r.hero, r.code) : null; } // re-validated: a code that no longer decodes returns null
+function clearPartner(store, player){ if(isObj(store) && isObj(store.partners)) delete store.partners[who(player)]; return store; }
+/* the deep link: {ok:true, code, hero} for a valid #hero=CQ1-..., {ok:false, error} for a bad hero link, null for a
+   non-hero hash (so #home, #topic-..., #week, #syllabus are left untouched). */
+function parseHeroLink(hash){ var h=String(hash==null ? "" : hash); if(!/^#hero=/i.test(h)) return null;
+  var m=/^#hero=(CQ1-[A-Z0-9\-]+)$/i.exec(h);
+  if(m){ var r=decodeCode(m[1]); return r.ok ? {ok:true, code:r.code, hero:r.hero} : {ok:false, error:r.error}; }
+  var r2=decodeCode(h.slice(6)); return {ok:false, error: r2.ok ? "format" : r2.error}; }
 /* boss-defeated flags for one player: {<bossId>: 1}. Defensive only (hero-boss owns the boss ids); keeps truthy string
    keys so hero-boss.js never has its flags stripped, and an old save with no bosses field simply loads as {}. */
 function bossSane(x){ var o={}; if(isObj(x)) for(var k in x) if(own(x, k) && x[k] && typeof k==="string" && k.length<=40) o[k]=1; return o; }
@@ -1620,6 +1663,7 @@ return {KEY:KEY, PET_KEY:PET_KEY, PLAYER_KEY:PLAYER_KEY, RARITIES:RARITIES, RARI
   crc16:crc16, b32enc:b32enc, encodeCode:encodeCode, decodeCode:decodeCode,
   qrSvg:qrSvg, qrMatrix:qrMatrix, _qr:{rsDivisor:rsDivisor, rsRemainder:rsRemainder, formatBits:qrFormatBits, versionBits:qrVersionBits, align:qrAlign, dataCodewords:qrDataCodewords, rawModules:qrRawModules, utf8:utf8, encodeData:qrEncodeData},
   clean:clean, who:who, ymd:ymd, freshStore:freshStore, normal:normal, heroOf:heroOf, hasHero:hasHero, evOf:evOf, topicStat:topicStat,
+  readPartnerCode:readPartnerCode, setPartner:setPartner, getPartner:getPartner, clearPartner:clearPartner, parseHeroLink:parseHeroLink,
   carryOver:carryOver, itemXp:itemXp, newAcc:newAcc, accSane:accSane, noteItem:noteItem, finishRound:finishRound, finishTest:finishTest};
 });
 
@@ -1847,6 +1891,26 @@ function bossHitDamage(boss, hero){
   return Math.max(12, base - Math.floor(Math.max(0, def-6) * 0.4));
 }
 
+/* ---- Co-op helpers (pure; the Co-op boss flow in hero-ui.js calls these). A partner is a decoded CQ1- hero. ---- */
+/* the shared team HP: the hero's full arena HP plus half of the partner's (no partner = just the hero). */
+function teamMaxHp(hero, partner){ return playerMaxHp(hero) + (partner ? Math.round(playerMaxHp(partner) * 0.5) : 0); }
+/* a Co-op boss is a little tougher (two heroes hit it), so its HP is 1.4x the solo HP. */
+function coopBossHp(boss){ return Math.round((boss && boss.hp ? boss.hp : 0) * 1.4); }
+/* the Partner Hero's assist strike in Assist Co-op: 60% of a real hit, never below 8. */
+function partnerAssistDamage(partner, boss, hitNum){ return Math.max(8, Math.round(hitDamage(partner, boss, hitNum).dmg * 0.6)); }
+/* the boss's counter on the shared team: bossHitDamage softened by the HIGHER DEF of the two heroes (min 12). With no
+   partner it is exactly bossHitDamage(boss, hero). */
+function teamBossHitDamage(boss, hero, partner){
+  if(!partner) return bossHitDamage(boss, hero);
+  var stars=boss && boss.stars ? boss.stars : 1, base = stars<=2 ? 20 : stars<=4 ? 25 : 30;
+  var def=Math.max(C.stats(hero).def, C.stats(partner).def);
+  return Math.max(12, base - Math.floor(Math.max(0, def-6) * 0.4));
+}
+/* 2-Player Turns: whose turn comes next. */
+function nextTurn(turn){ return turn==="hero" ? "partner" : "hero"; }
+/* Seat 2 "Friendly / Easier": the 1 star and 2 star question banks joined into one list (a fresh array, looped by the UI). */
+function friendlyPool(){ return BOSSES[0].questions.concat(BOSSES[1].questions); }
+
 /* check a typed answer for question i of this boss. Returns {ok, pointer}: pointer is the question's "why" on a miss
    (never the answer, never a number equal to it), null when right. */
 function check(boss, i, text){
@@ -2009,6 +2073,7 @@ function counterSvg(){ // the enemy's bold counter orb, sent right to left on a 
 }
 
 return {BOSSES:BOSSES, hpAfter:hpAfter, hitDamage:hitDamage, playerMaxHp:playerMaxHp, bossHitDamage:bossHitDamage, check:check,
+  teamMaxHp:teamMaxHp, coopBossHp:coopBossHp, partnerAssistDamage:partnerAssistDamage, teamBossHitDamage:teamBossHitDamage, nextTurn:nextTurn, friendlyPool:friendlyPool,
   defeated:defeated, isDefeated:isDefeated, markDefeated:markDefeated, byId:byId, strikeOf:strikeOf, svg:svg,
   REWARD:REWARD, rewardOf:rewardOf, dropRarity:dropRarity, grantWin:grantWin, syncCosmetics:syncCosmetics, arenaSvg:arenaSvg, counterSvg:counterSvg};
 });
@@ -2076,6 +2141,26 @@ function matSvg(kind){ return kind==="crystal"
   : '<svg class="matsvg" viewBox="0 0 40 40" aria-hidden="true"><polygon class="matribbon" points="20,4 24,15 36,15 26,22 30,34 20,27 10,34 14,22 4,15 16,15"/><path class="matribbontail" d="M14 25 L10 38 M26 25 L30 38"/></svg>'; }
 function matIcon(kind){ var s=el("span", null, "maticon maticon-"+kind); s.setAttribute("aria-hidden", "true"); s.innerHTML=matSvg(kind); return s; }
 function bossName(id){ try{ if(window.MathHeroBoss && MathHeroBoss.byId){ var b=MathHeroBoss.byId(id); if(b) return b.name; } }catch(e){} return "that boss"; }
+
+/* ---------- Partner Hero card (Co-op): portrait, class + level, equipped gear rarity pills, ATK / DEF / HP / CRIT. Never a name. ---------- */
+function partnerStatsRow(h){ var s=C.stats(h), g=el("div", null, "herostats heropartnerstats");
+  [["atk","ATK"],["def","DEF"],["hp","HP"],["crit","CRIT"]].forEach(function(p){ var c=el("div", null, "herostat"); c.setAttribute("data-stat", p[0]);
+    c.appendChild(el("span", p[1], "herostatk")); c.appendChild(el("b", s[p[0]]+(p[0]==="crit" ? "%" : ""), "herostatv")); g.appendChild(c); });
+  return g; }
+function partnerCard(partner, base, id){
+  var box=el("div", null, "heropartnercard"); if(id) box.id=id;
+  var top=el("div", null, "herotop");
+  var fig=el("div", null, "herofig heropartnerfig"); fig.appendChild(portraitFig(partner, base)); top.appendChild(fig);
+  var info=el("div", null, "heroinfo");
+  info.appendChild(el("p", C.CLASSES[partner.cls].name+" · Level "+partner.level, "heroname"));
+  var pills=el("div", null, "heropartnerpills"), anyGear=false;
+  C.SLOTS.forEach(function(sl){ var it=C.equipped(partner, sl); if(it){ pills.appendChild(rarityPill(it.rarity)); anyGear=true; } });
+  if(!anyGear) pills.appendChild(el("span", "No gear yet", "herohelp"));
+  info.appendChild(pills);
+  info.appendChild(partnerStatsRow(partner));
+  top.appendChild(info); box.appendChild(top);
+  return box;
+}
 
 /* ---------- one dialog at a time ---------- */
 function dialog(id, label, onClose){
@@ -2226,6 +2311,10 @@ function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
     if(window.MathHeroBoss && MathHeroBoss.BOSSES){ var bc=btn("Boss challenge", "heroBossChallenge", "herobtn herobossbtn");
       bc.onclick=function(){ d.close(true); bossPicker({store:o.store, save:o.save, player:o.player, base:base, onClose:function(){ heroScreen(o); }}); };
       foot.appendChild(bc); }
+    var hasPartner = C.getPartner && C.getPartner(o.store, o.player);
+    var pb=btn(hasPartner ? "Partner Hero" : "Import Partner", "heroPartnerBtn", "herobtn heropartnerbtn");
+    pb.onclick=function(){ d.close(true); importPartner({store:o.store, save:o.save, player:o.player, base:base, onClose:function(){ heroScreen(o); }}); };
+    foot.appendChild(pb);
     var br=btn("Hero Code", "heroBringBtn", "herobtn herobring"); br.onclick=function(){ d.close(true); bring({store:o.store, player:o.player, base:base, onClose:o.onClose}); };
     foot.appendChild(br); card.appendChild(foot); d.refocus();
   }
@@ -2273,19 +2362,86 @@ function victory(o){ // o = {store, save, player, base, card, onClose, onChange}
 }
 
 /* ---------- Bring Hero to Crystal Quest ---------- */
+function copyTo(text, say){ // a calm copy with a spoken-free status line; never throws
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ say("Copied."); }, function(){ say("Copy did not work here. You can type it instead."); }); }
+    else say("Copy did not work here. You can type it instead."); }catch(e){ say("Copy did not work here. You can type it instead."); } }
 function bring(o){ // o = {store, player, base, onClose}
   var h=C.heroOf(o.store, o.player), code=C.encodeCode(h), d=dialog("heroBring", "Hero Code", o.onClose), card=d.card;
   var head=el("div", null, "herohead"); head.appendChild(el("h2", "Hero Code", "herotitle")); card.appendChild(head);
   var c=el("p", code, "herocode"); c.id="heroCode"; card.appendChild(c);
-  var q=el("div", null, "heroqrbox"); q.id="heroQr"; q.innerHTML=C.qrSvg(code); card.appendChild(q);
+  // on a web origin the QR carries a deep link to this page (#hero=CODE) so a scan can add a Partner Hero; on file: it carries the raw code
+  var web = (location.protocol==="http:" || location.protocol==="https:"), link = web ? (location.origin + location.pathname + "#hero=" + code) : null;
+  var q=el("div", null, "heroqrbox"); q.id="heroQr";
+  var qr = C.qrSvg(link || code); if(web && !qr) qr=C.qrSvg(code); // if the link is too long to encode, fall back to the raw code
+  q.innerHTML=qr; card.appendChild(q);
   card.appendChild(el("p", "This is your Hero Code. It has no name in it.", "herohelp")).id="heroBringNote";
   var st=el("p", "", "herohelp herocopied"); st.id="heroCopyState"; st.setAttribute("aria-live", "polite");
-  var acts=el("div", null, "heroacts"), cp=btn("Copy code", "heroCopy", "herobtn herogo"), x=btn("Close", "heroBringClose", "herobtn heroquiet");
-  cp.onclick=function(){ var said=function(t){ st.textContent=t; };
-    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(function(){ said("Copied."); }, function(){ said("Copy did not work here. You can type the code instead."); }); }
-      else said("Copy did not work here. You can type the code instead."); }catch(e){ said("Copy did not work here. You can type the code instead."); } };
-  x.onclick=function(){ d.close(); };
-  acts.appendChild(cp); acts.appendChild(x); card.appendChild(acts); card.appendChild(st);
+  var say=function(t){ st.textContent=t; };
+  var acts=el("div", null, "heroacts"), cp=btn("Copy code", "heroCopy", "herobtn herogo");
+  cp.onclick=function(){ copyTo(code, say); }; acts.appendChild(cp);
+  if(web && link){ var cl=btn("Copy link", "heroCopyLink", "herobtn herogo"); cl.onclick=function(){ copyTo(link, say); }; acts.appendChild(cl); }
+  var x=btn("Close", "heroBringClose", "herobtn heroquiet"); x.onclick=function(){ d.close(); }; acts.appendChild(x);
+  card.appendChild(acts); card.appendChild(st);
+  d.show(); return d;
+}
+/* ---------- Import Partner Hero (Co-op): paste / type a friend's Hero Code, preview the card, add it; or view / replace / remove a saved one ---------- */
+function importPartner(o){ // o = {store, save, player, base, onClose}
+  var base=o.base, d=dialog("heroPartner", "Partner Hero", o.onClose), card=d.card, view=null, preview=null, errMsg="";
+  function saved(){ return C.getPartner ? C.getPartner(o.store, o.player) : null; }
+  function persist(){ if(o.save) o.save(o.store); }
+  function errorText(code){ return code==="prefix" ? "That does not look like a Hero Code. It should start with CQ1-."
+    : code==="length" ? "That Hero Code is not the right length. Check it and try again."
+    : code==="character" ? "That Hero Code has a character that does not belong in it. Check it and try again."
+    : "That Hero Code could not be read. Check it and try again."; } // crc / format / unreadable
+  function draw(){
+    card.innerHTML="";
+    var head=el("div", null, "herohead"); head.appendChild(el("h2", "Partner Hero", "herotitle"));
+    var x=btn("Close", "heroPartnerClose", "herobtn heroquiet"); x.onclick=function(){ d.close(); }; head.appendChild(x); card.appendChild(head);
+    var cur=saved(), mode=view || (cur ? "card" : "input");
+    if(mode==="card" && cur){
+      card.appendChild(el("p", "This is your Partner Hero for Co-op. It has no name in it.", "herohelp"));
+      card.appendChild(partnerCard(cur, base, "heroPartnerCard"));
+      var acts=el("div", null, "heroacts");
+      var rep=btn("Replace Partner", "heroPartnerReplace", "herobtn herogo"); rep.onclick=function(){ view="input"; preview=null; errMsg=""; draw(); };
+      var rem=btn("Remove Partner", "heroPartnerRemove", "herobtn heroquiet"); rem.onclick=function(){ if(C.clearPartner) C.clearPartner(o.store, o.player); persist(); view="input"; preview=null; errMsg=""; draw(); };
+      acts.appendChild(rep); acts.appendChild(rem); card.appendChild(acts);
+    } else if(mode==="preview" && preview){
+      card.appendChild(el("p", "Here is the Partner Hero. Add it for Co-op?", "herohelp"));
+      card.appendChild(partnerCard(preview.partner, base, "heroPartnerCard"));
+      var acts2=el("div", null, "heroacts");
+      var add=btn("Add Partner", "heroPartnerAdd", "herobtn herogo");
+      add.onclick=function(){ var r=C.setPartner(o.store, o.player, preview.code); if(r.ok){ persist(); view="card"; preview=null; draw(); } };
+      var can=btn("Cancel", "heroPartnerCancel", "herobtn heroquiet"); can.onclick=function(){ view="input"; preview=null; draw(); };
+      acts2.appendChild(add); acts2.appendChild(can); card.appendChild(acts2);
+    } else {
+      card.appendChild(el("p", "Paste or type a friend's Hero Code to team up. Scanning their QR adds them straight away.", "herohelp"));
+      var inp=el("input", null, "qbinput heropartnerinput"); inp.type="text"; inp.id="heroPartnerInput"; inp.setAttribute("placeholder", "CQ1-...");
+      inp.setAttribute("autocapitalize", "characters"); inp.setAttribute("spellcheck", "false"); inp.setAttribute("aria-label", "Partner Hero Code"); card.appendChild(inp);
+      var err=el("p", errMsg, "qbfb qbfb-no heropartnererror"); err.id="heroPartnerError"; err.setAttribute("aria-live", "polite"); card.appendChild(err);
+      var acts3=el("div", null, "heroacts");
+      var prev=btn("Preview", "heroPartnerPreview", "herobtn herogo");
+      prev.onclick=function(){ var pr=C.readPartnerCode(inp.value); if(pr.ok){ preview={partner:pr.partner, code:pr.partner.code}; view="preview"; errMsg=""; draw(); }
+        else { errMsg=errorText(pr.error); err.textContent=errMsg; } };
+      inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); prev.click(); } });
+      acts3.appendChild(prev);
+      if(cur){ var back=btn("Cancel", "heroPartnerCancel", "herobtn heroquiet"); back.onclick=function(){ view="card"; errMsg=""; draw(); }; acts3.appendChild(back); }
+      card.appendChild(acts3);
+    }
+    d.refocus();
+  }
+  draw(); d.show(); return d;
+}
+/* ---------- "Add Partner Hero?" from an incoming #hero= deep link (opened by hub-hero.js / hero-game.js on page load) ---------- */
+function partnerAsk(o){ // o = {store, save, player, base, link:{code, hero}, onClose, onAdded}
+  var base=o.base, link=o.link, d=dialog("heroPartnerAsk", "Add Partner Hero", o.onClose), card=d.card;
+  var head=el("div", null, "herohead"); head.appendChild(el("h2", "Add Partner Hero?", "herotitle")); card.appendChild(head);
+  card.appendChild(el("p", "A friend's hero wants to team up for Co-op. It has no name in it.", "herohelp"));
+  card.appendChild(partnerCard(link.hero, base, "heroPartnerAskCard"));
+  var acts=el("div", null, "heroacts");
+  var add=btn("Add Partner", "heroPartnerAskAdd", "herobtn herogo");
+  add.onclick=function(){ if(C.setPartner){ C.setPartner(o.store, o.player, link.code); if(o.save) o.save(o.store); } if(o.onAdded) o.onAdded(); d.close(); };
+  var can=btn("Cancel", "heroPartnerAskCancel", "herobtn heroquiet"); can.onclick=function(){ d.close(); };
+  acts.appendChild(add); acts.appendChild(can); card.appendChild(acts);
   d.show(); return d;
 }
 
@@ -2413,11 +2569,22 @@ function setHp(ref, value, max){ var w=pct(value, max)+"%"; ref.fill.style.width
     oppFigId, strikeCls, strikeId, fxId}. */
 function arenaStage(h, base, opts){
   var stage=el("div", null, (opts.stageCls||"bossstage")+(opts.win ? " bosswin" : ""));
+  if(opts.coop) stage.setAttribute("data-coop", opts.coop); // "assist" or "turns"; solo leaves it off
   var back=el("div", null, "bossbackdrop"); back.setAttribute("aria-hidden", "true"); stage.appendChild(back);
   var pcol=el("div", null, "bosscol bosscol-player");
-  var php=hpBar({id:opts.playerHpId, textId:opts.playerHpTextId, name:(C.CLASSES[h.cls] ? C.CLASSES[h.cls].name : "You"), value:opts.playerHp, max:(opts.playerMax||100), side:"player", aria:"Your hero health"});
+  var php=hpBar({id:opts.playerHpId, textId:opts.playerHpTextId, name:(opts.playerName || (C.CLASSES[h.cls] ? C.CLASSES[h.cls].name : "You")), value:opts.playerHp, max:(opts.playerMax||100), side:"player", aria:(opts.playerAria||"Your hero health")});
   pcol.appendChild(php.wrap);
-  var hf=el("div", null, "herofig bosshero"); hf.appendChild(portraitFig(h, base, opts.heroId)); pcol.appendChild(hf);
+  var hf, pf=null;
+  if(opts.partner){ // Co-op: both heroes side by side in the left column, each with a small label, never over the HP bar
+    var pair=el("div", null, "bosspair");
+    var w1=el("div", null, "bossfigwrap"); hf=el("div", null, "herofig bosshero coopfig"); hf.appendChild(portraitFig(h, base, opts.heroId));
+    w1.appendChild(hf); w1.appendChild(el("span", "Hero 1", "cooplabel")); pair.appendChild(w1);
+    var w2=el("div", null, "bossfigwrap"); pf=el("div", null, "herofig bosshero coopfig"); pf.appendChild(portraitFig(opts.partner, base, opts.partnerId));
+    w2.appendChild(pf); w2.appendChild(el("span", "Partner", "cooplabel")); pair.appendChild(w2);
+    pcol.appendChild(pair);
+  } else {
+    hf=el("div", null, "herofig bosshero"); hf.appendChild(portraitFig(h, base, opts.heroId)); pcol.appendChild(hf);
+  }
   var mid=el("div", null, "bossarena-mid"); mid.setAttribute("aria-hidden", "true");
   var bcol=el("div", null, "bosscol bosscol-boss");
   var bhp=hpBar({id:opts.oppHpId, textId:opts.oppHpTextId, name:opts.oppName, value:opts.oppHp, max:opts.oppMax, side:"boss", aria:opts.oppName+" health"});
@@ -2427,7 +2594,7 @@ function arenaStage(h, base, opts){
   bcol.appendChild(bf);
   var fx=el("div", null, "bossarenafx"); fx.id=opts.fxId; fx.setAttribute("aria-hidden", "true");
   stage.appendChild(pcol); stage.appendChild(mid); stage.appendChild(bcol); stage.appendChild(fx);
-  return {el:stage, fx:fx, bossFig:bf, heroFig:hf, strikeBox:strikeBox, bossHp:bhp, playerHp:php, bossCol:bcol, playerCol:pcol};
+  return {el:stage, fx:fx, bossFig:bf, heroFig:hf, partnerFig:pf, strikeBox:strikeBox, bossHp:bhp, playerHp:php, bossCol:bcol, playerCol:pcol};
 }
 function arenaShoot(fx, B, rarity, cls, reduce){ if(!fx || !B || !B.arenaSvg) return; // a projectile that travels left to right into the opponent
   var p=el("div", null, "arenafx arenafx-"+rarity+(rarity==="legendary" ? " arenafx-sig-"+cls : "")); p.setAttribute("aria-hidden", "true");
@@ -2464,35 +2631,55 @@ function poofCloud(){ var c=el("div", null, "bosscloud"); c.setAttribute("aria-h
 function bossPicker(o){ // o = {store, save, player, base, onClose}
   var B=window.MathHeroBoss; if(!B || !B.BOSSES) return false;
   var base=o.base, d=dialog("heroBossPicker", "Boss challenge", o.onClose), card=d.card;
-  var head=el("div", null, "herohead"); head.appendChild(el("h2", "Boss challenge", "herotitle"));
-  var x=btn("Close", "heroBossPickerClose", "herobtn heroquiet"); x.onclick=function(){ d.close(); }; head.appendChild(x); card.appendChild(head);
-  card.appendChild(el("p", "Pick a boss. They get harder down the ladder, but you may try any one. Draw your bar models on paper. You can leave a fight any time.", "herohelp"));
-  var flags=B.defeated(o.store, o.player), grid=el("div", null, "bosspicker"); grid.id="heroBossList";
-  B.BOSSES.forEach(function(bd){
-    var b=btn("", "heroBoss-"+bd.id, "bosscard"); b.setAttribute("data-boss", bd.id); b.setAttribute("data-stars", String(bd.stars));
-    var fig=el("span", null, "bosscardart"); fig.appendChild(img(base + "boss-" + bd.id + ".webp")); b.appendChild(fig);
-    b.appendChild(el("span", bd.name, "bossname"));
-    var st=el("span", stars(bd.stars), "bossstars"); st.setAttribute("aria-hidden", "true"); b.appendChild(st);
-    if(flags[bd.id]) b.appendChild(el("span", "Defeated", "bossdefeated"));
-    b.setAttribute("aria-label", bd.name+", difficulty "+bd.stars+" of 6"+(flags[bd.id] ? ", defeated" : ""));
-    b.onclick=function(){ d.close(true); boss({store:o.store, save:o.save, player:o.player, base:base, boss:bd, onClose:function(){ bossPicker(o); }}); };
-    grid.appendChild(b);
-  });
-  card.appendChild(grid); d.show(); return d;
+  var partner = C.getPartner ? C.getPartner(o.store, o.player) : null, selMode="solo";
+  var MODES=[["solo","Solo","heroModeSolo"],["assist","Co-op: Assist","heroModeAssist"],["turns","Co-op: 2-Player Turns","heroModeTurns"]];
+  function draw(){
+    card.innerHTML="";
+    var head=el("div", null, "herohead"); head.appendChild(el("h2", "Boss challenge", "herotitle"));
+    var x=btn("Close", "heroBossPickerClose", "herobtn heroquiet"); x.onclick=function(){ d.close(); }; head.appendChild(x); card.appendChild(head);
+    card.appendChild(el("p", "Pick a boss. They get harder down the ladder, but you may try any one. Draw your bar models on paper. You can leave a fight any time.", "herohelp"));
+    if(partner){
+      var modes=el("div", null, "herocoopmodes"); modes.id="heroCoopModes"; modes.setAttribute("role", "group"); modes.setAttribute("aria-label", "Play mode");
+      MODES.forEach(function(m){ var b=btn(m[1], m[2], "herobtn herotoggle heromodebtn"); b.setAttribute("data-mode", m[0]); b.setAttribute("aria-pressed", String(selMode===m[0]));
+        b.onclick=function(){ selMode=m[0]; draw(); }; modes.appendChild(b); });
+      card.appendChild(modes);
+    } else {
+      var link=btn("Import a Partner Hero for Co-op", "heroCoopImportLink", "herobtn heroquiet herocoopimport");
+      link.onclick=function(){ d.close(true); importPartner({store:o.store, save:o.save, player:o.player, base:base, onClose:function(){ bossPicker(o); }}); };
+      card.appendChild(link);
+    }
+    var flags=B.defeated(o.store, o.player), grid=el("div", null, "bosspicker"); grid.id="heroBossList";
+    B.BOSSES.forEach(function(bd){
+      var b=btn("", "heroBoss-"+bd.id, "bosscard"); b.setAttribute("data-boss", bd.id); b.setAttribute("data-stars", String(bd.stars));
+      var fig=el("span", null, "bosscardart"); fig.appendChild(img(base + "boss-" + bd.id + ".webp")); b.appendChild(fig);
+      b.appendChild(el("span", bd.name, "bossname"));
+      var st=el("span", stars(bd.stars), "bossstars"); st.setAttribute("aria-hidden", "true"); b.appendChild(st);
+      if(flags[bd.id]) b.appendChild(el("span", "Defeated", "bossdefeated"));
+      b.setAttribute("aria-label", bd.name+", difficulty "+bd.stars+" of 6"+(flags[bd.id] ? ", defeated" : ""));
+      b.onclick=function(){ d.close(true); boss({store:o.store, save:o.save, player:o.player, base:base, boss:bd, mode:(partner ? selMode : "solo"), partner:partner, onClose:function(){ bossPicker(o); }}); };
+      grid.appendChild(b);
+    });
+    card.appendChild(grid); d.refocus();
+  }
+  draw(); d.show(); return d;
 }
-function boss(o){ // o = {store, save, player, base, boss, onClose}
+function boss(o){ // o = {store, save, player, base, boss, mode, partner, onClose}
   var B=window.MathHeroBoss; if(!B || !o.boss) return false;
   var base=o.base, bd=o.boss, d=dialog("heroBoss", "Boss challenge: "+bd.name, o.onClose), card=d.card;
-  // qIndex = the question on screen; asked = how many strikes have landed (also the crit pattern index); the fight loops
-  // the question bank until bossHp (real damage) reaches 0. playerHp/pmax are the hero's real arena HP.
-  var qs=bd.questions, qIndex=0, asked=0, won=false, rewardInfo=null;
-  var pmax=(B.playerMaxHp ? B.playerMaxHp(C.heroOf(o.store, o.player)) : 100), playerHp=pmax, bossHp=bd.hp;
+  var mode = (o.mode==="assist" || o.mode==="turns") && o.partner ? o.mode : "solo"; // Co-op only with a saved Partner Hero
+  var partner = mode==="solo" ? null : o.partner, coop = mode!=="solo";
+  // qIndex = Hero 1's question; q2 = the Partner's question (2-Player Turns); asked = strikes landed (also the crit index);
+  // the fight loops the bank(s) until the boss HP reaches 0. playerHp/pmax = the (team) arena HP; bossMax = the boss HP cap.
+  var qs=bd.questions, qIndex=0, q2=0, asked=0, won=false, rewardInfo=null, turn="hero", seat2Friendly=false, seat2Qs=bd.questions;
+  var pmax = coop ? (B.teamMaxHp ? B.teamMaxHp(C.heroOf(o.store, o.player), partner) : 100) : (B.playerMaxHp ? B.playerMaxHp(C.heroOf(o.store, o.player)) : 100);
+  var playerHp=pmax, bossMax = coop ? (B.coopBossHp ? B.coopBossHp(bd) : bd.hp) : bd.hp, bossHp=bossMax;
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   card.classList.add("herobattle", "heroboss");
   var timers=[]; // the pending impact / defeat timeouts, cleared on each redraw so a stale one cannot fire after Next or a retry
   function later(fn, ms){ var t=setTimeout(function(){ var k=timers.indexOf(t); if(k>=0) timers.splice(k,1); fn(); }, ms); timers.push(t); return t; }
   function clearTimers(){ while(timers.length) clearTimeout(timers.pop()); }
   function H(){ return C.heroOf(o.store, o.player); }
+  function finishIfDead(){ if(bossHp<=0 && !won){ won=true; rewardInfo=B.grantWin(o.store, o.player, bd.id); if(o.save) o.save(o.store); } return won; } // rewards + gear + defeated flag, once; never touches the partner
   function rewardChip(kind, n){ var c=el("span", null, "rewardchip rewardchip-"+kind); c.appendChild(matIcon(kind));
     c.appendChild(el("b", "+"+n, "rewardnum")); c.appendChild(el("span", (C.MAT[kind] ? C.MAT[kind].name : kind), "rewardname")); return c; }
   function refreshBossPortrait(){ var h=H(), pimg=card.querySelector("#heroBossHero"); // after a look-tier change on Equip
@@ -2523,18 +2710,19 @@ function boss(o){ // o = {store, save, player, base, boss, onClose}
     if(rew.drop) box.appendChild(dropTile(rew.drop));
     return box;
   }
-  function arenaOpts(extra){ // the Boss Challenge ids / labels for the shared arena stage
+  function arenaOpts(extra){ // the Boss Challenge ids / labels for the shared arena stage (team health + both figures in Co-op)
     return Object.assign({stageCls:"bossstage", playerHp:playerHp, playerMax:pmax, playerHpId:"heroPlayerHp", playerHpTextId:"heroPlayerHpText", heroId:"heroBossHero",
-      oppImg:base+"boss-"+bd.id+".webp", oppName:bd.name, oppHp:bossHp, oppMax:bd.hp, oppHpId:"heroBossHp", oppHpTextId:"heroBossHpText",
-      oppFigId:"heroBossFig", strikeCls:"bossstrikebox", strikeId:"heroBossStrike", fxId:"heroBossArenaFx"}, extra||{});
+      oppImg:base+"boss-"+bd.id+".webp", oppName:bd.name, oppHp:bossHp, oppMax:bossMax, oppHpId:"heroBossHp", oppHpTextId:"heroBossHpText",
+      oppFigId:"heroBossFig", strikeCls:"bossstrikebox", strikeId:"heroBossStrike", fxId:"heroBossArenaFx",
+      partner:partner, partnerId:"heroBossPartner", coop:(coop ? mode : null), playerName:(coop ? "Team" : null), playerAria:(coop ? "Team health" : null)}, extra||{});
   }
   function victory(){
     clearTimers(); card.innerHTML=""; var h=H();
     var head=el("div", null, "herohead"); head.appendChild(el("h2", "Boss defeated!", "herotitle bosswintitle")); card.appendChild(head);
-    var A=arenaStage(h, base, arenaOpts({oppHp:0, win:true})); card.appendChild(A.el); // same left/right order: player left, boss right
+    var A=arenaStage(h, base, arenaOpts({oppHp:0, win:true})); card.appendChild(A.el); // same left/right order: player (and partner) left, boss right
     A.bossHp.wrap.classList.add("bossgonehp"); A.bossCol.appendChild(poofCloud()); // fade the lone boss HP bar and leave a soft pastel cloud where the boss was
     if(reduce){ A.bossFig.classList.add("bossgone"); }
-    else { A.bossFig.classList.add("bosspoof"); A.heroFig.classList.add("herohop"); A.el.appendChild(confetti()); } // the boss poofs into sparkles, the hero hops with confetti
+    else { A.bossFig.classList.add("bosspoof"); A.heroFig.classList.add("herohop"); if(A.partnerFig) A.partnerFig.classList.add("herohop"); A.el.appendChild(confetti()); } // the boss poofs, both heroes hop with confetti
     card.appendChild(el("p", bd.name+" is beaten. Every step you worked out on paper brought the boss down. You can fight any boss again whenever you like.", "qbendmsg")).id="heroBossWinMsg";
     card.appendChild(rewardsBox(rewardInfo));
     var foot=el("div", null, "herofoot"), done=btn("Back to the bosses", "heroBossWinDone", "herobtn herogo"); done.onclick=function(){ d.close(); }; foot.appendChild(done); card.appendChild(foot); d.refocus();
@@ -2547,71 +2735,102 @@ function boss(o){ // o = {store, save, player, base, boss, onClose}
     box.appendChild(el("p", "Rest and try again. Your hero needs a little rest. Nothing is lost.", "bossdefeatmsg"));
     card.appendChild(box);
     var foot=el("div", null, "herofoot");
-    var again=btn("Try again", "heroBossRetry", "herobtn herogo"); again.onclick=function(){ qIndex=0; asked=0; bossHp=bd.hp; won=false; playerHp=pmax; rewardInfo=null; render(); };
+    var again=btn("Try again", "heroBossRetry", "herobtn herogo"); again.onclick=function(){ qIndex=0; q2=0; asked=0; bossHp=bossMax; won=false; playerHp=pmax; rewardInfo=null; turn="hero"; render(); };
     var back=btn("Back to bosses", "heroBossDefeatBack", "herobtn heroquiet"); back.onclick=function(){ d.close(); };
     foot.appendChild(again); foot.appendChild(back); card.appendChild(foot); d.refocus();
+  }
+  function seat2Setup(){ // 2-Player Turns: a short card before the first question where Seat 2 picks its question level
+    clearTimers(); card.innerHTML="";
+    var head=el("div", null, "herohead"); head.appendChild(el("h2", bd.name, "herotitle"));
+    var lv=btn("Leave", "heroBossLeave", "herobtn heroquiet"); lv.onclick=function(){ d.close(); }; head.appendChild(lv); card.appendChild(head);
+    var box=el("div", null, "heroseat2"); box.id="heroSeat2Setup";
+    box.appendChild(el("p", "Two players! Hero 1 answers the boss questions. Partner, pick your questions:", "herohelp"));
+    var row=el("div", null, "herorow");
+    var same=btn("Same as boss", "heroSeat2Same", "herobtn herogo");
+    var easy=btn("Friendly / Easier", "heroSeat2Friendly", "herobtn herotoggle");
+    same.onclick=function(){ seat2Friendly=false; seat2Qs=bd.questions; q2=0; render(); };
+    easy.onclick=function(){ seat2Friendly=true; seat2Qs=(B.friendlyPool ? B.friendlyPool() : bd.questions); q2=0; render(); };
+    row.appendChild(same); row.appendChild(easy); box.appendChild(row);
+    card.appendChild(box); d.refocus();
   }
   function render(){
     clearTimers(); card.innerHTML=""; var h=H();
     var head=el("div", null, "herohead"); head.appendChild(el("h2", bd.name, "herotitle"));
     var lv=btn("Leave", "heroBossLeave", "herobtn heroquiet"); lv.onclick=function(){ d.close(); }; head.appendChild(lv); card.appendChild(head);
-    var prog = asked>=qs.length
-      ? el("p", "Question "+(asked+1)+" · Boss HP "+bossHp, "herohelp") // past the first pass: a running counter + the live boss HP
-      : el("p", "Question "+(qIndex+1)+" of "+qs.length+". Answer to strike. You never lose anything here, and you can leave any time.", "herohelp");
+    var prog = coop
+      ? el("p", "Work it out, then strike. You never lose anything here, and you can leave any time.", "herohelp")
+      : (asked>=qs.length ? el("p", "Question "+(asked+1)+" · Boss HP "+bossHp, "herohelp") // past the first pass: a running counter + the live boss HP
+         : el("p", "Question "+(qIndex+1)+" of "+qs.length+". Answer to strike. You never lose anything here, and you can leave any time.", "herohelp"));
     card.appendChild(prog).id="heroBossProg";
     var A=arenaStage(h, base, arenaOpts()); card.appendChild(A.el);
-    var bf=A.bossFig, hf=A.heroFig, strikeBox=A.strikeBox, fx=A.fx, bossRef=A.bossHp, playerRef=A.playerHp, bossCol=A.bossCol, playerCol=A.playerCol, stageEl=A.el;
+    var bf=A.bossFig, hf=A.heroFig, partnerFig=A.partnerFig, strikeBox=A.strikeBox, fx=A.fx, bossRef=A.bossHp, playerRef=A.playerHp, bossCol=A.bossCol, playerCol=A.playerCol, stageEl=A.el;
+    if(mode==="turns"){ var activeFig = turn==="hero" ? hf : partnerFig; if(activeFig) activeFig.classList.add("coopactive"); } // a gentle glow on whoever is up
     card.appendChild(el("p", "Draw the bars first.", "bosshint")).id="heroBossHint";
-    card.appendChild(el("p", qs[qIndex].q, "qbq")).id="heroBossQ";
+    if(mode==="turns"){ var banner=el("p", (turn==="hero" ? "Hero 1's turn" : "Partner's turn"), "heroturnbanner"); banner.id="heroTurnBanner"; banner.setAttribute("data-seat", turn); banner.setAttribute("aria-live", "polite"); card.appendChild(banner); }
+    var partnerTurn = mode==="turns" && turn==="partner", activeQ = partnerTurn ? seat2Qs[q2] : qs[qIndex];
+    card.appendChild(el("p", activeQ.q, "qbq")).id="heroBossQ";
     var ans=el("div", null, "qbans"), fb=el("p", "", "qbfb"); fb.id="heroBossFb"; fb.setAttribute("aria-live", "polite");
     var next=btn("Next", "heroBossNext", "herobtn herogo"); next.style.display="none";
-    next.onclick=function(){ if(won){ victory(); } else { qIndex=(qIndex+1)%qs.length; render(); } };
-    function strike(){
-      var s=B.strikeOf(H()), hit=B.hitDamage(H(), bd, asked+1), dmg=hit.dmg, crit=hit.crit, leg=s.rarity==="legendary";
-      bossHp=Math.max(0, bossHp-dmg); asked++; // the hero's real damage drains the boss; asked is also the crit-pattern index (1-based)
-      bossRef.bar.setAttribute("aria-valuenow", String(bossHp)); // aria set at once (kept as before); the fill drains at impact
-      hf.setAttribute("data-rarity", s.rarity); hf.classList.remove("herolunge"); void hf.offsetWidth; hf.classList.add("herolunge"); // 1. wind-up + forward dash-lunge
+    next.onclick=function(){ if(finishIfDead()){ victory(); return; } if(mode==="turns"){ turn=B.nextTurn(turn); } else { qIndex=(qIndex+1)%qs.length; } render(); };
+    function showNext(){ next.textContent = won ? "See your win" : "Next"; next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} } // ready at once: the animation never blocks it
+    function disableAns(){ Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; }); }
+    function visualStrike(attacker, fig, label, crit, fillTo, delay){ // the dash-lunge, the cross-arena projectile and the timed impact for one strike
+      var s=B.strikeOf(attacker), leg=s.rarity==="legendary";
+      fig.setAttribute("data-rarity", s.rarity); fig.classList.remove("herolunge"); void fig.offsetWidth; fig.classList.add("herolunge"); // 1. wind-up + forward dash-lunge
       arenaShoot(fx, B, s.rarity, s.cls, reduce); // 2. a projectile travels left to right across the arena
-      var fire=function(){ // 3. impact on the boss: strike, knockback, HP drain with the trailing ghost, floating damage number
+      var fire=function(){ // 3. impact on the boss: strike, knockback, HP drain with the trailing ghost, floating number
         strikeBox.className="bossstrikebox "+s.klass; strikeBox.innerHTML=B.svg(s.cls);
-        bf.classList.remove("bossmiss"); bf.classList.remove("bosshit"); void bf.offsetWidth; bf.classList.add("bosshit"); // drop a leftover bossmiss from an earlier miss so the knockback plays cleanly
-        setHp(bossRef, bossHp, bd.hp);
-        floatDmg(bossCol, (crit ? "CRIT! -"+dmg : "-"+dmg), crit, reduce); // the real damage; "CRIT!" on a crit hit
+        bf.classList.remove("bossmiss"); bf.classList.remove("bosshit"); void bf.offsetWidth; bf.classList.add("bosshit"); // drop a leftover bossmiss so the knockback plays cleanly
+        setHp(bossRef, fillTo, bossMax);
+        floatDmg(bossCol, label, crit, reduce);
         if(leg){ card.classList.add("bossshake"); stageEl.classList.add("hitstop"); // hit-stop pulse + dialog shake + a soft gold flash confined to the boss figure
           var flash=el("div", null, "bossflash"); bf.insertBefore(flash, strikeBox);
           later(function(){ stageEl.classList.remove("hitstop"); }, 110);
           later(function(){ card.classList.remove("bossshake"); if(flash.parentNode) flash.parentNode.removeChild(flash); }, 1500); }
       };
-      if(reduce) fire(); else later(fire, leg ? 560 : (s.rarity==="epic" ? 470 : 400)); // impact lands as the bolt reaches the boss (<=650ms after Check)
-      if(bossHp<=0 && !won){ won=true; rewardInfo=B.grantWin(o.store, o.player, bd.id); if(o.save) o.save(o.store); } // rewards + gear + defeated flag, once, at 0 HP
+      if(reduce) fire(); else later(fire, (delay||0) + (leg ? 560 : (s.rarity==="epic" ? 470 : 400)));
     }
     function correct(){
-      clearTimers(); strike(); fb.textContent="Yes! A clean hit."; fb.className="qbfb qbfb-ok"; // drop any impact still pending from a quick earlier try
-      Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; });
-      next.textContent = won ? "See your win" : "Next"; // the boss may fall before the last question in the bank
-      next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} // Next is ready at once: the animation never blocks it
+      clearTimers(); var hitNum=asked+1; // the crit-pattern index (1-based)
+      if(mode==="assist"){
+        var heroHit=B.hitDamage(H(), bd, hitNum), pdmg=B.partnerAssistDamage(partner, bd, hitNum); // Hero 1 strikes as solo, then the Partner assists
+        var afterHero=Math.max(0, bossHp-heroHit.dmg), afterBoth=Math.max(0, afterHero-pdmg);
+        bossHp=afterBoth; asked++; bossRef.bar.setAttribute("aria-valuenow", String(bossHp)); finishIfDead(); // both strikes count before deciding victory
+        visualStrike(H(), hf, (heroHit.crit ? "CRIT! -" : "-")+heroHit.dmg, heroHit.crit, afterHero, 0);
+        var assist=function(){ visualStrike(partner, partnerFig, "Partner -"+pdmg, false, afterBoth, 0); };
+        if(reduce) assist(); else later(assist, 280); // a short beat, then the partner's assist strike and readout
+      } else {
+        var attacker = partnerTurn ? partner : H(), fig = partnerTurn ? partnerFig : hf; // Turns: the active seat strikes with its full damage
+        var hit=B.hitDamage(attacker, bd, hitNum); bossHp=Math.max(0, bossHp-hit.dmg); asked++;
+        if(mode==="turns"){ if(turn==="hero") qIndex=(qIndex+1)%qs.length; else q2=(q2+1)%seat2Qs.length; } // advance only the seat that answered
+        bossRef.bar.setAttribute("aria-valuenow", String(bossHp)); finishIfDead();
+        visualStrike(attacker, fig, (hit.crit ? "CRIT! -" : "-")+hit.dmg, hit.crit, bossHp, 0);
+      }
+      fb.textContent="Yes! A clean hit."; fb.className="qbfb qbfb-ok"; disableAns(); showNext();
     }
     function miss(ptr){
       clearTimers(); fb.textContent="Not yet. "+ptr; fb.className="qbfb qbfb-no"; // drop any impact still pending from a quick earlier try
-      var bite=(B.bossHitDamage ? B.bossHitDamage(bd, H()) : 20); // the boss's real counter damage, softened by the hero's DEF
+      var bite = coop ? B.teamBossHitDamage(bd, H(), partner) : (B.bossHitDamage ? B.bossHitDamage(bd, H()) : 20); // the boss's counter, softened by the best DEF on the team
       playerHp=Math.max(0, playerHp-bite); playerRef.bar.setAttribute("aria-valuenow", String(playerHp)); // aria right away; the visual drain + the floating number wait for the impact
-      var hpNow=playerHp, dead=playerHp<=0;
-      counterAttack({fx:fx, enemyFig:bf, heroFig:hf, playerCol:playerCol, dmgText:"-"+bite, reduce:reduce, later:later, // the boss lunges, the counter orb crosses, then the timed guard + HP drain
-        onImpact:function(){ setHp(playerRef, hpNow, pmax); }}); // the input stays usable for a retry throughout
-      if(dead){ Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; }); // only a 0-HP miss disables input, for the calm rest
-        if(reduce) defeat(); else later(defeat, 560); }
+      var hpNow=playerHp, dead=playerHp<=0, guardFig = partnerTurn ? partnerFig : hf;
+      counterAttack({fx:fx, enemyFig:bf, heroFig:guardFig, playerCol:playerCol, dmgText:"-"+bite, reduce:reduce, later:later,
+        onImpact:function(){ setHp(playerRef, hpNow, pmax); }});
+      if(dead){ disableAns(); if(reduce) defeat(); else later(defeat, 560); return; } // only a 0-HP miss ends the fight, for the calm rest
+      if(mode==="turns"){ disableAns(); next.textContent="Next"; next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} } // the turn passes; this seat's missed question returns later (index not advanced)
+      // solo / assist: the input stays usable for a retry (no Next)
     }
     var inp=el("input", null, "qbinput"); inp.type="text"; inp.setAttribute("inputmode", "numeric"); inp.setAttribute("aria-label", "Your answer"); inp.id="heroBossInput";
     var chk=btn("Check", "heroBossCheck", "herobtn herogo");
-    chk.onclick=function(){ var r=B.check(bd, qIndex, inp.value); if(r.ok) correct(); else { miss(r.pointer); try{ inp.focus(); inp.select(); }catch(e){} } };
+    chk.onclick=function(){ var r = partnerTurn ? B.check({questions:seat2Qs}, q2, inp.value) : B.check(bd, qIndex, inp.value); if(r.ok) correct(); else { miss(r.pointer); try{ inp.focus(); inp.select(); }catch(e){} } };
     inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); chk.click(); } });
     ans.appendChild(inp); ans.appendChild(chk); card.appendChild(ans); card.appendChild(fb);
     var foot=el("div", null, "herofoot"); foot.appendChild(next); card.appendChild(foot); d.refocus();
   }
-  render(); d.show(); return true;
+  if(mode==="turns") seat2Setup(); else render();
+  d.show(); return true;
 }
 
-return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, battle:battle, bossPicker:bossPicker, boss:boss, portrait:portrait, portraitFig:portraitFig, cosmeticSvg:cosmeticSvg, itemTile:itemTile, xpBar:xpBar,
+return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, battle:battle, bossPicker:bossPicker, boss:boss, importPartner:importPartner, partnerAsk:partnerAsk, partnerCard:partnerCard, portrait:portrait, portraitFig:portraitFig, cosmeticSvg:cosmeticSvg, itemTile:itemTile, xpBar:xpBar,
   isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(true); }};
 })();
 
@@ -2671,6 +2890,17 @@ function later(card){
 // the carry-over from the Curlings pet runs the first time this player is seen on any page
 try{ var s0=C.normal(read("mathgames.hero.v1")), c0=C.carryOver(s0, read("mathgames.pet.v1"), who()); if(c0.done) save(c0.store); }catch(e){}
 newRun();
+// an incoming #hero=CQ1-... deep link (a scanned QR) on a game page: strip it at once (replaceState fires no hashchange, so
+// the page keeps its state) and, if valid and the hero is on with a player chosen, ask to add it as a Partner Hero for Co-op
+function handleHeroLink(){
+  var link = C.parseHeroLink ? C.parseHeroLink(location.hash) : null;
+  if(link===null) return;
+  try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+  var s=load(); if(!s.on || !C.clean(read("mathgames.player"))) return; // still stripped, but no dialog when off or no player
+  if(link.ok && MathHeroUI.partnerAsk && !MathHeroUI.isOpen()) MathHeroUI.partnerAsk({store:s, save:save, player:who(), base:BASE, link:link});
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", handleHeroLink); else handleHeroLink();
+window.addEventListener("hashchange", handleHeroLink);
 window.MathHeroGame={load:load, game:GAME};
 })();
 </script>
