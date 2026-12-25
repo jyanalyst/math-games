@@ -465,7 +465,7 @@ return {gameId:GAME_ID, key:KEY,
 .herocorner{box-sizing:border-box;max-width:640px;margin:18px auto;padding:18px 20px;border-radius:22px;background:linear-gradient(160deg,#f3f1ff,#e8f0ff);box-shadow:0 3px 12px #0002;text-align:left;color:var(--hr-ink)}
 .herocornertitle{margin:0 0 6px;font-size:24px}
 .herocornerbody{display:flex;gap:16px;align-items:center}
-.herocornerfig{flex:0 0 auto;width:132px;height:170px;padding:4px;border:0;border-radius:18px;background:radial-gradient(circle at 50% 40%,#3a4590,var(--hr-navy));cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.herocornerfig{flex:0 0 auto;width:132px;height:170px;padding:4px;border:0;border-radius:18px;background:radial-gradient(circle at 50% 38%,#ffffff,#eef3ff 66%,#e2ecff);cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
 .herocornerfig .heroportrait{max-width:100%;max-height:100%}
 .herocornerslots{display:flex;gap:8px;margin:8px 0}
 .herocornerslot .heroitem{width:48px;height:48px}
@@ -477,7 +477,7 @@ return {gameId:GAME_ID, key:KEY,
 .herovictory .herotitle{font-size:34px;color:#7a4c00;letter-spacing:.5px}
 .herokind,.herohelp{margin:4px 0 10px;color:var(--hr-soft);font-size:17px}
 .herotop{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.herofig{flex:0 0 auto;width:200px;height:250px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#3a4590,var(--hr-navy));display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.herofig{flex:0 0 auto;width:200px;height:250px;border-radius:20px;background:radial-gradient(circle at 50% 38%,#ffffff,#eef3ff 66%,#e2ecff);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .heroportrait{display:block;max-width:100%;max-height:100%;object-fit:contain}
 .heroinfo{flex:1 1 280px;min-width:0}
 .heroname{margin:0 0 6px;font-size:22px;font-weight:700}
@@ -582,13 +582,13 @@ return {gameId:GAME_ID, key:KEY,
 .qbsvg .qbrays line,.qbsvg .qbvolley line{stroke-width:4;stroke-linecap:round}
 .qbsvg .qbstarshape,.qbsvg .qbvolley polygon{stroke:none}
 .qbsvg .qbflourish{fill:none;stroke:#ffd76a;stroke-width:3;opacity:0}
-.qbstrike-rare .qbsvg{transform:scale(.68)}
+.qbstrike-rare .qbsvg{transform:scale(.92)}
 .qbstrike-rare .qbslash path,.qbstrike-rare .qbrays line,.qbstrike-rare .qbvolley line{stroke:#8fb3ff}
 .qbstrike-rare .qbstarshape,.qbstrike-rare .qbvolley polygon{fill:#8fb3ff}
-.qbstrike-epic .qbsvg{transform:scale(.9);filter:drop-shadow(0 0 6px #b98bff)}
+.qbstrike-epic .qbsvg{transform:scale(1.12);filter:drop-shadow(0 0 7px #b98bff)}
 .qbstrike-epic .qbslash path,.qbstrike-epic .qbrays line,.qbstrike-epic .qbvolley line{stroke:#c58bff}
 .qbstrike-epic .qbstarshape,.qbstrike-epic .qbvolley polygon{fill:#c58bff}
-.qbstrike-legendary .qbsvg{transform:scale(1.18);filter:drop-shadow(0 0 14px #ffcf5e) drop-shadow(0 0 28px #ffae2e)}
+.qbstrike-legendary .qbsvg{transform:scale(1.4);filter:drop-shadow(0 0 14px #ffcf5e) drop-shadow(0 0 28px #ffae2e)}
 .qbstrike-legendary .qbslash path,.qbstrike-legendary .qbrays line,.qbstrike-legendary .qbvolley line{stroke:#ffcf5e}
 .qbstrike-legendary .qbstarshape,.qbstrike-legendary .qbvolley polygon{fill:#ffcf5e}
 .qbstrike-legendary .qbslash path{stroke-width:9}
@@ -617,15 +617,36 @@ return {gameId:GAME_ID, key:KEY,
 .bossstars{font-size:15px;color:#f59e0b;letter-spacing:1px}
 .bossdefeated{display:inline-block;padding:2px 10px;border-radius:999px;background:#2f6b1f;color:#fff;font-size:13px;font-weight:800}
 .heroboss .herohelp{margin:2px 0 10px}
-.bossstage{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:4px 0 10px}
-.bossfig{position:relative;flex:0 0 auto;width:180px;height:180px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#4a2b6b,#241032);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+/* the arena stage: PLAYER column on the LEFT, a middle space, BOSS column on the RIGHT; a pastel starlit backdrop, nothing covers the controls below */
+.bossstage{position:relative;overflow:hidden;display:flex;flex-wrap:nowrap;align-items:flex-end;justify-content:space-between;gap:8px;margin:6px 0 12px;padding:16px 14px 12px;border-radius:22px;background:linear-gradient(170deg,#eef3ff 0%,#f6edff 55%,#ffeef6 100%)}
+.bossbackdrop{position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.9;background:radial-gradient(2px 2px at 14% 22%,#fff 50%,transparent 52%),radial-gradient(2px 2px at 32% 12%,#fff 50%,transparent 52%),radial-gradient(2.4px 2.4px at 54% 24%,#fde9a8 50%,transparent 52%),radial-gradient(2px 2px at 72% 14%,#fff 50%,transparent 52%),radial-gradient(1.8px 1.8px at 86% 30%,#cfe0ff 50%,transparent 52%),radial-gradient(2px 2px at 44% 8%,#ffd9ec 50%,transparent 52%)}
+.bosscol{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}
+.bossarena-mid{flex:1 1 auto;min-width:8px}
+.bossarenafx{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:3}
+/* crisp RPG HUD bars: name + "100 / 100" readout, a main fill and a lighter gold trailing ghost that lags about 0.35s */
+.hpbar{box-sizing:border-box;width:100%;max-width:210px}
+.hpbar-boss{max-width:240px}
+.hphead{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:3px}
+.hpname{font-size:14px;font-weight:800;color:var(--hr-ink);line-height:1.12;flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.hptext{font-size:13px;font-weight:700;color:var(--hr-soft);font-variant-numeric:tabular-nums;flex:0 0 auto;padding-top:1px}
+.hptrack{position:relative;height:18px;border-radius:999px;background:#e7e2f0;overflow:hidden;box-shadow:inset 0 1px 2px #0002}
+.hptrack i{position:absolute;left:0;top:0;height:100%;border-radius:999px}
+.hpghost{background:linear-gradient(90deg,#ffe08a,#ffc24a);transition:width .55s ease-out .35s}
+.hpfill{transition:width .3s ease-out}
+.hpbar-player .hptrack{border:2px solid #9fe6c4}
+.hpbar-player .hpfill{background:linear-gradient(90deg,#8ff0c0,#39c884)}
+.hpbar-boss .hptrack{border:2px solid #e3a3a3}
+.hpbar-boss .hpfill{background:linear-gradient(90deg,#ff7a7a,#d81d1d)}
+/* the figures: pastel and kawaii, with a soft oval ground shadow and a gentle idle bob */
+.bossfig{position:relative;flex:0 0 auto;width:168px;height:168px;border-radius:20px;background:radial-gradient(circle at 50% 38%,#fff,#ffe9f4 70%,#ffd9ec);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;box-shadow:inset 0 -6px 14px #00000010}
 .bossart{display:block;max-width:100%;max-height:100%;object-fit:contain}
-.bosshpwrap{flex:1 1 170px;min-width:150px}
-.bosshp{min-height:22px}
-.bosshpbar{height:22px;border-radius:999px;background:#efd9d9;overflow:hidden;border:2px solid #c98b8b}
-.bosshpbar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#ff5a5a,#c81d1d);transition:width .8s ease-out}
-.bosshero{width:150px;height:188px}
-.bossstrikebox{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.bosshero{width:150px;height:188px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#fff,#eaf1ff 70%,#d9e6ff);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;box-shadow:inset 0 -6px 14px #00000010}
+.bosscol .heroportraitwrap{width:100%;height:100%}
+.bossfig::after,.bosshero::after{content:"";position:absolute;left:14%;bottom:6px;width:72%;height:12px;border-radius:50%;background:radial-gradient(ellipse at center,#00000026,transparent 70%);z-index:0}
+.bossstage .heroportrait,.bossstage .bossart{animation:bossbob 2.4s ease-in-out infinite}
+.bossstage .bossart{animation-duration:2.6s}
+@keyframes bossbob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012)}}
+.bossstrikebox{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
 .bossstrikebox .bosssvg{width:100%;height:100%;overflow:visible}
 .bosshint{margin:6px 0 2px;text-align:center;font-size:17px;font-weight:700;color:#5a4bd6}
 .heroboss .qbq{margin:4px 0 12px}
@@ -633,7 +654,7 @@ return {gameId:GAME_ID, key:KEY,
 .bosswin{margin-bottom:6px}
 /* the boss hit-reel (recoil + flash), a gentle boss move on a miss, the Legendary dialog shake and the soft gold flash confined to the boss figure */
 .bosshit{animation:bosshit .45s ease-out}
-@keyframes bosshit{0%{transform:none;filter:none}20%{transform:translateX(10px) scale(.96);filter:brightness(2) saturate(.4)}60%{transform:translateX(-6px)}100%{transform:none;filter:none}}
+@keyframes bosshit{0%{transform:none;filter:none}20%{transform:translateX(9px) scale(.97);filter:brightness(1.2) saturate(1.05)}60%{transform:translateX(-5px)}100%{transform:none;filter:none}}
 .bossmiss{animation:bossmiss .5s ease-in-out}
 @keyframes bossmiss{0%,100%{transform:none}25%{transform:translateX(-8px) rotate(-2deg)}50%{transform:translateX(8px) rotate(2deg)}75%{transform:translateX(-4px)}}
 .bossflash{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at 50% 42%,#ffe08a,#f2b24a 48%,rgba(242,178,74,0) 80%);opacity:0;animation:bossflash 1.3s ease-out}
@@ -654,7 +675,7 @@ return {gameId:GAME_ID, key:KEY,
 .bossstrike-epic .bosssvg{transform:scale(.82);filter:drop-shadow(0 0 7px #b98bff)}
 .bossstrike-epic .bossslash path,.bossstrike-epic .bossrays line,.bossstrike-epic .bossvolley line,.bossstrike-epic .bossbow{stroke:#c58bff}
 .bossstrike-epic .bossstarshape,.bossstrike-epic .bossvolley polygon{fill:#c58bff}
-.bossstrike-legendary .bosssvg{transform:scale(1.5);filter:drop-shadow(0 0 16px #ffcf5e) drop-shadow(0 0 34px #ffae2e)}
+.bossstrike-legendary .bosssvg{transform:scale(1.2);filter:drop-shadow(0 0 16px #ffcf5e) drop-shadow(0 0 34px #ffae2e)}
 .bossstrike-legendary .bossslash path,.bossstrike-legendary .bossrays line,.bossstrike-legendary .bossvolley line,.bossstrike-legendary .bossbow{stroke:#ffcf5e}
 .bossstrike-legendary .bossstarshape,.bossstrike-legendary .bossvolley polygon{fill:#ffcf5e}
 .bossstrike-legendary .bossslash path{stroke-width:11}
@@ -674,7 +695,7 @@ return {gameId:GAME_ID, key:KEY,
 .bossstrike-legendary .ba4{animation-delay:.3s}
 .bossstrike-legendary .bosssparks circle{animation:bossspark 1.3s ease-out}
 @keyframes bosspop{0%{opacity:.25;transform:scale(.5)}60%{opacity:1}}
-@keyframes bossgrow{0%{opacity:.2;transform:scale(.4)}45%{opacity:1;transform:scale(1.65)}100%{transform:scale(1.5)}}
+@keyframes bossgrow{0%{opacity:.2;transform:scale(.4)}45%{opacity:1;transform:scale(1.32)}100%{transform:scale(1.2)}}
 @keyframes bosscharge{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1)}60%{opacity:.5}100%{opacity:1}}
 @keyframes bossslash{0%{opacity:0;transform:translate(-26px,18px) scale(.6)}45%{opacity:.4}55%{opacity:1;transform:none}100%{opacity:1}}
 @keyframes bossgather{0%{opacity:0;transform:scale(2.4)}45%{opacity:1;transform:scale(1)}100%{opacity:1}}
@@ -682,8 +703,203 @@ return {gameId:GAME_ID, key:KEY,
 @keyframes bossdraw{0%{opacity:0;transform:scaleX(.2)}40%{opacity:1;transform:scaleX(1)}100%{opacity:1}}
 @keyframes bossfly{0%{opacity:0;transform:translateX(-60px)}50%{opacity:0}70%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes bossspark{0%{opacity:0;transform:scale(.2)}55%{opacity:0}70%{opacity:1;transform:scale(1.4)}100%{opacity:.8;transform:scale(1)}}
-@media (max-width:600px){.herofig{width:150px;height:190px}.heroslots{grid-template-columns:repeat(2,minmax(0,1fr))}.herocode{font-size:22px}.bosspicker{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob,.bosshpbar i{transition:none}.herolevelup{animation:none}.qbstrike .qbsvg,.qbstrike-legendary .qbslash,.qbstrike-legendary .qbstar,.qbstrike-legendary .qbarrow,.qbstrike-legendary .qbflourish{animation:none}.bosshit,.bossmiss,.bossshake,.bossstrike .bosssvg,.bossstrike-legendary .bosscharge,.bossstrike-legendary .bossslash,.bossstrike-legendary .bossgather circle,.bossstrike-legendary .bossstar,.bossstrike-legendary .bossbow,.bossstrike-legendary .ba,.bossstrike-legendary .bosssparks circle{animation:none}.bossflash{animation:none;opacity:0}}
+/* ===== 10/10 arena fight choreography (pure CSS + inline SVG, all confined to the stage or the figures) ===== */
+.arenasvg,.arenasvg g,.arenasvg circle,.arenasvg polygon,.arenasvg path,.arenasvg ellipse,.arenasvg line,.arenasvg rect{transform-box:fill-box;transform-origin:center}
+/* the hero wind-up + forward dash-lunge toward the centre (escalates by rarity), and the shimmer-shield recoil on a miss */
+.herolunge{animation:herolunge .6s ease-out}
+.herolunge[data-rarity="epic"]{animation-duration:.66s}
+.herolunge[data-rarity="legendary"]{animation:herolungeL .8s ease-out}
+.herolunge[data-rarity="epic"] .heroportraitwrap{animation:herocharge .66s ease-out}
+.herolunge[data-rarity="legendary"] .heroportraitwrap{animation:herochargeL .8s ease-out}
+.heroguard{animation:heroguard .5s ease-in-out}
+@keyframes herolunge{0%{transform:none}18%{transform:translateX(-10px) rotate(-3deg)}48%{transform:translateX(26px) rotate(3deg)}70%{transform:translateX(14px)}100%{transform:none}}
+@keyframes herolungeL{0%{transform:none}14%{transform:translateX(-14px) rotate(-4deg) scale(1.03)}46%{transform:translateX(36px) rotate(4deg) scale(1.05)}72%{transform:translateX(18px)}100%{transform:none}}
+@keyframes herocharge{0%,100%{filter:none}40%{filter:drop-shadow(0 0 10px #ffd98a)}}
+@keyframes herochargeL{0%,100%{filter:none}45%{filter:drop-shadow(0 0 14px #ffcf5e) drop-shadow(0 0 24px #ffae2e)}}
+@keyframes heroguard{0%,100%{transform:none}30%{transform:translateX(-12px) rotate(-2deg)}60%{transform:translateX(-4px)}}
+/* Rare/Epic: a compact bolt box that flies the WHOLE gap from the hero (left) into the boss (right).
+   Legendary: a full-stage SVG spanning hero to boss. The boss counter puff flies right to left back to the hero. */
+.arenafx{position:absolute;top:20%;bottom:4%;left:0;width:34%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.arenafx .arenasvg{width:96%;height:92%;overflow:visible}
+.arenafx-epic .arenasvg{filter:drop-shadow(0 0 6px #b98bff)}
+.arenafx-legendary{left:0;right:0;top:0;bottom:0;width:auto}
+.arenafx-legendary .arenasvg{width:100%;height:100%}
+.arenafx-rare{animation:arenafly .48s ease-in forwards}
+.arenafx-epic{animation:arenafly .54s ease-in forwards}
+.arenafx-counter{left:auto;right:0;width:30%;animation:arenaflyC .6s ease-in forwards}
+@keyframes arenafly{0%{left:-8%;opacity:0}16%{opacity:1}86%{opacity:1}100%{left:72%;opacity:.98}}
+@keyframes arenaflyC{0%{right:-8%;opacity:0}16%{opacity:1}100%{right:66%;opacity:.92}}
+/* Rare: a single star-bolt. Epic: a charged twin bolt. */
+.arenasvg .afxstar{fill:#ffd98a;stroke:none}
+.arenasvg .afxtrail path{fill:none;stroke:#ffe6b0;stroke-width:3;stroke-linecap:round;opacity:.8}
+.arenafx-rare .afxstar{fill:#8fb3ff}
+.arenafx-rare .afxtrail path{stroke:#bcd0ff}
+.arenafx-epic .afxstar{fill:#c58bff}
+.arenafx-epic .afxtrail path{stroke:#e0c3ff}
+.arenafx .afxbolt{animation:afxspin .5s linear}
+.arenafx .afxbolt2{opacity:.85}
+@keyframes afxspin{0%{transform:rotate(-30deg) scale(.7)}100%{transform:rotate(20deg) scale(1)}}
+.arenafx-counter .afxpuff circle{fill:#ffc6e0}
+.arenafx-counter .afxsparkle circle{fill:#fff1a8}
+.arenafx-counter .arenasvg{animation:afxpuffin .5s ease-out}
+@keyframes afxpuffin{0%{transform:scale(.4);opacity:.3}60%{opacity:1}100%{transform:scale(1)}}
+/* Legendary signature: Bunny "Starlight Ribbon Nova" (twin ribbon arcs into a starburst) */
+.arenafx-sig-warrior .sigribbon path{fill:none;stroke-width:5;stroke-linecap:round;stroke:#ffd27a}
+.arenafx-sig-warrior .sigribbon-b path{stroke:#ffb0d0}
+.arenafx-sig-warrior .signovastar{fill:#ffd45e}
+.arenafx-sig-warrior .sigministar{fill:#fff0b0}
+.arenafx-sig-warrior .sigspark circle{fill:#ff9ec8}
+.arenafx-sig-warrior .arenasvg{filter:drop-shadow(0 0 8px #ffcf5e)}
+.arenafx-sig-warrior .sigribbon-a{animation:sigsweepA .72s ease-out}
+.arenafx-sig-warrior .sigribbon-b{animation:sigsweepB .72s ease-out}
+.arenafx-sig-warrior .signova{animation:signova .72s ease-out .28s both}
+@keyframes sigsweepA{0%{opacity:0;transform:translateX(-72px) rotate(-26deg)}40%{opacity:1}100%{opacity:.95;transform:none}}
+@keyframes sigsweepB{0%{opacity:0;transform:translateX(-72px) rotate(26deg)}40%{opacity:1}100%{opacity:.95;transform:none}}
+@keyframes signova{0%{opacity:0;transform:scale(.2) rotate(-40deg)}60%{opacity:1;transform:scale(1.2) rotate(6deg)}100%{opacity:1;transform:scale(1)}}
+/* Legendary signature: Kitten "Celestial Heart Meteor" (magic circle, prism beam, orbiting heart-stars, supernova) */
+.arenafx-sig-mage .sigcircle circle{fill:none;stroke:#c9a3ff;stroke-width:3}
+.arenafx-sig-mage .sigcircle line{stroke:#c9a3ff;stroke-width:3;stroke-linecap:round}
+.arenafx-sig-mage .sigbeam polygon{fill:#d7b3ff}
+.arenafx-sig-mage .sigheart{fill:#ff9ec8}
+.arenafx-sig-mage .sigministar{fill:#fff0b0}
+.arenafx-sig-mage .sigburst{fill:none;stroke:#e9d4ff;stroke-width:3}
+.arenafx-sig-mage .signovastar{fill:#ffd45e}
+.arenafx-sig-mage .arenasvg{filter:drop-shadow(0 0 8px #c9a3ff)}
+.arenafx-sig-mage .sigcircle{animation:sigspin .72s linear}
+.arenafx-sig-mage .sigbeam{transform-origin:left center;animation:sigbeam .5s ease-out .18s both}
+.arenafx-sig-mage .sigorbit{animation:sigorbit .72s ease-out}
+.arenafx-sig-mage .sigsuper{animation:signova .6s ease-out .34s both}
+@keyframes sigspin{0%{opacity:0;transform:rotate(-120deg) scale(.5)}30%{opacity:1}100%{opacity:1;transform:rotate(40deg) scale(1)}}
+@keyframes sigbeam{0%{opacity:0;transform:scaleX(.2)}100%{opacity:1;transform:none}}
+@keyframes sigorbit{0%{opacity:0;transform:scale(.4) rotate(-40deg)}100%{opacity:1;transform:none}}
+/* Legendary signature: Puppy "Starfall Ribbon Barrage" (a 3-wave fan of star-tipped arrows, 3 staggered ring impacts) */
+.arenafx-sig-ranger .sigarrow path{fill:none;stroke:#ffcf5e;stroke-width:3;stroke-linecap:round}
+.arenafx-sig-ranger .sigtip{fill:#ffd45e}
+.arenafx-sig-ranger .sigbow{fill:none;stroke:#ffd27a;stroke-width:4;stroke-linecap:round;animation:sigbow .5s ease-out both}
+.arenafx-sig-ranger .sigring{fill:none;stroke:#ff9ec8;stroke-width:3}
+.arenafx-sig-ranger .sigministar{fill:#fff0b0}
+.arenafx-sig-ranger .arenasvg{filter:drop-shadow(0 0 7px #ffcf5e)}
+@keyframes sigbow{0%{opacity:0;transform:scaleY(.3)}100%{opacity:1;transform:none}}
+.arenafx-sig-ranger .sigw1{animation:sigfly .5s ease-out both}
+.arenafx-sig-ranger .sigw2{animation:sigfly .5s ease-out .12s both}
+.arenafx-sig-ranger .sigw3{animation:sigfly .5s ease-out .24s both}
+.arenafx-sig-ranger .sigr1{animation:sigring .5s ease-out .34s both}
+.arenafx-sig-ranger .sigr2{animation:sigring .5s ease-out .46s both}
+.arenafx-sig-ranger .sigr3{animation:sigring .5s ease-out .58s both}
+.arenafx-sig-ranger .sigs1{animation:signova .5s ease-out .4s both}
+@keyframes sigfly{0%{opacity:0;transform:translateX(-84px)}40%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes sigring{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(2.2)}}
+/* Epic+ expanding shockwave ring on impact (confined to the boss figure); hit-stop pulse pauses the arena motion briefly */
+.bossstrikebox.bossstrike-epic::after,.bossstrikebox.bossstrike-legendary::after{content:"";position:absolute;left:50%;top:48%;width:28%;height:28%;margin:-14% 0 0 -14%;border-radius:50%;border:3px solid #ffd98a;opacity:0;animation:bossshock .6s ease-out}
+.bossstrikebox.bossstrike-epic::after{border-color:#d7b3ff}
+@keyframes bossshock{0%{opacity:.85;transform:scale(.3)}100%{opacity:0;transform:scale(2.4)}}
+.bossstage.hitstop .herofig,.bossstage.hitstop .bossfig,.bossstage.hitstop .arenafx,.bossstage.hitstop .heroportrait,.bossstage.hitstop .bossart{animation-play-state:paused}
+/* floating damage numbers that rise from the boss (and a gentle one near the player on a miss) */
+.bossdmg{position:absolute;left:50%;top:26%;transform:translateX(-50%);z-index:5;white-space:nowrap;font-size:23px;font-weight:900;color:#e23b3b;text-shadow:-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,2px 2px 0 #fff,0 0 7px #fff;pointer-events:none;animation:bossdmg 1.1s ease-out forwards}
+.bossdmg-crit{font-size:28px;color:#ffac10;text-shadow:-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,2px 2px 0 #fff,0 0 9px #ffd98a}
+.bosscol-player .bossdmg{color:#2f8f5a;top:30%}
+@keyframes bossdmg{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}22%{opacity:1;transform:translate(-50%,-2px) scale(1.12)}100%{opacity:0;transform:translate(-50%,-36px) scale(1)}}
+/* victory: the boss poofs into pastel sparkles, the hero hops with pastel confetti (all inside the stage) */
+.bosspoof{animation:bosspoof 1s ease-out forwards}
+.bossfig.bosspoof::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 50% 46%,#fff 0%,#ffe3f1 30%,transparent 62%);opacity:0;z-index:1;animation:bosspoofspark 1s ease-out forwards}
+.bossgone{opacity:.25;transform:scale(.6)}
+@keyframes bosspoof{0%{transform:none;opacity:1}40%{transform:scale(1.06)}100%{transform:scale(.22);opacity:0}}
+@keyframes bosspoofspark{0%{opacity:0;transform:scale(.3)}40%{opacity:.8;transform:scale(1.1)}100%{opacity:0;transform:scale(1.7)}}
+.herohop{animation:herohop 1s ease-in-out 2}
+@keyframes herohop{0%,100%{transform:translateY(0)}30%{transform:translateY(-16px) rotate(-3deg)}60%{transform:translateY(0)}80%{transform:translateY(-8px) rotate(3deg)}}
+.bossconfetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.cfpiece{position:absolute;top:-8%;width:9px;height:14px;border-radius:2px;animation:cffall 1.5s ease-in forwards}
+.cfa{background:#ff9ec8}.cfb{background:#9fe6c4}.cfc{background:#ffd45e}.cfd{background:#b9a3ff}.cfe{background:#8fc7ff}
+@keyframes cffall{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}100%{opacity:1;transform:translateY(240px) rotate(300deg)}}
+/* victory: the lone boss HP bar fades away with the boss, and a soft pastel poof cloud lingers where the boss stood */
+.bossgonehp{animation:bossfadehp 1.2s ease-out .45s forwards}
+@keyframes bossfadehp{0%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+.bosscloud{position:absolute;left:50%;bottom:8%;width:62%;height:52%;transform:translateX(-50%);pointer-events:none;z-index:1;border-radius:50%;background:radial-gradient(circle at 50% 58%,rgba(255,255,255,.8),rgba(255,227,241,.66) 44%,transparent 72%);animation:bosscloud 1.4s ease-out both}
+.bosscloud::before{content:"";position:absolute;inset:0;background:radial-gradient(3px 3px at 24% 40%,#ff9ec8 50%,transparent 52%),radial-gradient(3px 3px at 72% 32%,#ffd45e 50%,transparent 52%),radial-gradient(2.6px 2.6px at 54% 66%,#9fd0ff 50%,transparent 52%),radial-gradient(2.6px 2.6px at 38% 20%,#b9a3ff 50%,transparent 52%)}
+@keyframes bosscloud{0%{opacity:0;transform:translate(-50%,8px) scale(.5)}40%{opacity:1}100%{opacity:.85;transform:translateX(-50%) scale(1)}}
+/* the calm rest state when the player's HP reaches 0 (nothing is lost, no defeated flag) */
+.bossdefeat{display:flex;flex-direction:column;align-items:center;gap:12px;margin:10px 0;padding:18px;border-radius:20px;background:linear-gradient(170deg,#eef3ff,#f6edff)}
+.bossrest{background:radial-gradient(circle at 50% 40%,#fff,#eaf1ff 70%,#d9e6ff)}
+.bossrest .heroportrait{animation:bossbob 3s ease-in-out infinite}
+.bossdefeatmsg{margin:0;text-align:center;font-size:20px;font-weight:700;color:#5a4bd6;max-width:440px}
+/* the victory rewards and the material icons */
+.bossrewards{margin:10px 0 0;padding:14px 16px;border-radius:18px;background:#fff8e6;border:2px solid #f5cf7a;text-align:center}
+.bossrewardshead{margin:0 0 8px;font-size:16px;font-weight:800;color:#7a4c00;text-transform:uppercase;letter-spacing:1px}
+.bossrewardrow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.rewardchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;background:#fff;border:2px solid #f0dca0;font-size:17px}
+.rewardnum{font-size:20px;font-weight:800;color:#7a4c00}
+.rewardname{font-weight:700;color:var(--hr-soft)}
+.bossnewoutfit{margin:10px 0 0;font-size:19px;font-weight:800;color:#a8338a}
+.maticon{display:inline-flex;width:26px;height:26px}
+.maticon .matsvg{width:100%;height:100%}
+.matsvg .matribbon{fill:#ff9ec8}
+.matsvg .matribbontail{stroke:#ff79b0;stroke-width:3;fill:none;stroke-linecap:round}
+.matsvg .matcrystal{fill:#9fd0ff}
+.matsvg .matcrystalface{stroke:#5aa0e0;stroke-width:2;fill:none;opacity:.8}
+/* Hero screen: materials, the Outfits strip and the Combine workshop */
+.heromatrow{display:flex;flex-wrap:wrap;gap:12px}
+.heromat{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:14px;background:#f0eefc;border:2px solid #d9d4fb;min-height:44px}
+.heromat .maticon{width:30px;height:30px}
+.heromatnum{font-size:20px;font-weight:800}
+.heromatname{font-size:15px;color:var(--hr-soft);font-weight:700}
+.herocosmetics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.herocosbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;padding:8px 6px;border-radius:16px;border:3px solid #d5d7ee;background:#fff;color:var(--hr-ink);font:inherit;cursor:pointer}
+.herocosbtn:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+.herocosbtn[aria-pressed="true"]{border-color:#5a4bd6;background:#eeeaff}
+.herocoslocked{opacity:.55;cursor:default;background:#f2f2f7}
+.herocospreview{display:flex;align-items:center;justify-content:center;width:100%;height:46px}
+.herocospreview .cossvg{max-width:72px;max-height:46px}
+.herocosname{font-size:14px;font-weight:800;text-align:center;line-height:1.15}
+.herocoslock{font-size:12px;color:var(--hr-soft);text-align:center;line-height:1.12}
+.herocoson{position:absolute;right:6px;top:6px;padding:1px 8px;border-radius:999px;background:#5a4bd6;color:#fff;font-size:12px;font-weight:800}
+.herocombine{margin-top:4px}
+.herocombinemsg{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#dcf5d3;color:#245a14;font-weight:800;font-size:16px}
+.herocombinegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.herocombinecard{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:16px;background:#f0eefc;border:2px solid #d9d4fb}
+.herocombinetitle{margin:0;font-size:16px;font-weight:800;line-height:1.25}
+.herocombinestat{margin:0;font-size:15px}
+.cstatok{color:#245a14;font-weight:800}
+.cstatno{color:#8a1c1c;font-weight:700}
+.herocombinereason{margin:0;font-size:14px;color:var(--hr-soft);font-weight:700}
+.herocombinebtn{align-self:flex-start;margin-top:2px}
+/* cosmetic overlays sit on the portrait (hats/halo/bow near the head, a pin on the cape, an aura around the figure) */
+.heroportraitwrap{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}
+.heroportraitwrap .heroportrait{position:relative;z-index:1}
+.herocos{position:absolute;pointer-events:none;z-index:2}
+.herocos .cossvg{display:block;width:100%;height:100%;overflow:visible}
+.herocos-head{left:50%;top:1%;width:56%;height:34%;transform:translateX(-50%)}
+.herocos-halo{left:50%;top:-3%;width:66%;height:26%;transform:translateX(-50%)}
+.herocos-pin{left:51%;top:56%;width:26%;height:24%;transform:translateX(-50%)}
+.herocos-aura{left:-6%;top:-4%;width:112%;height:110%;z-index:0}
+.cossvg .cosgold{fill:#ffcf5e;stroke:#e0a830;stroke-width:1.5}
+.cossvg .cosgem{fill:#ff6fa8}
+.cossvg .coshalo{stroke:#ffd45e;stroke-width:5}
+.cossvg .cosmallow{fill:#fff0f6;stroke:#ffcbe2;stroke-width:1.5}
+.cossvg .cossky{fill:#9fb8ff;stroke:#7a98ea;stroke-width:1.5}
+.cossvg .coscuff{fill:#fff}
+.cossvg .cospom{fill:#fff}
+.cossvg .cosstar{fill:#ffd45e}
+.cossvg .coszzz{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cossvg .cospeach{fill:#ffb3c7}
+.cossvg .cospeachtail{stroke:#ff9ec8;stroke-width:4;fill:none;stroke-linecap:round}
+.cossvg .cospeachknot{fill:#ff8fb8}
+.cossvg .coscookie{fill:#e3b877;stroke:#c99a52;stroke-width:1.5}
+.cossvg .coschip{fill:#7a4a28}
+.cossvg .cosaura{stroke-width:4}
+.cossvg .cosaura1{stroke:#ff9ec8}
+.cossvg .cosaura2{stroke:#ffd45e}
+.cossvg .cosaura3{stroke:#9fd0ff}
+.cosaura{animation:cosaura 3s ease-in-out infinite}
+@keyframes cosaura{0%,100%{opacity:.55}50%{opacity:.9}}
+/* quick battle: a snappier, joyful forward lunge on the hero figure, escalating by rarity with the per-class signature flavour */
+.qbstage .heroportrait{animation:bossbob 2.6s ease-in-out infinite}
+.qblunge{animation:herolunge .55s ease-out}
+.qblunge[data-rarity="epic"] .heroportrait{animation:herocharge .6s ease-out}
+.qblunge[data-rarity="legendary"]{animation:herolungeL .72s ease-out}
+.qblunge[data-rarity="legendary"] .heroportrait{animation:herochargeL .72s ease-out}
+@media (max-width:600px){.herofig{width:150px;height:190px}.heroslots{grid-template-columns:repeat(2,minmax(0,1fr))}.herocode{font-size:22px}.bosspicker{grid-template-columns:repeat(2,minmax(0,1fr))}.bossfig{width:126px;height:126px}.bosshero{width:112px;height:140px}.hpbar{max-width:150px}.hpbar-boss{max-width:190px}.hpname{font-size:12px}.herocosmetics{grid-template-columns:repeat(2,minmax(0,1fr))}.herocombinegrid{grid-template-columns:1fr}}
+@media (max-width:400px){.bossstage{padding:12px 8px 10px;gap:4px}.bossfig{width:100px;height:100px}.bosshero{width:90px;height:112px}.hpbar{max-width:120px}.hpbar-boss{max-width:150px}.hpname{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob,.bosshpbar i,.hpfill,.hpghost{transition:none}.herolevelup{animation:none}.qbstrike .qbsvg,.qbstrike-legendary .qbslash,.qbstrike-legendary .qbstar,.qbstrike-legendary .qbarrow,.qbstrike-legendary .qbflourish,.qbstage .heroportrait,.qblunge,.qblunge .heroportrait{animation:none}.bosshit,.bossmiss,.bossshake,.bossstrike .bosssvg,.bossstrike-legendary .bosscharge,.bossstrike-legendary .bossslash,.bossstrike-legendary .bossgather circle,.bossstrike-legendary .bossstar,.bossstrike-legendary .bossbow,.bossstrike-legendary .ba,.bossstrike-legendary .bosssparks circle,.bossstage .heroportrait,.bossstage .bossart,.herolunge,.heroguard,.heroportraitwrap,.arenafx,.arenafx .arenasvg,.arenafx .afxbolt,.arenafx-sig-warrior .sigribbon-a,.arenafx-sig-warrior .sigribbon-b,.arenafx-sig-warrior .signova,.arenafx-sig-mage .sigcircle,.arenafx-sig-mage .sigbeam,.arenafx-sig-mage .sigorbit,.arenafx-sig-mage .sigsuper,.arenafx-sig-ranger .sigw1,.arenafx-sig-ranger .sigw2,.arenafx-sig-ranger .sigw3,.arenafx-sig-ranger .sigr1,.arenafx-sig-ranger .sigr2,.arenafx-sig-ranger .sigr3,.arenafx-sig-ranger .sigs1,.arenafx-sig-ranger .sigbow,.bossdmg,.cfpiece,.bosspoof,.bossfig.bosspoof::before,.herohop,.cosaura,.bossrest .heroportrait,.bossstrikebox.bossstrike-epic::after,.bossstrikebox.bossstrike-legendary::after,.bossgonehp,.bosscloud{animation:none}.bossflash{animation:none;opacity:0}.bossgonehp{opacity:.25}}
 </style>
 <script>
 /* ===== Crystal Quest Hero for Math Game: pure logic (no DOM). Local only: no network, no speech, no audio. =====
@@ -734,6 +950,19 @@ var STAT={atk:"ATK", def:"DEF", hp:"HP", crit:"CRIT", block:"BLOCK", luck:"LUCK"
 var CAP={crit:60, block:50, luck:60};
 var BAG_MAX=40, LEVEL_MAX=999;
 function xpNeed(lv){ return 100+(lv-1)*50; }
+/* ---------- Option C rewards: binding materials, boss cosmetics, the combine workshop (all additive on each hero) ---------- */
+var MATS=["ribbon","crystal"], MAT_MAX=99999;
+var MAT={ribbon:{name:"Star Ribbons", zh:"星星丝带"}, crystal:{name:"Moon Crystals", zh:"月亮水晶"}};
+var COSMETIC_IDS=["pudding-crown","mallow-halo","sleepy-cap","peach-bow","cookie-pin","pastel-aura"]; // in boss-unlock order
+var COSMETICS={
+  "pudding-crown":{name:"Pudding Crown", zh:"布丁皇冠", boss:"slime", spot:"head"},
+  "mallow-halo":{name:"Marshmallow Halo", zh:"棉花糖光环", boss:"golem", spot:"halo"},
+  "sleepy-cap":{name:"Sleepy Star Cap", zh:"睡帽星星", boss:"owl", spot:"head"},
+  "peach-bow":{name:"Peach Ribbon Bow", zh:"蜜桃丝带结", boss:"fox", spot:"head"},
+  "cookie-pin":{name:"Cookie Cape Pin", zh:"饼干披风别针", boss:"knight", spot:"pin"},
+  "pastel-aura":{name:"Pastel Rainbow Aura", zh:"粉彩彩虹光环", boss:"dragon", spot:"aura"}};
+var BOSS_COSMETIC={slime:"pudding-crown", golem:"mallow-halo", owl:"sleepy-cap", fox:"peach-bow", knight:"cookie-pin", dragon:"pastel-aura"};
+var COMBINE={rare:{to:"epic", mat:"ribbon", cost:3}, epic:{to:"legendary", mat:"crystal", cost:3}}; // 2 of a slot+class + the material -> 1 of the next rarity
 /* stat ranges per slot and rarity: [min, max] (a starter item takes the min). Warrior = Crystal Quest rpg.js GEAR exactly. */
 var RELIC={
   rare:{name:"Blue Heart Locket", zh:"蓝心吊坠", st:{crit:[3,4], luck:[4,6]}},
@@ -815,7 +1044,8 @@ function make(h, slot, rarity, starter, cls){
   return {id:"g"+h.seq, slot:slot, rarity:rarity, st:st, cls:c};
 }
 function blank(cls, gender){ return {v:1, cls:clsOf(cls), gender:genderOf(gender), chosen:false, level:1, xp:0, totalXp:0, wins:0, seq:0,
-  drops:{rare:0, epic:0, legendary:0}, bag:[], eq:{weapon:null, armour:null, shield:null, relic:null}}; }
+  drops:{rare:0, epic:0, legendary:0}, bag:[], eq:{weapon:null, armour:null, shield:null, relic:null},
+  mats:{ribbon:0, crystal:0}, cosmetics:[], equippedCosmetic:null}; }
 function fresh(cls, gender){ // starter kit: a modest Rare weapon and Rare armour of the class, at minimum stats
   var h=blank(cls, gender), w=make(h, "weapon", "rare", true), a=make(h, "armour", "rare", true);
   h.bag.push(w, a); h.eq.weapon=w.id; h.eq.armour=a.id;
@@ -845,6 +1075,12 @@ function sane(x){
     SLOTS.forEach(function(s){ var id=eq[s], it=null;
       for(var j=0;j<h.bag.length;j++) if(h.bag[j].id===id && h.bag[j].slot===s){ it=h.bag[j]; break; }
       h.eq[s]=it && canEquip(h, it) ? it.id : null; });
+    // Option C (additive; old saves without these fields load with the defaults): materials clamped 0..99999, cosmetics
+    // filtered to known ids with no duplicates, the equipped cosmetic must be an unlocked known id (else null)
+    var mx=isObj(x.mats) ? x.mats : {}; MATS.forEach(function(k){ h.mats[k]=int(mx[k]||0, 0, MAT_MAX); });
+    var cos=Array.isArray(x.cosmetics) ? x.cosmetics : [], cseen={};
+    cos.forEach(function(id){ if(typeof id==="string" && own(COSMETICS, id) && !cseen[id]){ cseen[id]=1; h.cosmetics.push(id); } });
+    h.equippedCosmetic = (typeof x.equippedCosmetic==="string" && own(COSMETICS, x.equippedCosmetic) && h.cosmetics.indexOf(x.equippedCosmetic)>=0) ? x.equippedCosmetic : null;
     while(h.xp>=xpNeed(h.level) && h.level<LEVEL_MAX){ h.xp-=xpNeed(h.level); h.level++; }
     if(h.level>=LEVEL_MAX) h.xp=Math.min(h.xp, xpNeed(LEVEL_MAX)-1);
     return h;
@@ -930,6 +1166,50 @@ function drop(h, ctx){ // a chest: count the win, roll, keep the item in the bag
     if(!worst) break; h.bag.splice(h.bag.indexOf(worst), 1);
   }
   return {item:it, hero:h, cmp:compare(h, it)};
+}
+
+/* ---------- Option C: materials, cosmetics and the combine workshop (pure; the boss layer and the page hooks call these) ---------- */
+function addMats(h, ribbon, crystal){ if(!isObj(h.mats)) h.mats={ribbon:0, crystal:0};
+  h.mats.ribbon=int((h.mats.ribbon||0)+(+ribbon||0), 0, MAT_MAX); h.mats.crystal=int((h.mats.crystal||0)+(+crystal||0), 0, MAT_MAX); return h.mats; }
+function hasCosmetic(h, id){ return Array.isArray(h.cosmetics) && h.cosmetics.indexOf(id)>=0; }
+function grantCosmetic(h, id){ if(!own(COSMETICS, id)) return false; if(!Array.isArray(h.cosmetics)) h.cosmetics=[];
+  if(h.cosmetics.indexOf(id)>=0) return false; h.cosmetics.push(id); return true; }
+function equipCosmetic(h, id){ h.equippedCosmetic = (id!=null && own(COSMETICS, id) && hasCosmetic(h, id)) ? id : null; return h; }
+function toggleCosmetic(h, id){ // tap an unlocked one to equip, tap the equipped one to unequip
+  if(h.equippedCosmetic===id) h.equippedCosmetic=null; else if(own(COSMETICS, id) && hasCosmetic(h, id)) h.equippedCosmetic=id; return h; }
+/* matching items for a recipe: own-class items of this slot and rarity in the bag (relics are shared across classes) */
+function slotCandidates(h, slot, rarity){ return h.bag.filter(function(it){ return it.slot===slot && it.rarity===rarity && (slot==="relic" || itemCls(it)===h.cls); }); }
+/* for each slot and each source rarity: how many matching items and materials she has, how many are needed, and whether she can combine */
+function combineOptions(h){
+  var mats=isObj(h.mats) ? h.mats : {ribbon:0, crystal:0}, out=[];
+  SLOTS.forEach(function(slot){ Object.keys(COMBINE).forEach(function(from){ var rule=COMBINE[from];
+    var have=slotCandidates(h, slot, from).length, haveMat=int(mats[rule.mat]||0, 0, MAT_MAX);
+    out.push({slot:slot, from:from, to:rule.to, mat:rule.mat, haveItems:have, needItems:2, haveMat:haveMat, needMat:rule.cost,
+      canItems:have>=2, canMat:haveMat>=rule.cost, can:have>=2 && haveMat>=rule.cost}); }); });
+  return out;
+}
+/* combine 2 Rare -> 1 Epic (3 Star Ribbons) or 2 Epic -> 1 Legendary (3 Moon Crystals), of the same slot and class.
+   Picks the inputs sensibly (bag items before equipped ones, weakest first). The two inputs are used up; the result goes
+   to the bag, equipped if an input was equipped in that slot or if it is better. Its stats roll within the target range
+   but never below the top of the source range, so combining is never a downgrade in feel. */
+function combineGear(h, slot, from){
+  var rule=COMBINE[from]; if(!rule || SLOTS.indexOf(slot)<0) return {ok:false, reason:"rarity"};
+  if(!isObj(h.mats)) h.mats={ribbon:0, crystal:0};
+  var cands=slotCandidates(h, slot, from); if(cands.length<2) return {ok:false, reason:"items"};
+  if(int(h.mats[rule.mat]||0, 0, MAT_MAX) < rule.cost) return {ok:false, reason:"mats"};
+  var eqId=h.eq[slot];
+  var order=cands.slice().sort(function(a, b){ var ea=a.id===eqId?1:0, eb=b.id===eqId?1:0; return ea!==eb ? ea-eb : score(a)-score(b); });
+  var used=[order[0].id, order[1].id], usedEquipped=used.indexOf(eqId)>=0;
+  var floor=tpl(h.cls, slot, from).st, it=make(h, slot, rule.to, false); // make() rolls within the target slot+class range
+  Object.keys(it.st).forEach(function(k){ if(floor[k] && it.st[k]<floor[k][1]) it.st[k]=floor[k][1]; });
+  Object.keys(CAP).forEach(function(k){ if(it.st[k]!=null) it.st[k]=Math.min(it.st[k], CAP[k]); });
+  h.bag=h.bag.filter(function(x){ return used.indexOf(x.id)<0; });
+  if(usedEquipped) h.eq[slot]=null;
+  h.bag.push(it);
+  var cur=equipped(h, slot);
+  if((usedEquipped || !cur || score(it)>score(cur)) && canEquip(h, it)) h.eq[slot]=it.id;
+  h.mats[rule.mat]=int(h.mats[rule.mat]-rule.cost, 0, MAT_MAX);
+  return {ok:true, item:it, used:used};
 }
 
 /* ---------- art and labels (base = "../hero/" on a game page, "hero/" on the home page) ---------- */
@@ -1182,10 +1462,13 @@ function finishTest(s, player, o, acc){ // o = {game, id, total, done, correct};
 
 return {KEY:KEY, PET_KEY:PET_KEY, PLAYER_KEY:PLAYER_KEY, RARITIES:RARITIES, RARITY:RARITY, CLASS_IDS:CLASS_IDS, CLASSES:CLASSES, GENDERS:GENDERS,
   SLOTS:SLOTS, SLOT:SLOT, STATS:STATS, STAT:STAT, CAP:CAP, GEAR:GEAR, GEAR_BY_CLASS:GEAR_BY_CLASS, BAG_MAX:BAG_MAX, LEVEL_MAX:LEVEL_MAX,
+  MATS:MATS, MAT:MAT, COSMETIC_IDS:COSMETIC_IDS, COSMETICS:COSMETICS, BOSS_COSMETIC:BOSS_COSMETIC, COMBINE:COMBINE,
   XP:XP, CONQUER:CONQUER, TOPIC_OF:TOPIC_OF, TOPICS:TOPICS, KINDS:KINDS,
   xpNeed:xpNeed, seed:seed, force:force, mulberry:mulberry,
   fresh:fresh, sane:sane, make:make, item:item, equipped:equipped, canEquip:canEquip, baseStats:baseStats, stats:stats, tier:tier, score:score,
   compare:compare, equip:equip, gainXp:gainXp, setGender:setGender, setClass:setClass, choose:choose,
+  addMats:addMats, hasCosmetic:hasCosmetic, grantCosmetic:grantCosmetic, equipCosmetic:equipCosmetic, toggleCosmetic:toggleCosmetic,
+  slotCandidates:slotCandidates, combineOptions:combineOptions, combineGear:combineGear,
   odds:odds, rollRarity:rollRarity, rollSlot:rollSlot, drop:drop,
   heroSrc:heroSrc, iconSrc:iconSrc, slotName:slotName, itemName:itemName, itemZh:itemZh, statText:statText, statLine:statLine,
   crc16:crc16, b32enc:b32enc, encodeCode:encodeCode, decodeCode:decodeCode,
@@ -1224,7 +1507,7 @@ var BANK=[
   {q:"56 ÷ 8 = ?", a:"7", why:"How many eights make 56? Walk up the eight times table."},
   {q:"45 ÷ 5 = ?", a:"9", why:"Count in fives up to 45 and keep track of the jumps."},
   {q:"Mei has 6 shells. Ravi has 3 times as many. How many does Ravi have?", a:"18", why:"Three times as many means three groups of 6."},
-  {q:"A box holds 4 pens. How many pens are in 7 boxes?", a:"28", why:"Seven groups of 4 — use the four times table."},
+  {q:"A box holds 4 pens. How many pens are in 7 boxes?", a:"28", why:"Seven groups of 4. Use the four times table."},
   // adding and taking away
   {q:"A baker made 120 buns and sold 45. How many are left?", a:"75", why:"Take 45 away from 120: take away 40 first, then 5."},
   {q:"235 + 148 = ?", a:"383", why:"Add the hundreds, then the tens, then the ones."},
@@ -1232,11 +1515,11 @@ var BANK=[
   {q:"A shop had 500 apples. 260 were red and the rest were green. How many were green?", a:"240", why:"Take the red apples away from the whole lot."},
   // money
   {q:"A toy costs $8. You pay with a $20 note. How much change do you get, in dollars?", a:"12", why:"Count up from 8 to 20."},
-  {q:"Siti saves $15 each week. How much has she saved after 4 weeks, in dollars?", a:"60", why:"Four groups of 15 — add 15 four times."},
+  {q:"Siti saves $15 each week. How much has she saved after 4 weeks, in dollars?", a:"60", why:"Four groups of 15. Add 15 four times."},
   // measures
   {q:"How many millilitres are in 2 ℓ?", a:"2000", why:"One litre is 1000 mℓ, so count 1000 for each litre."},
   {q:"How many grams are in 3 kg?", a:"3000", why:"One kilogram is 1000 g."},
-  {q:"A square has sides of 5 cm. What is its perimeter, in cm?", a:"20", why:"A square has four equal sides — add them all, or use four groups."},
+  {q:"A square has sides of 5 cm. What is its perimeter, in cm?", a:"20", why:"A square has four equal sides. Add them all, or use four groups."},
   {q:"A rectangle is 6 cm long and 3 cm wide. What is its perimeter, in cm?", a:"18", why:"Add all four sides: two lengths and two widths."},
   {q:"A show starts at 2 o'clock and lasts 3 hours. What hour does it end? (give the hour)", a:"5", why:"Jump forward 3 hours from 2 o'clock."},
   {q:"On a bar graph, 1 grid step stands for 5 books. A bar reaches 4 steps. How many books is that?", a:"20", why:"Each step is worth 5, so count 5 for every step."},
@@ -1420,6 +1703,30 @@ function markDefeated(store, player, id){ // only adds a flag; never touches XP,
 }
 function byId(id){ for(var i=0;i<BOSSES.length;i++) if(BOSSES[i].id===id) return BOSSES[i]; return null; }
 
+/* ---- Option C rewards: scaled binding materials on EVERY win (replays too), plus a boss cosmetic on first defeat ---- */
+var REWARD={slime:{ribbon:1, crystal:0}, golem:{ribbon:2, crystal:0}, owl:{ribbon:3, crystal:1},
+  fox:{ribbon:4, crystal:2}, knight:{ribbon:5, crystal:3}, dragon:{ribbon:6, crystal:4}};
+function rewardOf(id){ var r=REWARD[id]; return {ribbon:r ? r.ribbon : 0, crystal:r ? r.crystal : 0}; }
+/* grant the rewards at the moment the boss reaches 0 HP (the same place the defeated flag is saved): the materials every
+   win, and this boss's cosmetic if it is not yet owned. Returns what was earned this win for the victory screen. Leaving
+   mid-fight or losing never calls this, so grants nothing. */
+function grantWin(store, player, id){
+  var bd=byId(id); if(!bd) return {mats:{ribbon:0, crystal:0}, cosmetic:null, firstDefeat:false};
+  var h=C.heroOf(store, player), first=!isDefeated(store, player, id);
+  markDefeated(store, player, id);
+  var r=rewardOf(id); C.addMats(h, r.ribbon, r.crystal);
+  var cid=C.BOSS_COSMETIC[id]||null, unlocked=null;
+  if(cid && !C.hasCosmetic(h, cid)){ C.grantCosmetic(h, cid); unlocked=cid; }
+  return {mats:{ribbon:r.ribbon, crystal:r.crystal}, cosmetic:unlocked, firstDefeat:first};
+}
+/* reconcile cosmetics for bosses already defeated before this update (flag set, cosmetic missing). Chosen to run when the
+   Hero screen opens. Grants only cosmetics for bosses actually defeated; returns the ids newly granted. */
+function syncCosmetics(store, player){
+  var h=C.heroOf(store, player), flags=defeated(store, player), added=[];
+  BOSSES.forEach(function(bd){ if(flags[bd.id]){ var cid=C.BOSS_COSMETIC[bd.id]; if(cid && !C.hasCosmetic(h, cid) && C.grantCosmetic(h, cid)) added.push(cid); } });
+  return added;
+}
+
 /* the strike look for a correct answer, reusing the equipped weapon's rarity + the hero class (no weapon = Rare look).
    Returns the CSS classes for the boss strike box: Legendary differs from Rare and Epic, and differs by class. */
 function strikeOf(h){
@@ -1450,7 +1757,52 @@ function svg(cls){
     '<g class="bossslash"><path class="bl1" d="M14 104 L106 20"/><path class="bl2" d="M106 104 L14 20"/><path class="bl3" d="M24 110 L110 32"/></g></svg>';
 }
 
-return {BOSSES:BOSSES, hpAfter:hpAfter, check:check, defeated:defeated, isDefeated:isDefeated, markDefeated:markDefeated, byId:byId, strikeOf:strikeOf, svg:svg};
+/* inline SVG for the projectile that travels left to right across the arena (no xmlns, no URL). Rare = a single crisp
+   star-bolt; Epic = a charged twin bolt; Legendary = a unique signature per class (the three look clearly different).
+   The CSS animates the travel and the inner stages from the arenafx-<rarity> / arenafx-sig-<cls> classes. */
+function sigWarrior(){ // Bunny "Starlight Ribbon Nova": twin ribbon arcs sweeping the whole gap into a starburst on the boss
+  return '<svg class="arenasvg" viewBox="0 0 300 96" aria-hidden="true">'+
+    '<g class="sigribbon sigribbon-a"><path d="M12 54 C 96 2, 188 94, 252 44"/></g>'+
+    '<g class="sigribbon sigribbon-b"><path d="M12 42 C 96 94, 188 4, 252 52"/></g>'+
+    '<g class="signova"><polygon class="signovastar" points="268,14 276,37 300,37 281,51 289,74 268,60 247,74 255,51 236,37 260,37"/>'+
+    '<g class="sigspark"><circle cx="242" cy="18" r="4.4"/><circle cx="294" cy="24" r="4.4"/><circle cx="244" cy="76" r="3.6"/><circle cx="296" cy="70" r="3"/>'+
+    '<polygon class="sigministar" points="224,10 228,20 238,20 230,26 233,36 224,30 215,36 218,26 210,20 220,20"/></g></g></svg>';
+}
+function sigMage(){ // Kitten "Celestial Heart Meteor": a spinning magic circle at the kitten, a prism beam across to the boss, orbiting heart-stars, a crystalline burst
+  return '<svg class="arenasvg" viewBox="0 0 300 96" aria-hidden="true">'+
+    '<g class="sigcircle"><circle cx="30" cy="48" r="22"/><circle cx="30" cy="48" r="13"/>'+
+    '<line x1="6" y1="48" x2="54" y2="48"/><line x1="30" y1="24" x2="30" y2="72"/></g>'+
+    '<g class="sigbeam"><polygon points="48,43 250,45 250,51 48,53"/></g>'+
+    '<g class="sigorbit"><polygon class="sigheart" points="150,34 156,27 163,30 163,39 150,50 137,39 137,30 144,27"/>'+
+    '<polygon class="sigministar" points="196,64 199,72 207,72 201,77 203,86 196,81 189,86 191,77 185,72 193,72"/></g>'+
+    '<g class="sigsuper"><circle class="sigburst" cx="270" cy="48" r="17"/>'+
+    '<polygon class="signovastar" points="270,14 278,37 302,37 283,51 291,74 270,60 249,74 257,51 238,37 262,37"/></g></svg>';
+}
+function sigRanger(){ // Puppy "Starfall Ribbon Barrage": a drawn bow at the puppy and 3 staggered waves of star-tipped ribbon arrows across to the boss
+  function arrow(cls, y1, qy, y2){ return '<g class="sigarrow '+cls+'"><path d="M24 '+y1+' Q 150 '+qy+' 252 '+y2+'"/>'+
+    '<polygon class="sigtip" points="244,'+(y2-8)+' 266,'+y2+' 244,'+(y2+8)+'"/></g>'; }
+  return '<svg class="arenasvg" viewBox="0 0 300 96" aria-hidden="true">'+
+    '<path class="sigbow" d="M26 16 A 36 36 0 0 1 26 80"/>'+
+    arrow("sigw1",38,14,42)+arrow("sigw2",50,74,50)+arrow("sigw3",62,44,58)+
+    '<g class="sigimpact"><circle class="sigring sigr1" cx="266" cy="38" r="11"/><circle class="sigring sigr2" cx="270" cy="52" r="11"/><circle class="sigring sigr3" cx="264" cy="66" r="11"/>'+
+    '<polygon class="sigministar sigs1" points="266,28 270,38 280,38 272,44 275,54 266,48 257,54 260,44 252,38 262,38"/></g></svg>';
+}
+function arenaSvg(rarity, cls){
+  var r = C.RARITY[rarity] ? rarity : "rare";
+  if(r==="legendary"){ return cls==="mage" ? sigMage() : cls==="ranger" ? sigRanger() : sigWarrior(); }
+  var twin = r==="epic" ? '<g class="afxbolt afxbolt2"><polygon class="afxstar" points="84,13 88,23 98,23 90,30 93,40 84,34 75,40 78,30 70,23 80,23"/></g>' : "";
+  return '<svg class="arenasvg" viewBox="0 0 140 84" aria-hidden="true">'+
+    '<g class="afxtrail"><path d="M4 42 H104"/><path d="M20 30 H92"/><path d="M20 54 H92"/></g>'+twin+
+    '<g class="afxbolt"><polygon class="afxstar" points="112,20 117,35 133,35 121,45 125,60 112,51 99,60 103,45 91,35 107,35"/></g></svg>';
+}
+function counterSvg(){ // a cute pastel counter puff the boss sends right to left on a miss
+  return '<svg class="arenasvg" viewBox="0 0 120 120" aria-hidden="true">'+
+    '<g class="afxpuff"><circle cx="60" cy="60" r="17"/><circle cx="43" cy="51" r="10"/><circle cx="77" cy="51" r="10"/><circle cx="49" cy="73" r="9"/><circle cx="71" cy="73" r="9"/></g>'+
+    '<g class="afxsparkle"><circle cx="28" cy="40" r="3.2"/><circle cx="92" cy="44" r="3.2"/><circle cx="34" cy="86" r="2.6"/></g></svg>';
+}
+
+return {BOSSES:BOSSES, hpAfter:hpAfter, check:check, defeated:defeated, isDefeated:isDefeated, markDefeated:markDefeated, byId:byId, strikeOf:strikeOf, svg:svg,
+  REWARD:REWARD, rewardOf:rewardOf, grantWin:grantWin, syncCosmetics:syncCosmetics, arenaSvg:arenaSvg, counterSvg:counterSvg};
 });
 
 /* Crystal Quest Hero: the DOM layer (window.MathHeroUI). Silent: no spoken lines, no audio. Local only.
@@ -1491,6 +1843,31 @@ function statsGrid(h, id){ var s=C.stats(h), g=el("div", null, "herostats"); if(
   C.STATS.forEach(function(k){ var c=el("div", null, "herostat"); c.setAttribute("data-stat", k); c.appendChild(el("span", C.STAT[k], "herostatk"));
     c.appendChild(el("b", s[k]+(k==="crit"||k==="block"||k==="luck" ? "%" : ""), "herostatv")); g.appendChild(c); });
   return g; }
+
+/* ---------- Option C: cosmetic overlays and material icons (inline SVG, no xmlns, no URL) ---------- */
+function cosmeticSvg(id){
+  switch(id){
+    case "pudding-crown": return '<svg class="cossvg" viewBox="0 0 100 72" aria-hidden="true"><path class="cosgold" d="M10 60 L20 22 L37 44 L50 16 L63 44 L80 22 L90 60 Z"/><rect class="cosgold" x="10" y="56" width="80" height="12" rx="5"/><circle class="cosgem" cx="50" cy="40" r="5.5"/><circle class="cosgem" cx="25" cy="46" r="3.6"/><circle class="cosgem" cx="75" cy="46" r="3.6"/></svg>';
+    case "mallow-halo": return '<svg class="cossvg" viewBox="0 0 100 52" aria-hidden="true"><ellipse class="coshalo" cx="50" cy="27" rx="44" ry="15" fill="none"/><circle class="cosmallow" cx="50" cy="11" r="8"/><circle class="cosmallow" cx="21" cy="23" r="6.5"/><circle class="cosmallow" cx="79" cy="23" r="6.5"/><circle class="cosmallow" cx="33" cy="39" r="5.5"/><circle class="cosmallow" cx="67" cy="39" r="5.5"/></svg>';
+    case "sleepy-cap": return '<svg class="cossvg" viewBox="0 0 100 82" aria-hidden="true"><path class="cossky" d="M12 66 Q 30 8 88 20 Q 72 42 60 68 Z"/><rect class="coscuff" x="8" y="62" width="62" height="14" rx="7"/><circle class="cospom" cx="88" cy="18" r="9"/><polygon class="cosstar" points="40,28 44,39 55,39 46,46 49,57 40,50 31,57 34,46 25,39 36,39"/><path class="coszzz" d="M66 44 h10 l-10 10 h10"/></svg>';
+    case "peach-bow": return '<svg class="cossvg" viewBox="0 0 100 60" aria-hidden="true"><path class="cospeach" d="M50 30 L14 10 Q 4 30 14 50 Z"/><path class="cospeach" d="M50 30 L86 10 Q 96 30 86 50 Z"/><path class="cospeachtail" d="M46 36 L34 58 M54 36 L66 58"/><circle class="cospeachknot" cx="50" cy="30" r="9"/></svg>';
+    case "cookie-pin": return '<svg class="cossvg" viewBox="0 0 64 64" aria-hidden="true"><circle class="coscookie" cx="32" cy="32" r="23"/><circle class="coschip" cx="24" cy="25" r="3.4"/><circle class="coschip" cx="41" cy="29" r="3.4"/><circle class="coschip" cx="29" cy="42" r="3.4"/><circle class="coschip" cx="43" cy="41" r="2.8"/></svg>';
+    case "pastel-aura": return '<svg class="cossvg" viewBox="0 0 120 152" aria-hidden="true"><ellipse class="cosaura cosaura1" cx="60" cy="80" rx="55" ry="70" fill="none"/><ellipse class="cosaura cosaura2" cx="60" cy="80" rx="44" ry="60" fill="none"/><ellipse class="cosaura cosaura3" cx="60" cy="80" rx="33" ry="50" fill="none"/></svg>';
+  }
+  return "";
+}
+function portraitFig(h, base, id){ // the portrait plus the equipped cosmetic overlay, without changing the portrait img id
+  var wrap=el("span", null, "heroportraitwrap"); wrap.appendChild(portrait(h, base, id));
+  var cid=h && h.equippedCosmetic;
+  if(cid && C.COSMETICS && C.COSMETICS[cid]){ var ov=el("span", null, "herocos herocos-"+cid+" herocos-"+C.COSMETICS[cid].spot);
+    ov.setAttribute("aria-hidden", "true"); ov.innerHTML=cosmeticSvg(cid); wrap.appendChild(ov); }
+  return wrap;
+}
+function matSvg(kind){ return kind==="crystal"
+  ? '<svg class="matsvg" viewBox="0 0 40 40" aria-hidden="true"><polygon class="matcrystal" points="20,3 32,15 24,37 16,37 8,15"/><path class="matcrystalface" d="M20 3 V37 M8 15 H32"/></svg>'
+  : '<svg class="matsvg" viewBox="0 0 40 40" aria-hidden="true"><polygon class="matribbon" points="20,4 24,15 36,15 26,22 30,34 20,27 10,34 14,22 4,15 16,15"/><path class="matribbontail" d="M14 25 L10 38 M26 25 L30 38"/></svg>'; }
+function matIcon(kind){ var s=el("span", null, "maticon maticon-"+kind); s.setAttribute("aria-hidden", "true"); s.innerHTML=matSvg(kind); return s; }
+function bossName(id){ try{ if(window.MathHeroBoss && MathHeroBoss.byId){ var b=MathHeroBoss.byId(id); if(b) return b.name; } }catch(e){} return "that boss"; }
 
 /* ---------- one dialog at a time ---------- */
 function dialog(id, label, onClose){
@@ -1536,15 +1913,46 @@ function chooser(base, h, onPick, idp){
 
 /* ---------- the Hero screen ---------- */
 function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
-  var base=o.base, d=dialog("heroScreen", "My hero", o.onClose), card=d.card, picked=null, askCls=null;
+  var base=o.base, d=dialog("heroScreen", "My hero", o.onClose), card=d.card, picked=null, askCls=null, flash=null;
   function H(){ return C.heroOf(o.store, o.player); }
   function persist(){ o.save(o.store); if(o.onChange) o.onChange(); }
+  // reconcile cosmetics for bosses already defeated before this update (chosen: when the Hero screen opens)
+  if(window.MathHeroBoss && MathHeroBoss.syncCosmetics && MathHeroBoss.syncCosmetics(o.store, o.player).length) o.save(o.store);
+  function cosmeticsStrip(h){ // the Outfits strip: all 6, unlocked ones tappable, locked ones dimmed with the boss to beat
+    var strip=el("div", null, "herocosmetics"); strip.id="heroCosmetics";
+    C.COSMETIC_IDS.forEach(function(id){ var meta=C.COSMETICS[id], owned=C.hasCosmetic(h, id), on=h.equippedCosmetic===id;
+      var b=btn("", "heroCosmetic-"+id, "herocosbtn"+(owned ? "" : " herocoslocked")); b.setAttribute("data-cos", id);
+      var pv=el("span", null, "herocospreview"); pv.innerHTML=cosmeticSvg(id); b.appendChild(pv);
+      b.appendChild(el("span", meta.name, "herocosname"));
+      if(owned){ b.setAttribute("aria-pressed", String(on)); if(on) b.appendChild(el("span", "On", "herocoson"));
+        b.onclick=function(){ C.toggleCosmetic(H(), id); persist(); draw(); }; }
+      else { var bn=bossName(meta.boss); b.appendChild(el("span", "Beat "+bn, "herocoslock")); b.disabled=true; b.setAttribute("aria-label", meta.name+", locked. Beat "+bn+" to unlock it."); }
+      strip.appendChild(b); });
+    return strip;
+  }
+  function combineWorkshop(h, msg){ // one kid-friendly card per recipe she has at least one input item for
+    var sec=el("div", null, "herocombine"); sec.id="heroCombine";
+    if(msg){ var m=el("p", msg, "herocombinemsg"); m.setAttribute("aria-live", "polite"); sec.appendChild(m); }
+    var opts=C.combineOptions(h).filter(function(opt){ return opt.haveItems>=1; });
+    if(!opts.length){ sec.appendChild(el("p", "Win boss challenges to earn Star Ribbons and Moon Crystals, then combine two matching items into a stronger one here.", "herohelp")); return sec; }
+    var grid=el("div", null, "herocombinegrid");
+    opts.forEach(function(opt){ var slotNm=C.slotName(h.cls, opt.slot), card2=el("div", null, "herocombinecard");
+      card2.appendChild(el("p", "2 "+C.RARITY[opt.from].name+" "+slotNm+"s + "+opt.needMat+" "+C.MAT[opt.mat].name+" → 1 "+C.RARITY[opt.to].name+" "+slotNm, "herocombinetitle"));
+      var r1=el("p", null, "herocombinestat"); r1.appendChild(el("span", "You have "+Math.min(opt.haveItems, opt.needItems)+" of "+opt.needItems, opt.canItems ? "cstatok" : "cstatno")); card2.appendChild(r1);
+      var r2=el("p", null, "herocombinestat"); r2.appendChild(el("span", C.MAT[opt.mat].name+" "+Math.min(opt.haveMat, opt.needMat)+" of "+opt.needMat, opt.canMat ? "cstatok" : "cstatno")); card2.appendChild(r2);
+      var b=btn("Combine", "heroCombine-"+opt.slot+"-"+opt.from, "herobtn herogo herocombinebtn");
+      if(!opt.can){ b.disabled=true; var reason = !opt.canItems ? ("Need "+(opt.needItems-opt.haveItems)+" more "+C.RARITY[opt.from].name+" "+slotNm) : ("Need "+(opt.needMat-opt.haveMat)+" more "+C.MAT[opt.mat].name);
+        card2.appendChild(el("p", reason, "herocombinereason")); }
+      b.onclick=function(){ var res=C.combineGear(H(), opt.slot, opt.from); if(res.ok){ flash="Combined into "+C.itemName(res.item)+"! It is in your bag."; persist(); } draw(); };
+      card2.appendChild(b); grid.appendChild(card2); });
+    sec.appendChild(grid); return sec;
+  }
   function draw(){
-    var h=H(); card.innerHTML="";
+    var h=H(), flashMsg=flash; flash=null; card.innerHTML="";
     var head=el("div", null, "herohead"); head.appendChild(el("h2", h.chosen ? "My hero" : "Choose your hero", "herotitle"));
     var x=btn("Close", "heroClose", "herobtn heroquiet"); x.onclick=function(){ d.close(); }; head.appendChild(x); card.appendChild(head);
     if(!h.chosen){ card.appendChild(chooser(base, h, function(c, g){ C.choose(H(), c, g); persist(); draw(); }, "heroPick")); return; }
-    var top=el("div", null, "herotop"), fig=el("div", null, "herofig"); fig.appendChild(portrait(h, base, "heroPortrait")); top.appendChild(fig);
+    var top=el("div", null, "herotop"), fig=el("div", null, "herofig"); fig.appendChild(portraitFig(h, base, "heroPortrait")); top.appendChild(fig);
     var info=el("div", null, "heroinfo");
     var nm=el("p", C.CLASSES[h.cls].name+" · Level "+h.level, "heroname"); nm.id="heroLevel"; info.appendChild(nm);
     info.appendChild(xpBar(h.level, h.xp, C.xpNeed(h.level), "heroXp"));
@@ -1573,6 +1981,16 @@ function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
       c.appendChild(it ? itemTile(it, base) : emptyTile()); c.appendChild(el("span", C.slotName(h.cls, s), "heroslotname"));
       c.appendChild(el("span", it ? C.itemName(it) : "Empty", "heroslotitem")); slots.appendChild(c); });
     card.appendChild(slots);
+    // Option C: materials, the Outfits strip and the Combine workshop
+    card.appendChild(el("h3", "Materials", "herosub"));
+    var matRow=el("div", null, "heromatrow"); matRow.id="heroMats";
+    C.MATS.forEach(function(k){ var c=el("div", null, "heromat heromat-"+k); c.appendChild(matIcon(k));
+      c.appendChild(el("b", String((h.mats && h.mats[k]) || 0), "heromatnum")); c.appendChild(el("span", C.MAT[k].name, "heromatname")); matRow.appendChild(c); });
+    card.appendChild(matRow);
+    card.appendChild(el("h3", "Outfits", "herosub"));
+    card.appendChild(cosmeticsStrip(h));
+    card.appendChild(el("h3", "Combine", "herosub"));
+    card.appendChild(combineWorkshop(h, flashMsg));
     // the bag
     var mine=h.bag.filter(function(it){ return C.canEquip(h, it); });
     card.appendChild(el("h3", "Bag ("+mine.length+")", "herosub"));
@@ -1690,6 +2108,7 @@ function battle(o){ // o = {store, player, base, onClose}
     var next=btn(i===qs.length-1 ? "Finish" : "Next", "heroBattleNext", "herobtn herogo"); next.style.display="none"; next.onclick=function(){ i++; render(); };
     function correct(){
       var s=B.strikeOf(h); strikeBox.className="qbstrikebox "+s.klass; strikeBox.innerHTML=B.svg(s.cls); // the equipped gear's strike
+      fig.setAttribute("data-rarity", s.rarity); fig.classList.remove("qblunge"); void fig.offsetWidth; fig.classList.add("qblunge"); // a joyful forward lunge, escalating by rarity
       fb.textContent="Yes! A clean hit."; fb.className="qbfb qbfb-ok";
       Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; });
       next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} // Next is ready at once: the strike never blocks it
@@ -1712,12 +2131,63 @@ function battle(o){ // o = {store, player, base, onClose}
 }
 
 /* ---------- Big boss challenge: a longer, optional, harder fight against one of 6 bosses ----------
-   Opened from the Hero screen. The picker shows 6 bosses in a rising ladder (all open to pick); the fight shows the boss
-   with an HP bar, the hero portrait, and a harder multi-step question with the steady hint "Draw the bars first." A right
-   answer plays the strike and drains the boss HP (the last right answer brings it to 0); a wrong answer says "Not yet."
-   plus a pointer, plays a gentle boss move, and lets her retry the same question — nothing is ever lost and the answer is
-   never shown. When HP reaches 0 the boss-defeated flag is saved and a victory screen appears. She can leave any time. */
+   Opened from the Hero screen. The picker shows 6 bosses in a rising ladder (all open to pick). The fight is an arena with
+   the PLAYER on the LEFT (player HP bar + hero figure) and the BOSS on the RIGHT (boss HP bar + boss figure), a harder
+   multi-step question, and the steady hint "Draw the bars first." A right answer plays the left-to-right strike
+   choreography and drains the boss HP (the last right answer brings it to 0); a wrong answer says "Not yet." plus a
+   pointer, chips the player HP by 20 (5 misses rest the hero), and lets her retry the same question. Nothing is ever lost
+   and the answer is never shown. When the boss HP reaches 0 the rewards and the defeated flag are saved once and a victory
+   screen with #heroBossRewards appears; if the player HP reaches 0 a calm #heroBossDefeat rest screen appears instead
+   (zero loss, no flag). She can leave any time. */
 function stars(n){ var s=""; for(var i=0;i<6;i++) s+= i<n ? "★" : "☆"; return s; }
+/* the boss arena: a crisp RPG HUD bar (name + "100 / 100" readout, a main fill and a lighter gold trailing ghost that lags) */
+function hpBar(o){ // o = {id, textId, name, value, max, side, aria}
+  var wrap=el("div", null, "hpbar hpbar-"+o.side); if(o.id) wrap.id=o.id;
+  wrap.setAttribute("role", "progressbar"); wrap.setAttribute("aria-valuemin", "0");
+  wrap.setAttribute("aria-valuemax", String(o.max)); wrap.setAttribute("aria-valuenow", String(o.value));
+  wrap.setAttribute("aria-label", o.aria || (o.name+" health"));
+  var head=el("div", null, "hphead"); head.appendChild(el("span", o.name, "hpname"));
+  var txt=el("span", o.value+" / "+o.max, "hptext"); if(o.textId) txt.id=o.textId; head.appendChild(txt); wrap.appendChild(head);
+  var track=el("div", null, "hptrack"), ghost=el("i", null, "hpghost"), fill=el("i", null, "hpfill");
+  ghost.style.width=pct(o.value, o.max)+"%"; fill.style.width=pct(o.value, o.max)+"%";
+  track.appendChild(ghost); track.appendChild(fill); wrap.appendChild(track);
+  return {wrap:wrap, fill:fill, ghost:ghost, text:txt, bar:wrap};
+}
+function setHp(ref, value, max){ var w=pct(value, max)+"%"; ref.fill.style.width=w; ref.ghost.style.width=w; // the ghost lags behind via CSS
+  ref.text.textContent=value+" / "+max; ref.bar.setAttribute("aria-valuenow", String(value)); }
+/* build the whole stage: PLAYER column on the LEFT (HP bar + #heroBossHero), a middle arena space, BOSS column on the
+   RIGHT (HP bar + #heroBossFig). An #heroBossArenaFx overlay spans the stage for the cross-arena projectiles. */
+function arenaStage(h, base, bd, st, win){
+  var stage=el("div", null, "bossstage"+(win ? " bosswin" : ""));
+  var back=el("div", null, "bossbackdrop"); back.setAttribute("aria-hidden", "true"); stage.appendChild(back);
+  var pcol=el("div", null, "bosscol bosscol-player");
+  var php=hpBar({id:"heroPlayerHp", textId:"heroPlayerHpText", name:(C.CLASSES[h.cls] ? C.CLASSES[h.cls].name : "You"), value:st.playerHp, max:100, side:"player", aria:"Your hero health"});
+  pcol.appendChild(php.wrap);
+  var hf=el("div", null, "herofig bosshero"); hf.appendChild(portraitFig(h, base, "heroBossHero")); pcol.appendChild(hf);
+  var mid=el("div", null, "bossarena-mid"); mid.setAttribute("aria-hidden", "true");
+  var bcol=el("div", null, "bosscol bosscol-boss");
+  var bhp=hpBar({id:"heroBossHp", textId:"heroBossHpText", name:bd.name, value:st.bossHp, max:bd.hp, side:"boss", aria:bd.name+" health"});
+  bcol.appendChild(bhp.wrap);
+  var bf=el("div", null, "bossfig"); bf.id="heroBossFig"; bf.appendChild(img(base + "boss-" + bd.id + ".webp", "bossart"));
+  var strikeBox=el("div", null, "bossstrikebox"); strikeBox.id="heroBossStrike"; bf.appendChild(strikeBox); // the impact + gold flash play over the boss, clipped to this figure
+  bcol.appendChild(bf);
+  var fx=el("div", null, "bossarenafx"); fx.id="heroBossArenaFx"; fx.setAttribute("aria-hidden", "true");
+  stage.appendChild(pcol); stage.appendChild(mid); stage.appendChild(bcol); stage.appendChild(fx);
+  return {el:stage, fx:fx, bossFig:bf, heroFig:hf, strikeBox:strikeBox, bossHp:bhp, playerHp:php, bossCol:bcol, playerCol:pcol};
+}
+function arenaShoot(fx, B, rarity, cls, reduce){ if(!fx || !B || !B.arenaSvg) return; // a projectile that travels left to right into the boss
+  var p=el("div", null, "arenafx arenafx-"+rarity+(rarity==="legendary" ? " arenafx-sig-"+cls : "")); p.setAttribute("aria-hidden", "true");
+  p.innerHTML=B.arenaSvg(rarity, cls); fx.appendChild(p);
+  setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, reduce ? 320 : (rarity==="legendary" ? 1700 : 1100)); }
+function counterShoot(fx, B, reduce){ if(!fx || !B || !B.counterSvg) return; // the boss's pastel counter puff, right to left
+  var p=el("div", null, "arenafx arenafx-counter"); p.setAttribute("aria-hidden", "true"); p.innerHTML=B.counterSvg(); fx.appendChild(p);
+  setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, reduce ? 320 : 900); }
+function floatDmg(col, text, crit, reduce){ if(!col) return; // a floating damage number that rises
+  var dn=el("div", text, "bossdmg"+(crit ? " bossdmg-crit" : "")); dn.setAttribute("aria-hidden", "true"); col.appendChild(dn);
+  setTimeout(function(){ if(dn.parentNode) dn.parentNode.removeChild(dn); }, reduce ? 950 : 1150); }
+function confetti(){ var c=el("div", null, "bossconfetti"); c.setAttribute("aria-hidden", "true"); var cls=["cfa","cfb","cfc","cfd","cfe"];
+  for(var k=0;k<14;k++){ var p=el("i", null, "cfpiece "+cls[k%cls.length]); p.style.left=(5+k*6.6)+"%"; p.style.animationDelay=(k*45)+"ms"; c.appendChild(p); } return c; }
+function poofCloud(){ var c=el("div", null, "bosscloud"); c.setAttribute("aria-hidden", "true"); return c; } // a lingering pastel poof cloud where the boss was
 function bossPicker(o){ // o = {store, save, player, base, onClose}
   var B=window.MathHeroBoss; if(!B || !B.BOSSES) return false;
   var base=o.base, d=dialog("heroBossPicker", "Boss challenge", o.onClose), card=d.card;
@@ -1740,54 +2210,90 @@ function bossPicker(o){ // o = {store, save, player, base, onClose}
 function boss(o){ // o = {store, save, player, base, boss, onClose}
   var B=window.MathHeroBoss; if(!B || !o.boss) return false;
   var base=o.base, bd=o.boss, d=dialog("heroBoss", "Boss challenge: "+bd.name, o.onClose), card=d.card;
-  var h=C.heroOf(o.store, o.player), qs=bd.questions, i=0, right=0, won=false;
+  var qs=bd.questions, i=0, right=0, won=false, playerHp=100, rewardInfo=null;
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   card.classList.add("herobattle", "heroboss");
+  function H(){ return C.heroOf(o.store, o.player); }
+  function rewardChip(kind, n){ var c=el("span", null, "rewardchip rewardchip-"+kind); c.appendChild(matIcon(kind));
+    c.appendChild(el("b", "+"+n, "rewardnum")); c.appendChild(el("span", (C.MAT[kind] ? C.MAT[kind].name : kind), "rewardname")); return c; }
+  function rewardsBox(rew){ // the exact rewards earned this win: the materials, and a newly unlocked cosmetic on a first defeat
+    rew=rew||{mats:{ribbon:0, crystal:0}, cosmetic:null, firstDefeat:false};
+    var box=el("div", null, "bossrewards"); box.id="heroBossRewards"; box.appendChild(el("p", "You earned", "bossrewardshead"));
+    var row=el("div", null, "bossrewardrow"), m=rew.mats||{ribbon:0, crystal:0};
+    row.appendChild(rewardChip("ribbon", m.ribbon||0));
+    if((m.crystal||0)>0) row.appendChild(rewardChip("crystal", m.crystal||0));
+    box.appendChild(row);
+    if(rew.cosmetic && C.COSMETICS[rew.cosmetic]) box.appendChild(el("p", "New outfit: "+C.COSMETICS[rew.cosmetic].name+"!", "bossnewoutfit"));
+    return box;
+  }
   function victory(){
-    card.innerHTML="";
+    card.innerHTML=""; var h=H();
     var head=el("div", null, "herohead"); head.appendChild(el("h2", "Boss defeated!", "herotitle bosswintitle")); card.appendChild(head);
-    var stage=el("div", null, "bossstage bosswin");
-    var bf=el("div", null, "bossfig"); bf.appendChild(img(base + "boss-" + bd.id + ".webp", "bossart")); stage.appendChild(bf);
-    var hf=el("div", null, "herofig bosshero"); hf.appendChild(portrait(h, base, "heroBossHero")); stage.appendChild(hf);
-    card.appendChild(stage);
+    var A=arenaStage(h, base, bd, {playerHp:playerHp, bossHp:0}, true); card.appendChild(A.el); // same left/right order: player left, boss right
+    A.bossHp.wrap.classList.add("bossgonehp"); A.bossCol.appendChild(poofCloud()); // fade the lone boss HP bar and leave a soft pastel cloud where the boss was
+    if(reduce){ A.bossFig.classList.add("bossgone"); }
+    else { A.bossFig.classList.add("bosspoof"); A.heroFig.classList.add("herohop"); A.el.appendChild(confetti()); } // the boss poofs into sparkles, the hero hops with confetti
     card.appendChild(el("p", bd.name+" is beaten. Every step you worked out on paper brought the boss down. You can fight any boss again whenever you like.", "qbendmsg")).id="heroBossWinMsg";
+    card.appendChild(rewardsBox(rewardInfo));
     var foot=el("div", null, "herofoot"), done=btn("Back to the bosses", "heroBossWinDone", "herobtn herogo"); done.onclick=function(){ d.close(); }; foot.appendChild(done); card.appendChild(foot); d.refocus();
   }
+  function defeat(){ // a calm, encouraging rest state; nothing is lost and no defeated flag is set
+    card.innerHTML=""; var h=H();
+    var head=el("div", null, "herohead"); head.appendChild(el("h2", "Take a little rest", "herotitle")); card.appendChild(head);
+    var box=el("div", null, "bossdefeat"); box.id="heroBossDefeat";
+    var fig=el("div", null, "herofig bosshero bossrest"); fig.appendChild(portraitFig(h, base, "heroBossHero")); box.appendChild(fig);
+    box.appendChild(el("p", "Rest and try again. Your hero needs a little rest. Nothing is lost.", "bossdefeatmsg"));
+    card.appendChild(box);
+    var foot=el("div", null, "herofoot");
+    var again=btn("Try again", "heroBossRetry", "herobtn herogo"); again.onclick=function(){ i=0; right=0; won=false; playerHp=100; rewardInfo=null; render(); };
+    var back=btn("Back to bosses", "heroBossDefeatBack", "herobtn heroquiet"); back.onclick=function(){ d.close(); };
+    foot.appendChild(again); foot.appendChild(back); card.appendChild(foot); d.refocus();
+  }
   function render(){
-    card.innerHTML="";
+    card.innerHTML=""; var h=H();
     var head=el("div", null, "herohead"); head.appendChild(el("h2", bd.name, "herotitle"));
     var lv=btn("Leave", "heroBossLeave", "herobtn heroquiet"); lv.onclick=function(){ d.close(); }; head.appendChild(lv); card.appendChild(head);
     card.appendChild(el("p", "Question "+(i+1)+" of "+qs.length+". Answer to strike. You never lose anything here, and you can leave any time.", "herohelp")).id="heroBossProg";
-    var stage=el("div", null, "bossstage");
-    var bf=el("div", null, "bossfig"); bf.id="heroBossFig"; bf.appendChild(img(base + "boss-" + bd.id + ".webp", "bossart"));
-    var strikeBox=el("div", null, "bossstrikebox"); strikeBox.id="heroBossStrike"; bf.appendChild(strikeBox); stage.appendChild(bf); // the strike + gold flash play over the boss, clipped to this figure
-    var bar=el("div", null, "bosshp"); bar.id="heroBossHp"; bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-valuemin", "0");
-    bar.setAttribute("aria-valuemax", String(bd.hp)); bar.setAttribute("aria-valuenow", String(B.hpAfter(bd, right))); bar.setAttribute("aria-label", bd.name+" health");
-    var barIn=el("div", null, "bosshpbar"), fill=el("i"); fill.style.width=pct(B.hpAfter(bd, right), bd.hp)+"%"; barIn.appendChild(fill); bar.appendChild(barIn);
-    var hpWrap=el("div", null, "bosshpwrap"); hpWrap.appendChild(bar); stage.appendChild(hpWrap);
-    var hf=el("div", null, "herofig bosshero");
-    hf.appendChild(portrait(h, base, "heroBossHero")); stage.appendChild(hf);
-    card.appendChild(stage);
+    var A=arenaStage(h, base, bd, {playerHp:playerHp, bossHp:B.hpAfter(bd, right)}); card.appendChild(A.el);
+    var bf=A.bossFig, hf=A.heroFig, strikeBox=A.strikeBox, fx=A.fx, bossRef=A.bossHp, playerRef=A.playerHp, bossCol=A.bossCol, playerCol=A.playerCol, stageEl=A.el;
     card.appendChild(el("p", "Draw the bars first.", "bosshint")).id="heroBossHint";
     card.appendChild(el("p", qs[i].q, "qbq")).id="heroBossQ";
     var ans=el("div", null, "qbans"), fb=el("p", "", "qbfb"); fb.id="heroBossFb"; fb.setAttribute("aria-live", "polite");
     var next=btn(right+1>=qs.length ? "See your win" : "Next", "heroBossNext", "herobtn herogo"); next.style.display="none";
     next.onclick=function(){ if(won){ victory(); } else { i++; render(); } };
     function strike(){
-      var s=B.strikeOf(h); strikeBox.className="bossstrikebox "+s.klass; strikeBox.innerHTML=B.svg(s.cls); // the equipped gear's strike, over the boss
-      bf.classList.remove("bosshit"); void bf.offsetWidth; bf.classList.add("bosshit"); // boss hit-reel: recoil + flash
-      right++; fill.style.width=pct(B.hpAfter(bd, right), bd.hp)+"%"; bar.setAttribute("aria-valuenow", String(B.hpAfter(bd, right))); // HP drains, never rises
-      if(s.rarity==="legendary"){ // Legendary: a dialog shake + a soft gold flash confined to the boss figure (never the screen or the card)
-        card.classList.add("bossshake"); var flash=el("div", null, "bossflash"); bf.insertBefore(flash, strikeBox); // clipped to the boss area by .bossfig overflow; sits under the strike
-        setTimeout(function(){ card.classList.remove("bossshake"); if(flash.parentNode) flash.parentNode.removeChild(flash); }, 1500); }
-      if(right>=qs.length){ won=true; B.markDefeated(o.store, o.player, bd.id); if(o.save) o.save(o.store); } // save the defeated flag at 0 HP
+      var s=B.strikeOf(H()), prev=B.hpAfter(bd, right); right++;
+      var now=B.hpAfter(bd, right), dmg=Math.max(0, prev-now), leg=s.rarity==="legendary";
+      bossRef.bar.setAttribute("aria-valuenow", String(now)); // aria set at once (kept as before); the fill drains at impact
+      hf.setAttribute("data-rarity", s.rarity); hf.classList.remove("herolunge"); void hf.offsetWidth; hf.classList.add("herolunge"); // 1. wind-up + forward dash-lunge
+      arenaShoot(fx, B, s.rarity, s.cls, reduce); // 2. a projectile travels left to right across the arena
+      var fire=function(){ // 3. impact on the boss: strike, knockback, HP drain with the trailing ghost, floating damage number
+        strikeBox.className="bossstrikebox "+s.klass; strikeBox.innerHTML=B.svg(s.cls);
+        bf.classList.remove("bosshit"); void bf.offsetWidth; bf.classList.add("bosshit");
+        setHp(bossRef, now, bd.hp);
+        floatDmg(bossCol, (leg ? "CRIT! -"+dmg : "-"+dmg), leg, reduce);
+        if(leg){ card.classList.add("bossshake"); stageEl.classList.add("hitstop"); // hit-stop pulse + dialog shake + a soft gold flash confined to the boss figure
+          var flash=el("div", null, "bossflash"); bf.insertBefore(flash, strikeBox);
+          setTimeout(function(){ stageEl.classList.remove("hitstop"); }, 110);
+          setTimeout(function(){ card.classList.remove("bossshake"); if(flash.parentNode) flash.parentNode.removeChild(flash); }, 1500); }
+      };
+      if(reduce) fire(); else setTimeout(fire, leg ? 560 : (s.rarity==="epic" ? 470 : 400)); // impact lands as the bolt reaches the boss (<=650ms after Check)
+      if(right>=qs.length){ won=true; rewardInfo=B.grantWin(o.store, o.player, bd.id); if(o.save) o.save(o.store); } // rewards + defeated flag, once, at 0 HP
     }
     function correct(){
       strike(); fb.textContent="Yes! A clean hit."; fb.className="qbfb qbfb-ok";
       Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; });
-      next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} // Next is ready at once: the strike never blocks it
+      next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} // Next is ready at once: the animation never blocks it
     }
-    function miss(ptr){ fb.textContent="Not yet. "+ptr; fb.className="qbfb qbfb-no";
-      bf.classList.remove("bossmiss"); void bf.offsetWidth; bf.classList.add("bossmiss"); } // a gentle boss move; nothing is taken away and HP stays
+    function miss(ptr){
+      fb.textContent="Not yet. "+ptr; fb.className="qbfb qbfb-no";
+      bf.classList.remove("bossmiss"); void bf.offsetWidth; bf.classList.add("bossmiss"); // the boss lunges
+      counterShoot(fx, B, reduce); // a pastel counter puff flies right to left
+      hf.classList.remove("heroguard"); void hf.offsetWidth; hf.classList.add("heroguard"); // the hero raises a shimmer shield / recoils
+      playerHp=Math.max(0, playerHp-20); setHp(playerRef, playerHp, 100); floatDmg(playerCol, "-20", false, reduce); // player HP chips 20; the input stays usable for a retry
+      if(playerHp<=0){ Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; });
+        if(reduce) defeat(); else setTimeout(defeat, 560); }
+    }
     var inp=el("input", null, "qbinput"); inp.type="text"; inp.setAttribute("inputmode", "numeric"); inp.setAttribute("aria-label", "Your answer"); inp.id="heroBossInput";
     var chk=btn("Check", "heroBossCheck", "herobtn herogo");
     chk.onclick=function(){ var r=B.check(bd, i, inp.value); if(r.ok) correct(); else { miss(r.pointer); try{ inp.focus(); inp.select(); }catch(e){} } };
@@ -1798,7 +2304,7 @@ function boss(o){ // o = {store, save, player, base, boss, onClose}
   render(); d.show(); return true;
 }
 
-return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, battle:battle, bossPicker:bossPicker, boss:boss, portrait:portrait, itemTile:itemTile, xpBar:xpBar,
+return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, battle:battle, bossPicker:bossPicker, boss:boss, portrait:portrait, portraitFig:portraitFig, cosmeticSvg:cosmeticSvg, itemTile:itemTile, xpBar:xpBar,
   isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(true); }};
 })();
 
