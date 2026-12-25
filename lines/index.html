@@ -833,9 +833,9 @@ var RARITY={
   legendary:{name:"Legendary", zh:"传说", color:"#f59e0b", rank:3}};
 var CLASS_IDS=["warrior","mage","ranger"];
 var CLASSES={
-  warrior:{name:"Warrior", zh:"战士", base:{hp:40, atk:8, def:3, crit:5, block:0, luck:0}, grow:{hp:6, atk:2, def:1}, focus:"Sword and shield: high HP and DEF"},
-  mage:{name:"Mage", zh:"法师", base:{hp:30, atk:10, def:1, crit:7, block:0, luck:2}, grow:{hp:4, atk:3, def:1}, focus:"Staff and spell orb: high ATK and CRIT"},
-  ranger:{name:"Ranger", zh:"游侠", base:{hp:34, atk:10, def:2, crit:11, block:0, luck:4}, grow:{hp:5, atk:2, def:1}, focus:"Bow and quiver: high CRIT and LUCK"}};
+  warrior:{name:"Bunny", zh:"小兔", base:{hp:40, atk:8, def:3, crit:5, block:0, luck:0}, grow:{hp:6, atk:2, def:1}, focus:"Star wand and ribbon cape"},
+  mage:{name:"Kitten", zh:"小猫", base:{hp:30, atk:10, def:1, crit:7, block:0, luck:2}, grow:{hp:4, atk:3, def:1}, focus:"Star wand and soft cape"},
+  ranger:{name:"Puppy", zh:"小狗", base:{hp:34, atk:10, def:2, crit:11, block:0, luck:4}, grow:{hp:5, atk:2, def:1}, focus:"Ribbon bow and little cape"}};
 var GENDERS={male:{name:"Male", zh:"男"}, female:{name:"Female", zh:"女"}};
 var SLOTS=["weapon","armour","shield","relic"];
 var SLOT={
@@ -850,51 +850,51 @@ var BAG_MAX=40, LEVEL_MAX=999;
 function xpNeed(lv){ return 100+(lv-1)*50; }
 /* stat ranges per slot and rarity: [min, max] (a starter item takes the min). Warrior = Crystal Quest rpg.js GEAR exactly. */
 var RELIC={
-  rare:{name:"Blue Glass Charm", zh:"蓝晶护符", st:{crit:[3,4], luck:[4,6]}},
-  epic:{name:"Starlight Amulet", zh:"星光护身符", st:{crit:[7,9], luck:[10,12]}},
-  legendary:{name:"Phoenix Relic", zh:"凤凰圣物", st:{crit:[12,15], luck:[20,25], atk:[4,5]}}};
+  rare:{name:"Blue Heart Locket", zh:"蓝心吊坠", st:{crit:[3,4], luck:[4,6]}},
+  epic:{name:"Starlight Heart Locket", zh:"星光吊坠", st:{crit:[7,9], luck:[10,12]}},
+  legendary:{name:"Golden Winged Locket", zh:"金翼吊坠", st:{crit:[12,15], luck:[20,25], atk:[4,5]}}};
 var GEAR_BY_CLASS={
   warrior:{
     weapon:{
-      rare:{name:"Iron Broadsword", zh:"铁剑", st:{atk:[4,6], crit:[2,3]}},
-      epic:{name:"Amethyst Rune Blade", zh:"紫晶符文剑", st:{atk:[10,13], crit:[6,8]}},
-      legendary:{name:"Celestial Excalibur", zh:"天星圣剑", st:{atk:[20,24], crit:[14,18], hp:[10,12]}}},
+      rare:{name:"Golden Star Wand", zh:"金星杖", st:{atk:[4,6], crit:[2,3]}},
+      epic:{name:"Strawberry Ribbon Wand", zh:"草莓丝带杖", st:{atk:[10,13], crit:[6,8]}},
+      legendary:{name:"Starlight Ribbon Wand", zh:"星光丝带杖", st:{atk:[20,24], crit:[14,18], hp:[10,12]}}},
     armour:{
-      rare:{name:"Steel Breastplate", zh:"钢铁胸甲", st:{def:[3,4], hp:[8,10]}},
-      epic:{name:"Violet Knight Plate", zh:"紫银骑士铠", st:{def:[7,9], hp:[18,22], crit:[2,3]}},
-      legendary:{name:"Dragon-Crystal Paladin Armour", zh:"龙晶圣骑士铠", st:{def:[13,16], hp:[36,42], crit:[4,5]}}},
+      rare:{name:"Mint Star Tunic", zh:"薄荷星衣", st:{def:[3,4], hp:[8,10]}},
+      epic:{name:"Strawberry Ribbon Cape", zh:"草莓丝带披风", st:{def:[7,9], hp:[18,22], crit:[2,3]}},
+      legendary:{name:"Starlight Royal Cape", zh:"星光华丽披风", st:{def:[13,16], hp:[36,42], crit:[4,5]}}},
     shield:{
-      rare:{name:"Iron Round Shield", zh:"铁圆盾", st:{def:[2,3], block:[5,7]}},
-      epic:{name:"Rune Kite Shield", zh:"符文骑士盾", st:{def:[5,6], block:[10,12], hp:[6,8]}},
-      legendary:{name:"Golden Aegis", zh:"黄金神盾", st:{def:[9,11], block:[18,22], hp:[14,16]}}},
+      rare:{name:"Cloud Puff Charm", zh:"云朵护符", st:{def:[2,3], block:[5,7]}},
+      epic:{name:"Heart Bow Charm", zh:"爱心结护符", st:{def:[5,6], block:[10,12], hp:[6,8]}},
+      legendary:{name:"Golden Star Cloud", zh:"金星云朵", st:{def:[9,11], block:[18,22], hp:[14,16]}}},
     relic:RELIC},
   mage:{
     weapon:{
-      rare:{name:"Oak Apprentice Staff", zh:"橡木学徒杖", st:{atk:[5,7], crit:[1,2]}},
-      epic:{name:"Amethyst Spell Staff", zh:"紫晶法杖", st:{atk:[12,15], crit:[4,6]}},
-      legendary:{name:"Celestial Star Staff", zh:"天星法杖", st:{atk:[24,28], crit:[10,13], hp:[8,10]}}},
+      rare:{name:"Little Star Wand", zh:"小星杖", st:{atk:[5,7], crit:[1,2]}},
+      epic:{name:"Lavender Star Wand", zh:"薰衣草星杖", st:{atk:[12,15], crit:[4,6]}},
+      legendary:{name:"Heart Ribbon Wand", zh:"爱心丝带杖", st:{atk:[24,28], crit:[10,13], hp:[8,10]}}},
     armour:{
-      rare:{name:"Wool Apprentice Robe", zh:"学徒长袍", st:{def:[2,3], hp:[9,11], crit:[1,2]}},
-      epic:{name:"Violet Starweave Robe", zh:"紫星织袍", st:{def:[5,6], hp:[22,26], crit:[4,5]}},
-      legendary:{name:"Dragon-Crystal Archmage Robe", zh:"龙晶大法师袍", st:{def:[9,10], hp:[42,48], crit:[8,9]}}},
+      rare:{name:"Lavender Star Cape", zh:"薰衣草星披风", st:{def:[2,3], hp:[9,11], crit:[1,2]}},
+      epic:{name:"Cream Star Robe", zh:"奶油星袍", st:{def:[5,6], hp:[22,26], crit:[4,5]}},
+      legendary:{name:"Starlight Dream Robe", zh:"星光梦幻袍", st:{def:[9,10], hp:[42,48], crit:[8,9]}}},
     shield:{
-      rare:{name:"Glass Spell Orb", zh:"玻璃法球", st:{def:[1,2], block:[4,5], crit:[2,3]}},
-      epic:{name:"Runed Mana Orb", zh:"符文魔力球", st:{def:[3,4], block:[8,9], crit:[5,6], hp:[6,8]}},
-      legendary:{name:"Golden Sun Orb", zh:"金阳法球", st:{def:[6,7], block:[14,15], crit:[10,12], hp:[12,14]}}},
+      rare:{name:"Blue Star Orb", zh:"蓝星宝珠", st:{def:[1,2], block:[4,5], crit:[2,3]}},
+      epic:{name:"Lavender Star Charm", zh:"薰衣草星护符", st:{def:[3,4], block:[8,9], crit:[5,6], hp:[6,8]}},
+      legendary:{name:"Golden Sun Charm", zh:"金阳护符", st:{def:[6,7], block:[14,15], crit:[10,12], hp:[12,14]}}},
     relic:RELIC},
   ranger:{
     weapon:{
-      rare:{name:"Hunter's Shortbow", zh:"猎人短弓", st:{atk:[4,5], crit:[3,4], luck:[1,2]}},
-      epic:{name:"Amethyst Rune Bow", zh:"紫晶符文弓", st:{atk:[10,12], crit:[8,10], luck:[2,3]}},
-      legendary:{name:"Celestial Skybow", zh:"天星神弓", st:{atk:[20,23], crit:[16,20], luck:[4,5], hp:[10,12]}}},
+      rare:{name:"Ribbon Bow", zh:"丝带弓", st:{atk:[4,5], crit:[3,4], luck:[1,2]}},
+      epic:{name:"Peach Star Bow", zh:"蜜桃星弓", st:{atk:[10,12], crit:[8,10], luck:[2,3]}},
+      legendary:{name:"Golden Ribbon Bow", zh:"金丝带弓", st:{atk:[20,23], crit:[16,20], luck:[4,5], hp:[10,12]}}},
     armour:{
-      rare:{name:"Leather Ranger Vest", zh:"皮革游侠甲", st:{def:[3,4], hp:[8,10], luck:[1,2]}},
-      epic:{name:"Violet Shadow Leathers", zh:"紫影皮甲", st:{def:[6,8], hp:[18,22], luck:[3,4], crit:[1,2]}},
-      legendary:{name:"Dragon-Scale Pathfinder Armour", zh:"龙鳞开拓者甲", st:{def:[12,14], hp:[36,42], luck:[7,8], crit:[3,4]}}},
+      rare:{name:"Peach Ribbon Vest", zh:"蜜桃丝带背心", st:{def:[3,4], hp:[8,10], luck:[1,2]}},
+      epic:{name:"Peach Star Cape", zh:"蜜桃星披风", st:{def:[6,8], hp:[18,22], luck:[3,4], crit:[1,2]}},
+      legendary:{name:"Golden Ribbon Cape", zh:"金丝带披风", st:{def:[12,14], hp:[36,42], luck:[7,8], crit:[3,4]}}},
     shield:{
-      rare:{name:"Plain Quiver", zh:"朴素箭袋", st:{def:[2,3], block:[4,5], luck:[3,4]}},
-      epic:{name:"Rune Quiver", zh:"符文箭袋", st:{def:[4,5], block:[9,10], luck:[7,8], hp:[6,8]}},
-      legendary:{name:"Golden Starfall Quiver", zh:"金星箭袋", st:{def:[8,9], block:[16,18], luck:[13,15], hp:[14,16]}}},
+      rare:{name:"Ribbon Pouch", zh:"丝带小包", st:{def:[2,3], block:[4,5], luck:[3,4]}},
+      epic:{name:"Peach Star Pouch", zh:"蜜桃星小包", st:{def:[4,5], block:[9,10], luck:[7,8], hp:[6,8]}},
+      legendary:{name:"Golden Star Pouch", zh:"金星小包", st:{def:[8,9], block:[16,18], luck:[13,15], hp:[14,16]}}},
     relic:RELIC}};
 var GEAR=GEAR_BY_CLASS.warrior; // alias: Warrior code paths stay as in rpg.js
 
@@ -1434,7 +1434,7 @@ if(!C) return null;
    why = the pointer after a miss (a strategy nudge that holds NO digits, so it can never contain the answer).
    More questions and more steps the higher the boss. Numbers stay within the Singapore P3 range (whole numbers to 10 000). */
 var BOSSES=[
-  {id:"slime", name:"Puddle the Slime", stars:1, hp:55, questions:[
+  {id:"slime", name:"Mochi the Pudding Blob", stars:1, hp:55, questions:[
     {q:"Mei had 24 stickers. She gave 9 to Ravi and 7 to Siti. How many stickers does Mei have left?", a:"8", why:"Take away what she gave, one part at a time, from what she started with."},
     {q:"A ribbon is 3 m long. How many centimetres is that? Give your answer in cm.", a:"300", why:"Each metre is made of a hundred centimetres, so count a hundred for every metre."},
     {q:"Ravi buys 4 pencils. Each pencil costs 15 cents. How much does he pay, in cents?", a:"60", why:"Four equal costs means four groups of the price. Add the price once for each pencil."},
@@ -1442,7 +1442,7 @@ var BOSSES=[
     {q:"A jug holds 2 litres of water. Siti pours out 350 ml. How many millilitres are left in the jug? Give your answer in ml.", a:"1650", why:"Change the litres to millilitres first, then take away what was poured out."},
     {q:"Mei reads 5 pages each day. How many pages does she read in one week?", a:"35", why:"A week has seven days, so add the daily pages once for every day of the week."}
   ]},
-  {id:"golem", name:"Pebble the Rock Golem", stars:2, hp:70, questions:[
+  {id:"golem", name:"Mallow the Marshmallow Puff", stars:2, hp:70, questions:[
     {q:"Aisha has 132 beads. Kai has 148 beads. They put all the beads in one box. How many beads are in the box?", a:"280", why:"Put the two amounts together to find the whole."},
     {q:"A baker made 500 buns. He sold 275 in the morning. How many buns are left?", a:"225", why:"Start from the whole batch and take away the ones that were sold."},
     {q:"Priya shares 56 sweets equally among 8 friends. How many sweets does each friend get?", a:"7", why:"Sharing equally means splitting the whole into equal groups, one for each friend."},
@@ -1451,7 +1451,7 @@ var BOSSES=[
     {q:"Nadia saves $8 each week. How much has she saved after 6 weeks, in dollars?", a:"48", why:"Each week adds the same amount, so add it once for every week."},
     {q:"A film lasts 1 hour 45 minutes. How many minutes long is the film? Give your answer in minutes.", a:"105", why:"Change the hour into minutes, then add on the extra minutes."}
   ]},
-  {id:"owl", name:"Professor Owl", stars:3, hp:85, questions:[
+  {id:"owl", name:"Lulu the Sleepy Owl", stars:3, hp:85, questions:[
     {q:"There are 20 marbles. 3/5 of them are blue. How many marbles are blue?", a:"12", why:"Split the whole into equal parts first, then take as many parts as the top number tells you."},
     {q:"Mei has 35 cards. 2/7 of them are shiny. How many cards are NOT shiny?", a:"25", why:"Find the shiny ones first, then take them away from the whole set."},
     {q:"Ravi ate 1/8 of a pizza and Siti ate 3/8 of the same pizza. How many eighths of the pizza did they eat altogether? Give your answer as a number of eighths.", a:"4", why:"The parts are the same size, so add how many parts each person ate."},
@@ -1461,7 +1461,7 @@ var BOSSES=[
     {q:"Kai buys 3 toy cars at $12 each. He pays with a $50 note. How much change does he get, in dollars?", a:"14", why:"Find the total cost first, then take it away from the money he handed over."},
     {q:"A classroom has 8 rows of chairs with 7 chairs in each row. 9 chairs are empty. How many chairs have a child on them?", a:"47", why:"Find all the chairs first, then take away the empty ones."}
   ]},
-  {id:"fox", name:"Rusty the Fox", stars:4, hp:100, questions:[
+  {id:"fox", name:"Peach the Ribbon Fox", stars:4, hp:100, questions:[
     {q:"Siti had $5. She bought a drink for $1 and 35 cents. How much money does she have left, in cents?", a:"365", why:"Change the dollars to cents, work out the cost in cents, then take it away."},
     {q:"A farmer packs 6 eggs in each tray. He has 92 eggs. He fills as many full trays as he can. How many eggs are left over?", a:"2", why:"Share the eggs into equal full trays; what cannot fill another tray is what is left over."},
     {q:"Mei makes 4 glasses of juice. Each glass holds 250 ml. How many millilitres of juice does she make altogether? Give your answer in ml.", a:"1000", why:"Each glass holds the same, so add that amount once for every glass."},
@@ -1471,7 +1471,7 @@ var BOSSES=[
     {q:"There are 9 baskets. Each basket holds 6 oranges. The oranges are shared equally among 3 shops. How many oranges does each shop get?", a:"18", why:"Find all the oranges first, then split them equally among the shops."},
     {q:"A play starts at 7:15 p.m. and ends at 8:40 p.m. How many minutes long is the play? Give your answer in minutes.", a:"85", why:"Count on from the start to the next whole hour, then on to the end."}
   ]},
-  {id:"knight", name:"Sir Clank the Knight", stars:5, hp:115, questions:[
+  {id:"knight", name:"Biscuit the Cookie Guard", stars:5, hp:115, questions:[
     {q:"A shop sold 1250 cups in January and 2380 cups in February. How many cups did it sell in the two months altogether?", a:"3630", why:"Put the two months together to find the whole."},
     {q:"Hui Min has 4 boxes. Each box has 25 crayons. She gives away 30 crayons. How many crayons does she have left?", a:"70", why:"Find all the crayons first, then take away the ones she gave."},
     {q:"A tank holds 8 litres of water. 2/4 of it is used. How many millilitres are left? Give your answer in ml.", a:"4000", why:"Change the litres to millilitres, then work out the part that is still there."},
@@ -1482,7 +1482,7 @@ var BOSSES=[
     {q:"Aisha reads 15 pages each day for 6 days. The book has 120 pages. How many pages has she still to read?", a:"30", why:"Find how many pages she has read in all, then take that from the whole book."},
     {q:"A film lasts 2 hours 20 minutes. A second film lasts 95 minutes. How many minutes do the two films last altogether? Give your answer in minutes.", a:"235", why:"Change the hours to minutes and add on the extra, then add on the second film."}
   ]},
-  {id:"dragon", name:"Old Ember the Dragon", stars:6, hp:130, questions:[
+  {id:"dragon", name:"Sprinkle the Pastel Dragon", stars:6, hp:130, questions:[
     {q:"A hall has 3500 seats. 1780 adults and 920 children are seated. How many seats are still empty?", a:"800", why:"Add the people seated to find how many seats are taken, then take that from all the seats."},
     {q:"Farid buys 3 books at $8 each and 2 pens at $2 each. He pays with a $50 note. How much change does he get, in dollars?", a:"22", why:"Find the cost of the books and the pens, add them, then take the total from the money he paid."},
     {q:"A jug holds 2 litres. Mei fills 6 cups, each holding 150 ml, from the jug. How many millilitres are left in the jug? Give your answer in ml.", a:"1100", why:"Change the litres to millilitres, find how much fills the cups, then take it away."},
@@ -1714,7 +1714,7 @@ function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
     if(window.MathHeroBoss && MathHeroBoss.BOSSES){ var bc=btn("Boss challenge", "heroBossChallenge", "herobtn herobossbtn");
       bc.onclick=function(){ d.close(true); bossPicker({store:o.store, save:o.save, player:o.player, base:base, onClose:function(){ heroScreen(o); }}); };
       foot.appendChild(bc); }
-    var br=btn("Bring Hero to Crystal Quest", "heroBringBtn", "herobtn herobring"); br.onclick=function(){ d.close(true); bring({store:o.store, player:o.player, base:base, onClose:o.onClose}); };
+    var br=btn("Hero Code", "heroBringBtn", "herobtn herobring"); br.onclick=function(){ d.close(true); bring({store:o.store, player:o.player, base:base, onClose:o.onClose}); };
     foot.appendChild(br); card.appendChild(foot); d.refocus();
   }
   draw(); d.show(); return d;
@@ -1762,11 +1762,11 @@ function victory(o){ // o = {store, save, player, base, card, onClose, onChange}
 
 /* ---------- Bring Hero to Crystal Quest ---------- */
 function bring(o){ // o = {store, player, base, onClose}
-  var h=C.heroOf(o.store, o.player), code=C.encodeCode(h), d=dialog("heroBring", "Bring Hero to Crystal Quest", o.onClose), card=d.card;
-  var head=el("div", null, "herohead"); head.appendChild(el("h2", "Bring Hero to Crystal Quest", "herotitle")); card.appendChild(head);
+  var h=C.heroOf(o.store, o.player), code=C.encodeCode(h), d=dialog("heroBring", "Hero Code", o.onClose), card=d.card;
+  var head=el("div", null, "herohead"); head.appendChild(el("h2", "Hero Code", "herotitle")); card.appendChild(head);
   var c=el("p", code, "herocode"); c.id="heroCode"; card.appendChild(c);
   var q=el("div", null, "heroqrbox"); q.id="heroQr"; q.innerHTML=C.qrSvg(code); card.appendChild(q);
-  card.appendChild(el("p", "Type this code or scan it in Crystal Quest. It has no name in it.", "herohelp")).id="heroBringNote";
+  card.appendChild(el("p", "This is your Hero Code. It has no name in it.", "herohelp")).id="heroBringNote";
   var st=el("p", "", "herohelp herocopied"); st.id="heroCopyState"; st.setAttribute("aria-live", "polite");
   var acts=el("div", null, "heroacts"), cp=btn("Copy code", "heroCopy", "herobtn herogo"), x=btn("Close", "heroBringClose", "herobtn heroquiet");
   cp.onclick=function(){ var said=function(t){ st.textContent=t; };
