@@ -844,6 +844,12 @@ return {gameId:GAME_ID, key:KEY,
 .rewardnum{font-size:20px;font-weight:800;color:#7a4c00}
 .rewardname{font-weight:700;color:var(--hr-soft)}
 .bossnewoutfit{margin:10px 0 0;font-size:19px;font-weight:800;color:#a8338a}
+/* the direct boss gear drop tile inside #heroBossRewards (mirrors the Victory chest card, left-aligned in the centred box) */
+.bossdrop{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin:12px 0 0;padding:14px;border-radius:18px;background:#f0eefc;border:2px solid #d9d4fb;text-align:left}
+.bossdrop-epic{border-color:#d6b8fb}
+.bossdrop-legendary{border-color:#f5cf7a;background:#fff8e6}
+.bossdroplabel{flex:0 0 100%;margin:0;font-weight:800;font-size:16px;color:var(--hr-soft);text-transform:uppercase;letter-spacing:1px}
+.bossdrop .heroacts{flex:0 0 100%}
 .maticon{display:inline-flex;width:26px;height:26px}
 .maticon .matsvg{width:100%;height:100%}
 .matsvg .matribbon{fill:#ff9ec8}
@@ -1041,6 +1047,7 @@ function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul
 var rand=Math.random, forced=null;
 function seed(n){ rand=n==null ? Math.random : mulberry(+n); }
 function force(o){ forced=o||null; } // tests: force({rarity:"legendary", slot:"weapon", once:true})
+function rnd(){ return rand(); } // seeded [0,1): the boss layer draws its own rolls through this so C.seed() steers them too
 function between(r){ return r[0]+Math.floor(rand()*(r[1]-r[0]+1)); }
 function own(o,k){ return !!o && Object.prototype.hasOwnProperty.call(o,k); }
 function isObj(o){ return !!o && typeof o==="object" && !Array.isArray(o); }
@@ -1148,17 +1155,24 @@ function setClass(h, cls){
 }
 function choose(h, cls, gender){ setClass(h, clsOf(cls)); setGender(h, genderOf(gender)); h.chosen=true; return h; }
 
-/* ---------- the loot roll (rpg.js) ---------- */
-function odds(h, ctx){ // percent chances {legendary, epic} for this win (h.wins already counts it)
-  ctx=ctx||{}; var luck=stats(h).luck, e=20, l=0;
-  if(ctx.repeat || h.wins>=3){ e=45; l=5; }
-  if(ctx.conquered || h.wins>=8){ e=50; l=15; }
-  return {epic:Math.min(80, e+luck*0.5), legendary:Math.min(60, l+luck*0.3)};
+/* ---------- the loot roll (rpg.js); Option A: tiered odds by difficulty, no win-count bumps ----------
+   Every drop names its difficulty tier in ctx.tier ("easy" lesson + tables, "medium" practice + review, "hard" test +
+   conquered). Backwards-compatible fallback for old callers with no tier: ctx.conquered -> hard, ctx.repeat -> medium,
+   {} or no ctx -> easy. The old h.wins>=3 / h.wins>=8 odds bumps are gone; only the pity floors use the win count. */
+function tierOf(ctx){ ctx=ctx||{};
+  if(ctx.tier==="easy" || ctx.tier==="medium" || ctx.tier==="hard") return ctx.tier;
+  return ctx.conquered ? "hard" : ctx.repeat ? "medium" : "easy";
+}
+function odds(h, ctx){ // percent chances {epic, legendary} for this drop, by tier (h.wins already counts it)
+  var luck=stats(h).luck, t=tierOf(ctx);
+  if(t==="easy") return {epic:Math.min(30, 15+luck*0.5), legendary:0}; // Luck adds a small Epic bonus; easy never yields Legendary, whatever the luck
+  if(t==="hard") return {epic:Math.min(80, 55+luck*0.5), legendary:Math.min(60, 20+luck*0.3)};
+  return {epic:Math.min(80, 40+luck*0.5), legendary:Math.min(60, 5+luck*0.3)}; // medium
 }
 function rollRarity(h, ctx){
   if(forced && forced.rarity) return forced.rarity;
-  if(h.wins>=10 && !h.drops.legendary) return "legendary"; // pity: a Legendary by the 10th chest at the latest
-  if(h.wins>=3 && !h.drops.epic && !h.drops.legendary) return "epic"; // and an Epic by the 3rd
+  if(tierOf(ctx)!=="easy" && h.wins>=15 && !h.drops.legendary) return "legendary"; // Legendary pity: medium/hard only, by the 15th chest; easy never triggers it
+  if(h.wins>=3 && !h.drops.epic && !h.drops.legendary) return "epic"; // Epic pity by the 3rd chest (all tiers)
   var o=odds(h, ctx), r=rand()*100;
   return r<o.legendary ? "legendary" : r<o.legendary+o.epic ? "epic" : "rare";
 }
@@ -1169,16 +1183,19 @@ function rollSlot(h, rarity){ // favour slots where this drop is an upgrade, so 
   for(var i=0;i<SLOTS.length;i++){ r-=w[i]; if(r<0) return SLOTS[i]; }
   return SLOTS[SLOTS.length-1];
 }
+function trimBag(h, keep){ // a full bag lets go of its weakest unequipped item (never the just-dropped `keep`), so it never exceeds BAG_MAX
+  while(h.bag.length>BAG_MAX){
+    var eqIds=SLOTS.map(function(s){ return h.eq[s]; }), worst=null;
+    h.bag.forEach(function(x){ if(eqIds.indexOf(x.id)<0 && x!==keep && (!worst || score(x)<score(worst))) worst=x; });
+    if(!worst) break; h.bag.splice(h.bag.indexOf(worst), 1);
+  }
+}
 function drop(h, ctx){ // a chest: count the win, roll, keep the item in the bag (not equipped yet)
   h.wins++;
   var rarity=rollRarity(h, ctx), slot=rollSlot(h, rarity), it=make(h, slot, rarity, false);
   if(forced && forced.once) forced=null;
   h.bag.push(it); h.drops[rarity]++;
-  while(h.bag.length>BAG_MAX){ // a full bag lets go of its weakest unequipped item
-    var eqIds=SLOTS.map(function(s){ return h.eq[s]; }), worst=null;
-    h.bag.forEach(function(x){ if(eqIds.indexOf(x.id)<0 && x!==it && (!worst || score(x)<score(worst))) worst=x; });
-    if(!worst) break; h.bag.splice(h.bag.indexOf(worst), 1);
-  }
+  trimBag(h, it);
   return {item:it, hero:h, cmp:compare(h, it)};
 }
 
@@ -1438,10 +1455,10 @@ function newAcc(h){ return {gained:0, from:{level:h.level, xp:h.xp, need:xpNeed(
 function addXp(h, acc, n){ var r=gainXp(h, n); if(acc){ acc.gained+=r.gained; acc.ups=acc.ups.concat(r.ups); } return r; }
 function addDrop(h, acc, ctx){ var d=drop(h, ctx); if(acc) acc.drops.push(d.item.id); return d; }
 function topicStat(E, t){ var T=E.topics[t]; return {n:T ? T.n : 0, days:T ? T.days.length : 0, test:!!E.tests[t], conquered:!!E.conquered[t]}; }
-function conquer(h, E, t, acc){ // enough items on enough days and a finished Test: +100 once, boss chest with conquered odds
+function conquer(h, E, t, acc){ // enough items on enough days and a finished Test: +100 once, a chest with hard-tier odds
   if(!t || E.conquered[t]) return false; var st=topicStat(E, t);
   if(st.n<CONQUER.ITEMS || st.days<CONQUER.DAYS || !st.test) return false;
-  E.conquered[t]=1; addXp(h, acc, XP.TOPIC); addDrop(h, acc, {conquered:true}); if(acc) acc.conq.push(t); return true;
+  E.conquered[t]=1; addXp(h, acc, XP.TOPIC); addDrop(h, acc, {tier:"hard"}); if(acc) acc.conq.push(t); return true;
 }
 function noteItem(s, player, o, acc){ // o = {game, ok, notYet, now}
   var h=heroOf(s, player), E=evOf(s, player), xp=itemXp(!!o.ok, !!o.notYet, o.finished);
@@ -1454,12 +1471,13 @@ function noteItem(s, player, o, acc){ // o = {game, ok, notYet, now}
 }
 function cardOf(h, acc, kind, game){ return {kind:kind, game:game||"", gained:acc.gained, from:acc.from, to:{level:h.level, xp:h.xp, need:xpNeed(h.level)},
   ups:acc.ups.slice(), drops:acc.drops.slice(), conquered:acc.conq.slice()}; }
-function finishRound(s, player, o, acc){ // o = {game, mode: lesson|practice|review}
+function finishRound(s, player, o, acc){ // o = {game, mode: lesson|practice|review}; tier: lesson/tables -> easy, practice/review -> medium
   var h=heroOf(s, player), E=evOf(s, player); acc=acc||newAcc(h);
   var kind=o.mode==="review" ? "review" : o.game==="times-tables" ? "tables" : o.mode==="practice" ? "practice" : "lesson";
-  if(kind==="lesson"){ var first=!E.lessons[o.game]; if(own(TOPIC_OF, o.game)) E.lessons[o.game]=1; addXp(h, acc, XP.LESSON); addDrop(h, acc, first ? {} : {repeat:true}); }
-  else if(kind==="review"){ addXp(h, acc, XP.REVIEW); addDrop(h, acc, {repeat:true}); }
-  else { addXp(h, acc, kind==="tables" ? XP.TABLES : XP.PRACTICE); addDrop(h, acc, {repeat:true}); }
+  if(kind==="lesson"){ if(own(TOPIC_OF, o.game)) E.lessons[o.game]=1; addXp(h, acc, XP.LESSON); addDrop(h, acc, {tier:"easy"}); }
+  else if(kind==="tables"){ addXp(h, acc, XP.TABLES); addDrop(h, acc, {tier:"easy"}); }
+  else if(kind==="review"){ addXp(h, acc, XP.REVIEW); addDrop(h, acc, {tier:"medium"}); }
+  else { addXp(h, acc, XP.PRACTICE); addDrop(h, acc, {tier:"medium"}); }
   return cardOf(h, acc, kind, o.game);
 }
 function finishTest(s, player, o, acc){ // o = {game, id, total, done, correct}; null unless every question is answered, once per id
@@ -1469,7 +1487,7 @@ function finishTest(s, player, o, acc){ // o = {game, id, total, done, correct};
   if(id){ E.testIds.push(id); if(E.testIds.length>40) E.testIds.shift(); }
   acc=acc||newAcc(h);
   var t=TOPIC_OF[o.game]; if(t) E.tests[t]=1;
-  addXp(h, acc, XP.TEST); addDrop(h, acc, (+o.correct||0)>=o.total ? {conquered:true} : {repeat:true});
+  addXp(h, acc, XP.TEST); addDrop(h, acc, {tier:"hard"}); // test -> hard, for both full-marks and partial tests
   conquer(h, E, t, acc);
   return cardOf(h, acc, "test", o.game);
 }
@@ -1478,12 +1496,12 @@ return {KEY:KEY, PET_KEY:PET_KEY, PLAYER_KEY:PLAYER_KEY, RARITIES:RARITIES, RARI
   SLOTS:SLOTS, SLOT:SLOT, STATS:STATS, STAT:STAT, CAP:CAP, GEAR:GEAR, GEAR_BY_CLASS:GEAR_BY_CLASS, BAG_MAX:BAG_MAX, LEVEL_MAX:LEVEL_MAX,
   MATS:MATS, MAT:MAT, COSMETIC_IDS:COSMETIC_IDS, COSMETICS:COSMETICS, BOSS_COSMETIC:BOSS_COSMETIC, COMBINE:COMBINE,
   XP:XP, CONQUER:CONQUER, TOPIC_OF:TOPIC_OF, TOPICS:TOPICS, KINDS:KINDS,
-  xpNeed:xpNeed, seed:seed, force:force, mulberry:mulberry,
+  xpNeed:xpNeed, seed:seed, force:force, rnd:rnd, mulberry:mulberry,
   fresh:fresh, sane:sane, make:make, item:item, equipped:equipped, canEquip:canEquip, baseStats:baseStats, stats:stats, tier:tier, score:score,
   compare:compare, equip:equip, gainXp:gainXp, setGender:setGender, setClass:setClass, choose:choose,
   addMats:addMats, hasCosmetic:hasCosmetic, grantCosmetic:grantCosmetic, equipCosmetic:equipCosmetic, toggleCosmetic:toggleCosmetic,
   slotCandidates:slotCandidates, combineOptions:combineOptions, combineGear:combineGear,
-  odds:odds, rollRarity:rollRarity, rollSlot:rollSlot, drop:drop,
+  tierOf:tierOf, odds:odds, rollRarity:rollRarity, rollSlot:rollSlot, trimBag:trimBag, drop:drop,
   heroSrc:heroSrc, iconSrc:iconSrc, slotName:slotName, itemName:itemName, itemZh:itemZh, statText:statText, statLine:statLine,
   crc16:crc16, b32enc:b32enc, encodeCode:encodeCode, decodeCode:decodeCode,
   qrSvg:qrSvg, qrMatrix:qrMatrix, _qr:{rsDivisor:rsDivisor, rsRemainder:rsRemainder, formatBits:qrFormatBits, versionBits:qrVersionBits, align:qrAlign, dataCodewords:qrDataCodewords, rawModules:qrRawModules, utf8:utf8, encodeData:qrEncodeData},
@@ -1600,8 +1618,11 @@ return {COUNT:COUNT, BANK:BANK, draw:draw, check:check, strikeOf:strikeOf, svg:s
    this project's own, not from any exam or textbook. Every answer is a typed whole number (the unit is named in the
    question). A wrong answer returns a pointer only, never the answer, and never a number equal to the answer.
 
-   HP is split so the last correct answer brings the boss to 0 (hpAfter) and never rises on a miss. The only new state is
-   the boss-defeated flags, kept in the store under store.bosses[player] (hero-core keeps that field; old saves load).
+   Option A: each boss has a substantial fixed HP (slime 150 up to dragon 750). A correct answer deals the hero's real
+   damage (hitDamage: ATK, weapon rarity, crits), so a tougher boss simply takes more good hits and the fight can run past
+   its fixed question bank (the UI loops the bank until the boss falls). hpAfter() is kept only for older unit tests that
+   call it directly. The only new state is the boss-defeated flags, kept in store.bosses[player] (hero-core keeps that
+   field; old saves load). A boss victory also drops class gear of a boss-tier rarity straight into the bag (grantWin).
    The strike look (strikeOf) reuses the equipped weapon's rarity + the hero class from hero-battle: Rare a small strike,
    Epic a clearer strike, Legendary a lot grander and matched to the class. The SVG carries no xmlns and no URL. */
 (function(root, make){
@@ -1617,7 +1638,7 @@ if(!C) return null;
    why = the pointer after a miss (a strategy nudge that holds NO digits, so it can never contain the answer).
    More questions and more steps the higher the boss. Numbers stay within the Singapore P3 range (whole numbers to 10 000). */
 var BOSSES=[
-  {id:"slime", name:"Mochi the Pudding Blob", stars:1, hp:55, questions:[
+  {id:"slime", name:"Mochi the Pudding Blob", stars:1, hp:150, questions:[
     {q:"Mei had 24 stickers. She gave 9 to Ravi and 7 to Siti. How many stickers does Mei have left?", a:"8", why:"Take away what she gave, one part at a time, from what she started with."},
     {q:"A ribbon is 3 m long. How many centimetres is that? Give your answer in cm.", a:"300", why:"Each metre is made of a hundred centimetres, so count a hundred for every metre."},
     {q:"Ravi buys 4 pencils. Each pencil costs 15 cents. How much does he pay, in cents?", a:"60", why:"Four equal costs means four groups of the price. Add the price once for each pencil."},
@@ -1625,7 +1646,7 @@ var BOSSES=[
     {q:"A jug holds 2 litres of water. Siti pours out 350 ml. How many millilitres are left in the jug? Give your answer in ml.", a:"1650", why:"Change the litres to millilitres first, then take away what was poured out."},
     {q:"Mei reads 5 pages each day. How many pages does she read in one week?", a:"35", why:"A week has seven days, so add the daily pages once for every day of the week."}
   ]},
-  {id:"golem", name:"Mallow the Marshmallow Puff", stars:2, hp:70, questions:[
+  {id:"golem", name:"Mallow the Marshmallow Puff", stars:2, hp:220, questions:[
     {q:"Aisha has 132 beads. Kai has 148 beads. They put all the beads in one box. How many beads are in the box?", a:"280", why:"Put the two amounts together to find the whole."},
     {q:"A baker made 500 buns. He sold 275 in the morning. How many buns are left?", a:"225", why:"Start from the whole batch and take away the ones that were sold."},
     {q:"Priya shares 56 sweets equally among 8 friends. How many sweets does each friend get?", a:"7", why:"Sharing equally means splitting the whole into equal groups, one for each friend."},
@@ -1634,7 +1655,7 @@ var BOSSES=[
     {q:"Nadia saves $8 each week. How much has she saved after 6 weeks, in dollars?", a:"48", why:"Each week adds the same amount, so add it once for every week."},
     {q:"A film lasts 1 hour 45 minutes. How many minutes long is the film? Give your answer in minutes.", a:"105", why:"Change the hour into minutes, then add on the extra minutes."}
   ]},
-  {id:"owl", name:"Lulu the Sleepy Owl", stars:3, hp:85, questions:[
+  {id:"owl", name:"Lulu the Sleepy Owl", stars:3, hp:320, questions:[
     {q:"There are 20 marbles. 3/5 of them are blue. How many marbles are blue?", a:"12", why:"Split the whole into equal parts first, then take as many parts as the top number tells you."},
     {q:"Mei has 35 cards. 2/7 of them are shiny. How many cards are NOT shiny?", a:"25", why:"Find the shiny ones first, then take them away from the whole set."},
     {q:"Ravi ate 1/8 of a pizza and Siti ate 3/8 of the same pizza. How many eighths of the pizza did they eat altogether? Give your answer as a number of eighths.", a:"4", why:"The parts are the same size, so add how many parts each person ate."},
@@ -1644,7 +1665,7 @@ var BOSSES=[
     {q:"Kai buys 3 toy cars at $12 each. He pays with a $50 note. How much change does he get, in dollars?", a:"14", why:"Find the total cost first, then take it away from the money he handed over."},
     {q:"A classroom has 8 rows of chairs with 7 chairs in each row. 9 chairs are empty. How many chairs have a child on them?", a:"47", why:"Find all the chairs first, then take away the empty ones."}
   ]},
-  {id:"fox", name:"Peach the Ribbon Fox", stars:4, hp:100, questions:[
+  {id:"fox", name:"Peach the Ribbon Fox", stars:4, hp:440, questions:[
     {q:"Siti had $5. She bought a drink for $1 and 35 cents. How much money does she have left, in cents?", a:"365", why:"Change the dollars to cents, work out the cost in cents, then take it away."},
     {q:"A farmer packs 6 eggs in each tray. He has 92 eggs. He fills as many full trays as he can. How many eggs are left over?", a:"2", why:"Share the eggs into equal full trays; what cannot fill another tray is what is left over."},
     {q:"Mei makes 4 glasses of juice. Each glass holds 250 ml. How many millilitres of juice does she make altogether? Give your answer in ml.", a:"1000", why:"Each glass holds the same, so add that amount once for every glass."},
@@ -1654,7 +1675,7 @@ var BOSSES=[
     {q:"There are 9 baskets. Each basket holds 6 oranges. The oranges are shared equally among 3 shops. How many oranges does each shop get?", a:"18", why:"Find all the oranges first, then split them equally among the shops."},
     {q:"A play starts at 7:15 p.m. and ends at 8:40 p.m. How many minutes long is the play? Give your answer in minutes.", a:"85", why:"Count on from the start to the next whole hour, then on to the end."}
   ]},
-  {id:"knight", name:"Biscuit the Cookie Guard", stars:5, hp:115, questions:[
+  {id:"knight", name:"Biscuit the Cookie Guard", stars:5, hp:580, questions:[
     {q:"A shop sold 1250 cups in January and 2380 cups in February. How many cups did it sell in the two months altogether?", a:"3630", why:"Put the two months together to find the whole."},
     {q:"Hui Min has 4 boxes. Each box has 25 crayons. She gives away 30 crayons. How many crayons does she have left?", a:"70", why:"Find all the crayons first, then take away the ones she gave."},
     {q:"A tank holds 8 litres of water. 2/4 of it is used. How many millilitres are left? Give your answer in ml.", a:"4000", why:"Change the litres to millilitres, then work out the part that is still there."},
@@ -1665,7 +1686,7 @@ var BOSSES=[
     {q:"Aisha reads 15 pages each day for 6 days. The book has 120 pages. How many pages has she still to read?", a:"30", why:"Find how many pages she has read in all, then take that from the whole book."},
     {q:"A film lasts 2 hours 20 minutes. A second film lasts 95 minutes. How many minutes do the two films last altogether? Give your answer in minutes.", a:"235", why:"Change the hours to minutes and add on the extra, then add on the second film."}
   ]},
-  {id:"dragon", name:"Sprinkle the Pastel Dragon", stars:6, hp:130, questions:[
+  {id:"dragon", name:"Sprinkle the Pastel Dragon", stars:6, hp:750, questions:[
     {q:"A hall has 3500 seats. 1780 adults and 920 children are seated. How many seats are still empty?", a:"800", why:"Add the people seated to find how many seats are taken, then take that from all the seats."},
     {q:"Farid buys 3 books at $8 each and 2 pens at $2 each. He pays with a $50 note. How much change does he get, in dollars?", a:"22", why:"Find the cost of the books and the pens, add them, then take the total from the money he paid."},
     {q:"A jug holds 2 litres. Mei fills 6 cups, each holding 150 ml, from the jug. How many millilitres are left in the jug? Give your answer in ml.", a:"1100", why:"Change the litres to millilitres, find how much fills the cups, then take it away."},
@@ -1679,12 +1700,37 @@ var BOSSES=[
   ]}
 ];
 
-/* the number of right answers so far decides the boss HP. It is split so the last correct answer brings HP to exactly 0,
-   and it only ever goes down (a miss does not change the count, so HP never rises). */
+/* kept only for older unit tests that call it directly: the even split that the old fight used, where N right answers
+   brought the boss HP down in equal steps (the last one to 0). The live fight now drains boss.hp by real hitDamage()
+   instead (see hitDamage below and the boss() flow in hero-ui.js), so this is no longer on the fight path. */
 function hpAfter(boss, correctCount){
   if(!boss || !boss.questions || !boss.questions.length) return 0;
   var n=boss.questions.length, k=Math.max(0, Math.min(n, correctCount|0));
   return boss.hp - Math.round(boss.hp*k/n);
+}
+
+/* ---- Option A real combat maths (pure; the boss() flow in hero-ui.js calls these) ---- */
+/* the hero's damage for one correct answer. base = round(ATK*1.9 + a flat weapon-rarity bonus). A crit (a deterministic
+   pattern from the hero's CRIT, plus every hit of a Legendary weapon) multiplies by 1.35. Deterministic so tests can
+   predict it (no Math.random). The boss argument is unused for now but kept in the signature. Always at least 1 damage. */
+function weaponRarity(hero){ var w=C.equipped(hero, "weapon"); return (w && C.RARITY[w.rarity]) ? w.rarity : "rare"; }
+function hitDamage(hero, boss, hitIndex){
+  var stats=C.stats(hero), wr=weaponRarity(hero);
+  var bonus=wr==="legendary" ? 32 : wr==="epic" ? 14 : 0;
+  var base=Math.round(stats.atk*1.9 + bonus);
+  var idx=hitIndex|0;
+  var crit = wr==="legendary" || (((idx*37+11)%100) < stats.crit); // a Legendary strike always crits (it already shows "CRIT!")
+  var dmg = crit ? Math.round(base*1.35) : base;
+  return {dmg:Math.max(1, dmg), crit:crit};
+}
+/* the hero's HP in the arena: a starter Lv1 hero sits at 100; level, armour and shield lift it to about 160-200. */
+function playerMaxHp(hero){ return 100 + Math.max(0, Math.round((C.stats(hero).hp - 60) * 0.8)); }
+/* the boss's counterattack damage on a miss: a base by boss stars, softened by the hero's DEF, never below 12. */
+function bossHitDamage(boss, hero){
+  var stars=boss && boss.stars ? boss.stars : 1;
+  var base = stars<=2 ? 20 : stars<=4 ? 25 : 30;
+  var def=C.stats(hero).def;
+  return Math.max(12, base - Math.floor(Math.max(0, def-6) * 0.4));
 }
 
 /* check a typed answer for question i of this boss. Returns {ok, pointer}: pointer is the question's "why" on a miss
@@ -1721,17 +1767,48 @@ function byId(id){ for(var i=0;i<BOSSES.length;i++) if(BOSSES[i].id===id) return
 var REWARD={slime:{ribbon:1, crystal:0}, golem:{ribbon:2, crystal:0}, owl:{ribbon:3, crystal:1},
   fox:{ribbon:4, crystal:2}, knight:{ribbon:5, crystal:3}, dragon:{ribbon:6, crystal:4}};
 function rewardOf(id){ var r=REWARD[id]; return {ribbon:r ? r.ribbon : 0, crystal:r ? r.crystal : 0}; }
+/* the boss-tier rarity of the direct gear drop. Harder bosses drop better gear; the dragon drops a guaranteed Legendary on
+   the first defeat, then a 50/50 Legendary/Epic on replays. Rolled through C.rnd() so C.seed() steers it in tests. */
+function dropRarity(id, firstDefeat){
+  var r=C.rnd();
+  switch(id){
+    case "slime":  return "rare";                                   // 1 star: 100% Rare
+    case "golem":  return r<0.75 ? "rare" : "epic";                 // 2 star: 75% Rare / 25% Epic
+    case "owl":    return "epic";                                   // 3 star: 100% Epic
+    case "fox":    return r<0.85 ? "epic" : "legendary";            // 4 star: 85% Epic / 15% Legendary
+    case "knight": return r<0.65 ? "epic" : "legendary";            // 5 star: 65% Epic / 35% Legendary
+    case "dragon": return firstDefeat ? "legendary" : (r<0.5 ? "legendary" : "epic"); // 6 star: first always Legendary, replays 50/50
+    default:       return "rare";
+  }
+}
+/* which slot the boss gear fills: favour the Weapon slot when it is empty or when this rarity would be a weapon upgrade,
+   otherwise fall back to C.rollSlot's upgrade weighting (which also honours C.force for tests). */
+function dropSlot(h, rarity){
+  var w=C.equipped(h, "weapon");
+  if(!w || C.RARITY[rarity].rank > C.RARITY[w.rarity].rank) return "weapon";
+  return C.rollSlot(h, rarity);
+}
+/* a direct boss gear drop of the hero's class: make it, keep it in the bag, count the rarity, trim a full bag. This is NOT
+   a chest, so h.wins is never touched. Returns the item. */
+function gearDrop(h, bd, firstDefeat){
+  var rarity=dropRarity(bd.id, firstDefeat), slot=dropSlot(h, rarity), it=C.make(h, slot, rarity, false);
+  h.bag.push(it); h.drops[rarity]++;
+  if(C.trimBag) C.trimBag(h, it);
+  return it;
+}
 /* grant the rewards at the moment the boss reaches 0 HP (the same place the defeated flag is saved): the materials every
-   win, and this boss's cosmetic if it is not yet owned. Returns what was earned this win for the victory screen. Leaving
-   mid-fight or losing never calls this, so grants nothing. */
+   win, this boss's cosmetic if it is not yet owned, AND a direct boss gear drop into the bag. Returns what was earned this
+   win for the victory screen (firstDefeat computed before the flag is set). Leaving mid-fight or losing never calls this,
+   so grants nothing. */
 function grantWin(store, player, id){
-  var bd=byId(id); if(!bd) return {mats:{ribbon:0, crystal:0}, cosmetic:null, firstDefeat:false};
+  var bd=byId(id); if(!bd) return {mats:{ribbon:0, crystal:0}, cosmetic:null, firstDefeat:false, drop:null};
   var h=C.heroOf(store, player), first=!isDefeated(store, player, id);
   markDefeated(store, player, id);
   var r=rewardOf(id); C.addMats(h, r.ribbon, r.crystal);
   var cid=C.BOSS_COSMETIC[id]||null, unlocked=null;
   if(cid && !C.hasCosmetic(h, cid)){ C.grantCosmetic(h, cid); unlocked=cid; }
-  return {mats:{ribbon:r.ribbon, crystal:r.crystal}, cosmetic:unlocked, firstDefeat:first};
+  var item=gearDrop(h, bd, first);
+  return {mats:{ribbon:r.ribbon, crystal:r.crystal}, cosmetic:unlocked, firstDefeat:first, drop:item};
 }
 /* reconcile cosmetics for bosses already defeated before this update (flag set, cosmetic missing). Chosen to run when the
    Hero screen opens. Grants only cosmetics for bosses actually defeated; returns the ids newly granted. */
@@ -1817,8 +1894,9 @@ function counterSvg(){ // the enemy's bold counter orb, sent right to left on a 
     '<polygon class="cxministar" points="14,50 17,58 25,58 19,63 21,71 14,66 7,71 9,63 3,58 11,58"/></g></svg>';
 }
 
-return {BOSSES:BOSSES, hpAfter:hpAfter, check:check, defeated:defeated, isDefeated:isDefeated, markDefeated:markDefeated, byId:byId, strikeOf:strikeOf, svg:svg,
-  REWARD:REWARD, rewardOf:rewardOf, grantWin:grantWin, syncCosmetics:syncCosmetics, arenaSvg:arenaSvg, counterSvg:counterSvg};
+return {BOSSES:BOSSES, hpAfter:hpAfter, hitDamage:hitDamage, playerMaxHp:playerMaxHp, bossHitDamage:bossHitDamage, check:check,
+  defeated:defeated, isDefeated:isDefeated, markDefeated:markDefeated, byId:byId, strikeOf:strikeOf, svg:svg,
+  REWARD:REWARD, rewardOf:rewardOf, dropRarity:dropRarity, grantWin:grantWin, syncCosmetics:syncCosmetics, arenaSvg:arenaSvg, counterSvg:counterSvg};
 });
 
 /* Crystal Quest Hero: the DOM layer (window.MathHeroUI). Silent: no spoken lines, no audio. Local only.
@@ -2190,12 +2268,14 @@ function battle(o){ // o = {store, player, base, onClose}
 /* ---------- Big boss challenge: a longer, optional, harder fight against one of 6 bosses ----------
    Opened from the Hero screen. The picker shows 6 bosses in a rising ladder (all open to pick). The fight is an arena with
    the PLAYER on the LEFT (player HP bar + hero figure) and the BOSS on the RIGHT (boss HP bar + boss figure), a harder
-   multi-step question, and the steady hint "Draw the bars first." A right answer plays the left-to-right strike
-   choreography and drains the boss HP (the last right answer brings it to 0); a wrong answer says "Not yet." plus a
-   pointer, chips the player HP by 20 (5 misses rest the hero), and lets her retry the same question. Nothing is ever lost
-   and the answer is never shown. When the boss HP reaches 0 the rewards and the defeated flag are saved once and a victory
-   screen with #heroBossRewards appears; if the player HP reaches 0 a calm #heroBossDefeat rest screen appears instead
-   (zero loss, no flag). She can leave any time. */
+   multi-step question, and the steady hint "Draw the bars first." Each boss has a substantial fixed HP (150 up to 750); a
+   right answer plays the left-to-right strike choreography and drains that HP by the hero's real damage (ATK, weapon
+   rarity, crits), so a tougher boss takes more good hits and the question bank loops until the boss falls. A wrong answer
+   says "Not yet." plus a pointer, chips the hero's real arena HP by the boss's counter damage (softened by DEF), and lets
+   her retry the same question. Nothing is ever lost and the answer is never shown. When the boss HP reaches 0 the rewards,
+   the gear drop and the defeated flag are saved once and a victory screen with #heroBossRewards appears (the dropped gear
+   shows there with a 1-tap Equip); if the hero HP reaches 0 a calm #heroBossDefeat rest screen appears instead (zero loss,
+   no flag). She can leave any time. */
 function stars(n){ var s=""; for(var i=0;i<6;i++) s+= i<n ? "★" : "☆"; return s; }
 /* the boss arena: a crisp RPG HUD bar (name + "100 / 100" readout, a main fill and a lighter gold trailing ghost that lags) */
 function hpBar(o){ // o = {id, textId, name, value, max, side, aria}
@@ -2221,7 +2301,7 @@ function arenaStage(h, base, opts){
   var stage=el("div", null, (opts.stageCls||"bossstage")+(opts.win ? " bosswin" : ""));
   var back=el("div", null, "bossbackdrop"); back.setAttribute("aria-hidden", "true"); stage.appendChild(back);
   var pcol=el("div", null, "bosscol bosscol-player");
-  var php=hpBar({id:opts.playerHpId, textId:opts.playerHpTextId, name:(C.CLASSES[h.cls] ? C.CLASSES[h.cls].name : "You"), value:opts.playerHp, max:100, side:"player", aria:"Your hero health"});
+  var php=hpBar({id:opts.playerHpId, textId:opts.playerHpTextId, name:(C.CLASSES[h.cls] ? C.CLASSES[h.cls].name : "You"), value:opts.playerHp, max:(opts.playerMax||100), side:"player", aria:"Your hero health"});
   pcol.appendChild(php.wrap);
   var hf=el("div", null, "herofig bosshero"); hf.appendChild(portraitFig(h, base, opts.heroId)); pcol.appendChild(hf);
   var mid=el("div", null, "bossarena-mid"); mid.setAttribute("aria-hidden", "true");
@@ -2289,7 +2369,10 @@ function bossPicker(o){ // o = {store, save, player, base, onClose}
 function boss(o){ // o = {store, save, player, base, boss, onClose}
   var B=window.MathHeroBoss; if(!B || !o.boss) return false;
   var base=o.base, bd=o.boss, d=dialog("heroBoss", "Boss challenge: "+bd.name, o.onClose), card=d.card;
-  var qs=bd.questions, i=0, right=0, won=false, playerHp=100, rewardInfo=null;
+  // qIndex = the question on screen; asked = how many strikes have landed (also the crit pattern index); the fight loops
+  // the question bank until bossHp (real damage) reaches 0. playerHp/pmax are the hero's real arena HP.
+  var qs=bd.questions, qIndex=0, asked=0, won=false, rewardInfo=null;
+  var pmax=(B.playerMaxHp ? B.playerMaxHp(C.heroOf(o.store, o.player)) : 100), playerHp=pmax, bossHp=bd.hp;
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   card.classList.add("herobattle", "heroboss");
   var timers=[]; // the pending impact / defeat timeouts, cleared on each redraw so a stale one cannot fire after Next or a retry
@@ -2298,19 +2381,37 @@ function boss(o){ // o = {store, save, player, base, boss, onClose}
   function H(){ return C.heroOf(o.store, o.player); }
   function rewardChip(kind, n){ var c=el("span", null, "rewardchip rewardchip-"+kind); c.appendChild(matIcon(kind));
     c.appendChild(el("b", "+"+n, "rewardnum")); c.appendChild(el("span", (C.MAT[kind] ? C.MAT[kind].name : kind), "rewardname")); return c; }
-  function rewardsBox(rew){ // the exact rewards earned this win: the materials, and a newly unlocked cosmetic on a first defeat
-    rew=rew||{mats:{ribbon:0, crystal:0}, cosmetic:null, firstDefeat:false};
+  function refreshBossPortrait(){ var h=H(), pimg=card.querySelector("#heroBossHero"); // after a look-tier change on Equip
+    if(pimg){ pimg.src=C.heroSrc(h, base); pimg.setAttribute("data-tier", C.tier(h)); } }
+  function dropTile(it){ // the direct boss gear drop: icon, name, rarity, slot + stats, compare arrows, and a 1-tap Equip when it helps
+    var h=H(), g=el("div", null, "bossdrop bossdrop-"+it.rarity); g.id="heroBossDrop"; g.setAttribute("data-item", it.id);
+    g.appendChild(el("p", "Boss gear", "bossdroplabel")); g.appendChild(itemTile(it, base, "heroitem-big"));
+    var t=el("div", null, "heroitemtext"); t.appendChild(rarityPill(it.rarity)); t.appendChild(el("p", C.itemName(it), "heroitemname"));
+    t.appendChild(el("p", C.slotName(h.cls, it.slot)+" · "+C.statLine(it), "heroitemstats")); t.appendChild(diffs(h, it)); g.appendChild(t);
+    var acts=el("div", null, "heroacts"), cmp=C.compare(h, it);
+    if(cmp.same){ acts.appendChild(el("span", "Equipped", "herodone")); }
+    else if(cmp.can && cmp.upgrade){ var e=btn("Equip", "heroBossEquip", "herobtn herogo"); e.setAttribute("data-equip", it.id);
+      e.onclick=function(){ var r=C.equip(H(), it.id); if(o.save) o.save(o.store); // equip, save, refresh the arena portrait only if the look tier changed
+        if(r && r.tierBefore!==r.tierAfter) refreshBossPortrait();
+        acts.innerHTML=""; acts.appendChild(el("span", "Equipped", "herodone")); };
+      acts.appendChild(e); }
+    else { acts.appendChild(el("span", "Kept in your bag", "herodone")); }
+    g.appendChild(acts); return g;
+  }
+  function rewardsBox(rew){ // the exact rewards earned this win: the materials, a newly unlocked cosmetic on a first defeat, and the gear drop
+    rew=rew||{mats:{ribbon:0, crystal:0}, cosmetic:null, firstDefeat:false, drop:null};
     var box=el("div", null, "bossrewards"); box.id="heroBossRewards"; box.appendChild(el("p", "You earned", "bossrewardshead"));
     var row=el("div", null, "bossrewardrow"), m=rew.mats||{ribbon:0, crystal:0};
     row.appendChild(rewardChip("ribbon", m.ribbon||0));
     if((m.crystal||0)>0) row.appendChild(rewardChip("crystal", m.crystal||0));
     box.appendChild(row);
     if(rew.cosmetic && C.COSMETICS[rew.cosmetic]) box.appendChild(el("p", "New outfit: "+C.COSMETICS[rew.cosmetic].name+"!", "bossnewoutfit"));
+    if(rew.drop) box.appendChild(dropTile(rew.drop));
     return box;
   }
   function arenaOpts(extra){ // the Boss Challenge ids / labels for the shared arena stage
-    return Object.assign({stageCls:"bossstage", playerHp:playerHp, playerHpId:"heroPlayerHp", playerHpTextId:"heroPlayerHpText", heroId:"heroBossHero",
-      oppImg:base+"boss-"+bd.id+".webp", oppName:bd.name, oppHp:B.hpAfter(bd, right), oppMax:bd.hp, oppHpId:"heroBossHp", oppHpTextId:"heroBossHpText",
+    return Object.assign({stageCls:"bossstage", playerHp:playerHp, playerMax:pmax, playerHpId:"heroPlayerHp", playerHpTextId:"heroPlayerHpText", heroId:"heroBossHero",
+      oppImg:base+"boss-"+bd.id+".webp", oppName:bd.name, oppHp:bossHp, oppMax:bd.hp, oppHpId:"heroBossHp", oppHpTextId:"heroBossHpText",
       oppFigId:"heroBossFig", strikeCls:"bossstrikebox", strikeId:"heroBossStrike", fxId:"heroBossArenaFx"}, extra||{});
   }
   function victory(){
@@ -2332,7 +2433,7 @@ function boss(o){ // o = {store, save, player, base, boss, onClose}
     box.appendChild(el("p", "Rest and try again. Your hero needs a little rest. Nothing is lost.", "bossdefeatmsg"));
     card.appendChild(box);
     var foot=el("div", null, "herofoot");
-    var again=btn("Try again", "heroBossRetry", "herobtn herogo"); again.onclick=function(){ i=0; right=0; won=false; playerHp=100; rewardInfo=null; render(); };
+    var again=btn("Try again", "heroBossRetry", "herobtn herogo"); again.onclick=function(){ qIndex=0; asked=0; bossHp=bd.hp; won=false; playerHp=pmax; rewardInfo=null; render(); };
     var back=btn("Back to bosses", "heroBossDefeatBack", "herobtn heroquiet"); back.onclick=function(){ d.close(); };
     foot.appendChild(again); foot.appendChild(back); card.appendChild(foot); d.refocus();
   }
@@ -2340,50 +2441,55 @@ function boss(o){ // o = {store, save, player, base, boss, onClose}
     clearTimers(); card.innerHTML=""; var h=H();
     var head=el("div", null, "herohead"); head.appendChild(el("h2", bd.name, "herotitle"));
     var lv=btn("Leave", "heroBossLeave", "herobtn heroquiet"); lv.onclick=function(){ d.close(); }; head.appendChild(lv); card.appendChild(head);
-    card.appendChild(el("p", "Question "+(i+1)+" of "+qs.length+". Answer to strike. You never lose anything here, and you can leave any time.", "herohelp")).id="heroBossProg";
+    var prog = asked>=qs.length
+      ? el("p", "Question "+(asked+1)+" · Boss HP "+bossHp, "herohelp") // past the first pass: a running counter + the live boss HP
+      : el("p", "Question "+(qIndex+1)+" of "+qs.length+". Answer to strike. You never lose anything here, and you can leave any time.", "herohelp");
+    card.appendChild(prog).id="heroBossProg";
     var A=arenaStage(h, base, arenaOpts()); card.appendChild(A.el);
     var bf=A.bossFig, hf=A.heroFig, strikeBox=A.strikeBox, fx=A.fx, bossRef=A.bossHp, playerRef=A.playerHp, bossCol=A.bossCol, playerCol=A.playerCol, stageEl=A.el;
     card.appendChild(el("p", "Draw the bars first.", "bosshint")).id="heroBossHint";
-    card.appendChild(el("p", qs[i].q, "qbq")).id="heroBossQ";
+    card.appendChild(el("p", qs[qIndex].q, "qbq")).id="heroBossQ";
     var ans=el("div", null, "qbans"), fb=el("p", "", "qbfb"); fb.id="heroBossFb"; fb.setAttribute("aria-live", "polite");
-    var next=btn(right+1>=qs.length ? "See your win" : "Next", "heroBossNext", "herobtn herogo"); next.style.display="none";
-    next.onclick=function(){ if(won){ victory(); } else { i++; render(); } };
+    var next=btn("Next", "heroBossNext", "herobtn herogo"); next.style.display="none";
+    next.onclick=function(){ if(won){ victory(); } else { qIndex=(qIndex+1)%qs.length; render(); } };
     function strike(){
-      var s=B.strikeOf(H()), prev=B.hpAfter(bd, right); right++;
-      var now=B.hpAfter(bd, right), dmg=Math.max(0, prev-now), leg=s.rarity==="legendary";
-      bossRef.bar.setAttribute("aria-valuenow", String(now)); // aria set at once (kept as before); the fill drains at impact
+      var s=B.strikeOf(H()), hit=B.hitDamage(H(), bd, asked+1), dmg=hit.dmg, crit=hit.crit, leg=s.rarity==="legendary";
+      bossHp=Math.max(0, bossHp-dmg); asked++; // the hero's real damage drains the boss; asked is also the crit-pattern index (1-based)
+      bossRef.bar.setAttribute("aria-valuenow", String(bossHp)); // aria set at once (kept as before); the fill drains at impact
       hf.setAttribute("data-rarity", s.rarity); hf.classList.remove("herolunge"); void hf.offsetWidth; hf.classList.add("herolunge"); // 1. wind-up + forward dash-lunge
       arenaShoot(fx, B, s.rarity, s.cls, reduce); // 2. a projectile travels left to right across the arena
       var fire=function(){ // 3. impact on the boss: strike, knockback, HP drain with the trailing ghost, floating damage number
         strikeBox.className="bossstrikebox "+s.klass; strikeBox.innerHTML=B.svg(s.cls);
         bf.classList.remove("bossmiss"); bf.classList.remove("bosshit"); void bf.offsetWidth; bf.classList.add("bosshit"); // drop a leftover bossmiss from an earlier miss so the knockback plays cleanly
-        setHp(bossRef, now, bd.hp);
-        floatDmg(bossCol, (leg ? "CRIT! -"+dmg : "-"+dmg), leg, reduce);
+        setHp(bossRef, bossHp, bd.hp);
+        floatDmg(bossCol, (crit ? "CRIT! -"+dmg : "-"+dmg), crit, reduce); // the real damage; "CRIT!" on a crit hit
         if(leg){ card.classList.add("bossshake"); stageEl.classList.add("hitstop"); // hit-stop pulse + dialog shake + a soft gold flash confined to the boss figure
           var flash=el("div", null, "bossflash"); bf.insertBefore(flash, strikeBox);
           later(function(){ stageEl.classList.remove("hitstop"); }, 110);
           later(function(){ card.classList.remove("bossshake"); if(flash.parentNode) flash.parentNode.removeChild(flash); }, 1500); }
       };
       if(reduce) fire(); else later(fire, leg ? 560 : (s.rarity==="epic" ? 470 : 400)); // impact lands as the bolt reaches the boss (<=650ms after Check)
-      if(right>=qs.length){ won=true; rewardInfo=B.grantWin(o.store, o.player, bd.id); if(o.save) o.save(o.store); } // rewards + defeated flag, once, at 0 HP
+      if(bossHp<=0 && !won){ won=true; rewardInfo=B.grantWin(o.store, o.player, bd.id); if(o.save) o.save(o.store); } // rewards + gear + defeated flag, once, at 0 HP
     }
     function correct(){
       clearTimers(); strike(); fb.textContent="Yes! A clean hit."; fb.className="qbfb qbfb-ok"; // drop any impact still pending from a quick earlier try
       Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; });
+      next.textContent = won ? "See your win" : "Next"; // the boss may fall before the last question in the bank
       next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} // Next is ready at once: the animation never blocks it
     }
     function miss(ptr){
       clearTimers(); fb.textContent="Not yet. "+ptr; fb.className="qbfb qbfb-no"; // drop any impact still pending from a quick earlier try
-      playerHp=Math.max(0, playerHp-20); playerRef.bar.setAttribute("aria-valuenow", String(playerHp)); // aria right away; the visual drain + -20 wait for the impact
+      var bite=(B.bossHitDamage ? B.bossHitDamage(bd, H()) : 20); // the boss's real counter damage, softened by the hero's DEF
+      playerHp=Math.max(0, playerHp-bite); playerRef.bar.setAttribute("aria-valuenow", String(playerHp)); // aria right away; the visual drain + the floating number wait for the impact
       var hpNow=playerHp, dead=playerHp<=0;
-      counterAttack({fx:fx, enemyFig:bf, heroFig:hf, playerCol:playerCol, dmgText:"-20", reduce:reduce, later:later, // the boss lunges, the counter orb crosses, then the timed guard + HP drain
-        onImpact:function(){ setHp(playerRef, hpNow, 100); }}); // the input stays usable for a retry throughout
+      counterAttack({fx:fx, enemyFig:bf, heroFig:hf, playerCol:playerCol, dmgText:"-"+bite, reduce:reduce, later:later, // the boss lunges, the counter orb crosses, then the timed guard + HP drain
+        onImpact:function(){ setHp(playerRef, hpNow, pmax); }}); // the input stays usable for a retry throughout
       if(dead){ Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; }); // only a 0-HP miss disables input, for the calm rest
         if(reduce) defeat(); else later(defeat, 560); }
     }
     var inp=el("input", null, "qbinput"); inp.type="text"; inp.setAttribute("inputmode", "numeric"); inp.setAttribute("aria-label", "Your answer"); inp.id="heroBossInput";
     var chk=btn("Check", "heroBossCheck", "herobtn herogo");
-    chk.onclick=function(){ var r=B.check(bd, i, inp.value); if(r.ok) correct(); else { miss(r.pointer); try{ inp.focus(); inp.select(); }catch(e){} } };
+    chk.onclick=function(){ var r=B.check(bd, qIndex, inp.value); if(r.ok) correct(); else { miss(r.pointer); try{ inp.focus(); inp.select(); }catch(e){} } };
     inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); chk.click(); } });
     ans.appendChild(inp); ans.appendChild(chk); card.appendChild(ans); card.appendChild(fb);
     var foot=el("div", null, "herofoot"); foot.appendChild(next); card.appendChild(foot); d.refocus();
