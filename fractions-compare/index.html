@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Comparing Fractions – Bar Model Game</title>
 <style>
@@ -279,6 +279,14 @@
   /* Smarter "Not yet" (brief 13): under reduced motion the step replay frames are static, including the grow-in of a newly drawn piece */
   @media (prefers-reduced-motion:reduce){ .seg.fresh, .bars.replaymode .seg.fresh, .bars.replaymode .seg{animation:none;transition:none} }
 </style>
+<!--ICON-START-->
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="P3 Math">
+<meta name="theme-color" content="#7c3aed">
+<!--ICON-END-->
 </head>
 <body>
 <div class="startscreen" id="startScreen">
@@ -576,7 +584,7 @@ return {gameId:GAME_ID, key:KEY,
 <style>
 /* Crystal Quest Hero (home corner, Hero screen, Victory card, Bring Hero). iPad portrait 820x1180 first; big touch targets. */
 .herocorner,.herocard{--hr-rare:#3b82f6;--hr-epic:#a855f7;--hr-leg:#f59e0b;--hr-ink:#1f2340;--hr-soft:#5b5f7a;--hr-navy:#1b2147}
-.herocorner{box-sizing:border-box;max-width:640px;margin:18px auto;padding:18px 20px;border-radius:22px;background:linear-gradient(160deg,#f3f1ff,#e8f0ff);box-shadow:0 3px 12px #0002;text-align:left;color:var(--hr-ink)}
+.herocorner{box-sizing:border-box;max-width:640px;margin:18px auto;padding:18px 20px;border-radius:22px;background:var(--hr-bg,linear-gradient(160deg,#f3f1ff,#e8f0ff));box-shadow:0 3px 12px #0002;text-align:left;color:var(--hr-ink)}
 .herocornertitle{margin:0 0 6px;font-size:24px}
 .herocornerbody{display:flex;gap:16px;align-items:center}
 .herocornerfig{flex:0 0 auto;width:132px;height:170px;padding:4px;border:0;border-radius:18px;background:radial-gradient(circle at 50% 38%,#ffffff,#eef3ff 66%,#e2ecff);cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
@@ -585,7 +593,7 @@ return {gameId:GAME_ID, key:KEY,
 .herocornerslot .heroitem{width:48px;height:48px}
 .herocorner .heroinfo{flex:1 1 auto;min-width:0}
 .heroov{position:fixed;inset:0;z-index:9000;background:rgba(15,18,40,.62);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;box-sizing:border-box;-webkit-overflow-scrolling:touch}
-.herocard{box-sizing:border-box;width:100%;max-width:760px;margin:auto 0;padding:20px 22px 22px;border-radius:24px;background:#fbfaff;color:var(--hr-ink);text-align:left;box-shadow:0 10px 40px #0005;font-size:18px;line-height:1.35}
+.herocard{box-sizing:border-box;width:100%;max-width:760px;margin:auto 0;padding:20px 22px 22px;border-radius:24px;background:var(--hr-card,#fbfaff);color:var(--hr-ink);text-align:left;box-shadow:0 10px 40px #0005;font-size:18px;line-height:1.35}
 .herohead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 .herotitle{margin:0;font-size:28px}
 .herovictory .herotitle{font-size:34px;color:#7a4c00;letter-spacing:.5px}
@@ -611,9 +619,9 @@ return {gameId:GAME_ID, key:KEY,
 .herobtn{min-height:48px;min-width:48px;padding:10px 18px;border-radius:14px;border:2px solid #c9cbe6;background:#fff;color:var(--hr-ink);font-size:18px;font-weight:600;cursor:pointer;touch-action:manipulation}
 .herobtn:focus-visible,.heroclasscard:focus-visible,.herobagbtn:focus-visible,.herocornerfig:focus-visible,.heroswitch:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
 .herobtn[disabled]{opacity:.45;cursor:default}
-.herogo{background:#5a4bd6;border-color:#5a4bd6;color:#fff}
+.herogo{background:var(--hr-accent,#5a4bd6);border-color:var(--hr-accent,#5a4bd6);color:#fff}
 .heroquiet{background:#fff}
-.herobring{background:#0f766e;border-color:#0f766e;color:#fff}
+.herobring{background:var(--hr-accent2,#0f766e);border-color:var(--hr-accent2,#0f766e);color:#fff}
 .herotoggle[aria-pressed="true"]{background:#e6e2ff;border-color:#5a4bd6;color:#2c2380}
 .heroacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .heroask{margin:10px 0;padding:12px 14px;border-radius:16px;background:#fff6dd;border:2px solid #f3cf6a}
@@ -640,6 +648,10 @@ return {gameId:GAME_ID, key:KEY,
 .herochest-epic{border-color:#d6b8fb}
 .herochest-legendary{border-color:#f5cf7a;background:#fff8e6}
 .herochestlabel{flex:0 0 100%;margin:0;font-weight:800;font-size:16px;color:var(--hr-soft);text-transform:uppercase;letter-spacing:1px}
+/* label + the small opened chest share one compact row (label left, chest pushed to the right) so the reward card stays short */
+.herochesthead{flex:0 0 100%;display:flex;align-items:center;gap:12px;margin:0 0 2px}
+.herochesthead .herochestlabel,.herochesthead .bossdroplabel{flex:0 1 auto;margin:0}
+.herochesthead .herochestfx{flex:0 0 auto;margin:0 0 0 auto}
 .heroitemtext{flex:1 1 240px;min-width:0}
 .heroitemname{margin:4px 0;font-size:20px;font-weight:700}
 .heroitemstats{margin:0 0 6px;color:var(--hr-soft);font-size:16px}
@@ -964,6 +976,49 @@ return {gameId:GAME_ID, key:KEY,
 .bossdrop-legendary{border-color:#f5cf7a;background:#fff8e6}
 .bossdroplabel{flex:0 0 100%;margin:0;font-weight:800;font-size:16px;color:var(--hr-soft);text-transform:uppercase;letter-spacing:1px}
 .bossdrop .heroacts{flex:0 0 100%}
+/* ===== reward chest reveal: a decorative SVG chest shakes, the lid pops open with a gold starburst + sparkles, then the item
+   pops in with a rarity aura (blue Rare, purple Epic, gold Legendary) and a light shine. Shared by the Victory chest and the
+   boss gear drop. The RESTING pose is an opened chest with the item shown, so Equip / Keep redraws and reduced-motion show the
+   revealed state with no motion; only the first draw (the reveal class) plays the entrance. Buttons are clickable from frame 1. */
+.herochestfx{display:flex;justify-content:center;margin:0}
+.hcsvg{width:82px;height:auto;overflow:visible} /* about 71px tall so the reward card stays within the viewport */
+.hcglow{fill:#ffdf9e;opacity:.6;filter:blur(5px)}
+.hcbody{fill:#f0b43c;stroke:#c6881f;stroke-width:2}
+.hcback{fill:#3a2109}
+.hcinner{fill:#ffe39a;opacity:.92} /* the warm golden glow rising from inside the open chest */
+.hcband,.hclidband{fill:#d9942a}
+.hcbase{fill:#c6881f}
+.hclock{fill:#fff3cf;stroke:#c6881f;stroke-width:2}
+.hclidtop{fill:#ffcf5e;stroke:#c6881f;stroke-width:2}
+.hcrays{stroke:#ffd98a;stroke-width:3;stroke-linecap:round;opacity:.5}
+.hcspk{fill:#fff3cf}
+.hcsparks{opacity:.85}
+.hclid{transform-box:view-box;transform-origin:60px 54px;transform:translateY(-24px) rotate(-9deg)} /* resting: lid hinged back off the rim, so the dark inside and glow show (open) */
+.hcinner{transform-box:view-box;transform-origin:60px 48px}
+.hcrays,.hcsparks{transform-box:view-box;transform-origin:60px 56px}
+.herochestreveal .hcsvg,.bossdropreveal .hcsvg{animation:hcshake .5s ease-out}
+.herochestreveal .hclid,.bossdropreveal .hclid{animation:hclidopen .55s cubic-bezier(.3,1.3,.5,1) .45s backwards}
+.herochestreveal .hcback,.bossdropreveal .hcback{animation:hcappear .3s ease-out .7s backwards}
+.herochestreveal .hcinner,.bossdropreveal .hcinner{animation:hcglowpop .55s ease-out .72s backwards}
+.herochestreveal .hcrays,.bossdropreveal .hcrays{animation:hcburst .55s ease-out .6s backwards}
+.herochestreveal .hcsparks,.bossdropreveal .hcsparks{animation:hcsparkle .6s ease-out .75s backwards}
+.herochestreveal .heroitem-big,.bossdropreveal .heroitem-big{position:relative}
+.herochestreveal.herochest-rare .heroitem-big,.bossdropreveal.bossdrop-rare .heroitem-big{animation:hcitempop .55s cubic-bezier(.2,1.5,.4,1) .75s backwards,hcglowR 1.1s ease-out .9s backwards}
+.herochestreveal.herochest-epic .heroitem-big,.bossdropreveal.bossdrop-epic .heroitem-big{animation:hcitempop .55s cubic-bezier(.2,1.5,.4,1) .75s backwards,hcglowE 1.1s ease-out .9s backwards}
+.herochestreveal.herochest-legendary .heroitem-big,.bossdropreveal.bossdrop-legendary .heroitem-big{animation:hcitempop .55s cubic-bezier(.2,1.5,.4,1) .75s backwards,hcglowL 1.1s ease-out .9s backwards}
+.herochestreveal .heroitem-big::after,.bossdropreveal .heroitem-big::after{content:"";position:absolute;top:-40%;left:-30%;width:42%;height:180%;pointer-events:none;opacity:0;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.85) 50%,rgba(255,255,255,0));animation:hcshine .9s ease-in-out 1.05s backwards}
+@keyframes hcshake{0%,100%{transform:none}20%{transform:translateX(-3px) rotate(-3deg)}40%{transform:translateX(3px) rotate(3deg)}60%{transform:translateX(-2px) rotate(-2deg)}80%{transform:translateX(2px) rotate(2deg)}}
+@keyframes hclidopen{0%{transform:translateY(0) rotate(0)}60%{transform:translateY(-30px) rotate(-13deg)}100%{transform:translateY(-24px) rotate(-9deg)}}
+@keyframes hcappear{0%{opacity:0}100%{opacity:1}}
+@keyframes hcglowpop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.15)}100%{opacity:.92;transform:scale(1)}}
+@keyframes hcburst{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.1)}100%{opacity:.5;transform:scale(1)}}
+@keyframes hcsparkle{0%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1.15)}100%{opacity:.85;transform:scale(1)}}
+@keyframes hcitempop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+@keyframes hcglowR{0%{box-shadow:0 0 0 0 rgba(59,130,246,0)}45%{box-shadow:0 0 24px 6px rgba(59,130,246,.8)}100%{box-shadow:0 0 12px 2px rgba(59,130,246,.4)}}
+@keyframes hcglowE{0%{box-shadow:0 0 0 0 rgba(168,85,247,0)}45%{box-shadow:0 0 24px 6px rgba(168,85,247,.8)}100%{box-shadow:0 0 12px 2px rgba(168,85,247,.4)}}
+@keyframes hcglowL{0%{box-shadow:0 0 0 0 rgba(245,158,11,0)}45%{box-shadow:0 0 26px 7px rgba(245,158,11,.85)}100%{box-shadow:0 0 14px 3px rgba(245,158,11,.5)}}
+@keyframes hcshine{0%{opacity:0;transform:rotate(18deg) translateX(-200%)}30%{opacity:1}100%{opacity:0;transform:rotate(18deg) translateX(380%)}}
+@media (prefers-reduced-motion:reduce){.herochestreveal .hcsvg,.bossdropreveal .hcsvg,.herochestreveal .hclid,.bossdropreveal .hclid,.herochestreveal .hcback,.bossdropreveal .hcback,.herochestreveal .hcinner,.bossdropreveal .hcinner,.herochestreveal .hcrays,.bossdropreveal .hcrays,.herochestreveal .hcsparks,.bossdropreveal .hcsparks,.herochestreveal.herochest .heroitem-big,.bossdropreveal.bossdrop .heroitem-big,.herochestreveal.herochest .heroitem-big::after,.bossdropreveal.bossdrop .heroitem-big::after{animation:none}}
 .maticon{display:inline-flex;width:26px;height:26px}
 .maticon .matsvg{width:100%;height:100%}
 .matsvg .matribbon{fill:#ff9ec8}
@@ -1056,9 +1111,59 @@ return {gameId:GAME_ID, key:KEY,
 .heroturnbanner[data-seat="partner"]{color:#a8338a}
 @media (max-width:600px){.herofig{width:150px;height:190px}.heroslots{grid-template-columns:repeat(2,minmax(0,1fr))}.herocode{font-size:22px}.bosspicker{grid-template-columns:repeat(2,minmax(0,1fr))}.bossfig{width:126px;height:126px}.bosshero{width:112px;height:140px}.bosspair .bosshero.coopfig{width:86px;height:108px}.bosspair{gap:6px}.hpbar{max-width:150px}.hpbar-boss{max-width:190px}.hpname{font-size:12px}.herocosmetics{grid-template-columns:repeat(2,minmax(0,1fr))}.herocombinegrid{grid-template-columns:1fr}.heropartnercard .herofig{width:132px;height:166px}.heromodebtn{flex:1 1 100%}}
 @media (max-width:400px){.bossstage{padding:12px 8px 10px;gap:4px}.bossfig{width:100px;height:100px}.bosshero{width:90px;height:112px}.bosspair .bosshero.coopfig{width:64px;height:80px}.bosspair{gap:4px}.cooplabel{font-size:11px}.bossfigwrap:nth-child(2){transform:translateY(7px)}.hpbar{max-width:120px}.hpbar-boss{max-width:150px}.hpname{font-size:11px}}
-@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob,.bosshpbar i,.hpfill,.hpghost{transition:none}.herolevelup{animation:none}.qbstrike .qbsvg,.qbstrike-legendary .qbslash,.qbstrike-legendary .qbstar,.qbstrike-legendary .qbarrow,.qbstrike-legendary .qbflourish,.qbstage .heroportrait,.qblunge,.qblunge .heroportrait{animation:none}.bosshit,.bossmiss,.bossshake,.bossstrike .bosssvg,.bossstrike-legendary .bosscharge,.bossstrike-legendary .bossslash,.bossstrike-legendary .bossgather circle,.bossstrike-legendary .bossstar,.bossstrike-legendary .bossbow,.bossstrike-legendary .ba,.bossstrike-legendary .bosssparks circle,.bossstage .heroportrait,.bossstage .bossart,.herolunge,.heroguard,.heroportraitwrap,.arenafx,.arenafx .arenasvg,.arenafx .afxbolt,.arenafx-counter .cxorb,.arenafx-counter .cxlines path,.heroguardfx::before,.heroguardfx::after,.arenafx-sig-warrior .sigribbon-a,.arenafx-sig-warrior .sigribbon-b,.arenafx-sig-warrior .signova,.arenafx-sig-mage .sigcircle,.arenafx-sig-mage .sigbeam,.arenafx-sig-mage .sigorbit,.arenafx-sig-mage .sigsuper,.arenafx-sig-ranger .sigw1,.arenafx-sig-ranger .sigw2,.arenafx-sig-ranger .sigw3,.arenafx-sig-ranger .sigr1,.arenafx-sig-ranger .sigr2,.arenafx-sig-ranger .sigr3,.arenafx-sig-ranger .sigs1,.arenafx-sig-ranger .sigbow,.bossdmg,.cfpiece,.bosspoof,.bossfig.bosspoof::before,.herohop,.cosaura,.bossrest .heroportrait,.bossstrikebox.bossstrike-epic::after,.bossstrikebox.bossstrike-legendary::after,.bossgonehp,.bosscloud,.coopactive{animation:none}.bossflash{animation:none;opacity:0}.bossgonehp{opacity:.25}}
+/* ===== Kid mode (window.HERO_CONFIG kidMode=true): larger, calmer tap targets and bigger question text. The hero corner, the dialog cards and the battle arena carry data-kid-mode="1". No clocks of any kind. ===== */
+[data-kid-mode="1"] .herobtn{min-height:64px;padding:14px 22px;font-size:21px;border-radius:18px}
+[data-kid-mode="1"] .qbq{font-size:28px;line-height:1.3}
+[data-kid-mode="1"] .heroname,[data-kid-mode="1"] .herocornertitle{font-size:26px}
+[data-kid-mode="1"] .herohelp,[data-kid-mode="1"] .bosshint,[data-kid-mode="1"] .qbfb{font-size:19px}
+[data-kid-mode="1"] .qbans{gap:16px}
+[data-kid-mode="1"] .heroacts,[data-kid-mode="1"] .herofoot{gap:14px}
+[data-kid-mode="1"] .qbinput{min-height:64px;width:170px;font-size:30px}
+[data-kid-mode="1"] .herocornerbody{gap:20px}
+/* big tap-to-answer Quick battle choices in kid mode (a game whose quickBattle questions carry choices) */
+[data-kid-mode="1"] .qbchoice{min-width:112px;min-height:76px;padding:14px 26px;font-size:34px;font-weight:800;border-radius:20px}
+.qbchoice.qbwrong{animation:qbwobble .4s ease-out}
+@keyframes qbwobble{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* the tap-to-answer boss choices (kid mode): one big, calm button per choice, laid out by the shared .qbans row */
+.herochoice{min-height:64px;padding:16px 22px;font-size:22px;font-weight:800;flex:1 1 42%;min-width:150px}
+[data-kid-mode="1"] .herochoice{min-height:76px;font-size:26px}
+@media (prefers-reduced-motion:reduce){.heroxpbar i,.heroknob,.bosshpbar i,.hpfill,.hpghost{transition:none}.herolevelup{animation:none}.qbchoice.qbwrong,.qbstrike .qbsvg,.qbstrike-legendary .qbslash,.qbstrike-legendary .qbstar,.qbstrike-legendary .qbarrow,.qbstrike-legendary .qbflourish,.qbstage .heroportrait,.qblunge,.qblunge .heroportrait{animation:none}.bosshit,.bossmiss,.bossshake,.bossstrike .bosssvg,.bossstrike-legendary .bosscharge,.bossstrike-legendary .bossslash,.bossstrike-legendary .bossgather circle,.bossstrike-legendary .bossstar,.bossstrike-legendary .bossbow,.bossstrike-legendary .ba,.bossstrike-legendary .bosssparks circle,.bossstage .heroportrait,.bossstage .bossart,.herolunge,.heroguard,.heroportraitwrap,.arenafx,.arenafx .arenasvg,.arenafx .afxbolt,.arenafx-counter .cxorb,.arenafx-counter .cxlines path,.heroguardfx::before,.heroguardfx::after,.arenafx-sig-warrior .sigribbon-a,.arenafx-sig-warrior .sigribbon-b,.arenafx-sig-warrior .signova,.arenafx-sig-mage .sigcircle,.arenafx-sig-mage .sigbeam,.arenafx-sig-mage .sigorbit,.arenafx-sig-mage .sigsuper,.arenafx-sig-ranger .sigw1,.arenafx-sig-ranger .sigw2,.arenafx-sig-ranger .sigw3,.arenafx-sig-ranger .sigr1,.arenafx-sig-ranger .sigr2,.arenafx-sig-ranger .sigr3,.arenafx-sig-ranger .sigs1,.arenafx-sig-ranger .sigbow,.bossdmg,.cfpiece,.bosspoof,.bossfig.bosspoof::before,.herohop,.cosaura,.bossrest .heroportrait,.bossstrikebox.bossstrike-epic::after,.bossstrikebox.bossstrike-legendary::after,.bossgonehp,.bosscloud,.coopactive{animation:none}.bossflash{animation:none;opacity:0}.bossgonehp{opacity:.25}}
+
+/* Quick battle finish rewards: the XP earned, progress toward the next bonus chest, or the opened bonus chest */
+.qbreward{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qbreward .qbgain{margin:0}
+.qbreward .heroxp{width:min(320px,90%)}
+.qbprogress{margin:0;font-size:18px;font-weight:700;color:var(--hr-soft);text-align:center}
+.qbdots{display:flex;gap:10px}
+.qbdot{width:18px;height:18px;border-radius:50%;border:2px solid #e0b34a;background:#fff}
+.qbdot-on{background:#ffc94d}
+.qbreward .herochest{width:100%;box-sizing:border-box}
+[data-kid-mode="1"] .qbprogress{font-size:20px}
 </style>
 <script>
+/* Primary 3 Maths hero labels. Sets window.HERO_CONFIG, read ONCE by hero/hero-core.js, so inject.py inlines this
+   BEFORE hero-core.js in both the home block and the game block. It sets ONLY the shown class names per gender
+   (maleClasses and femaleClasses). It does NOT set storageKey, kidMode, standalone, theme, classes or bosses, so the
+   hero store stays mathgames.hero.v1, the canonical class ids (warrior / mage / ranger) and the art file names never
+   change, and saved heroes and CQ1- Hero Codes load exactly as before. hero-ui.js reads these labels through
+   classInfo(cls, gender); only the displayed name / zh / focus change, per gender.
+   Local only: short plain strings, no network, no audio, no image URLs. */
+(function () {
+  "use strict";
+  window.HERO_CONFIG = {
+    maleClasses: {                   // shown names for MALE heroes only
+      warrior: { name: "Doberman", zh: "杜宾犬", focus: "Sword and shield" },
+      mage: { name: "Panther Cat", zh: "黑猫", focus: "Magic staff and dark cloak" },
+      ranger: { name: "Brown Bunny", zh: "棕兔", focus: "Bow and arrows" }
+    },
+    femaleClasses: {                 // shown names for FEMALE heroes only
+      warrior: { name: "Puppy", zh: "小狗", focus: "Sword and shield" },
+      mage: { name: "Kitten", zh: "小猫", focus: "Star wand and soft cape" },
+      ranger: { name: "Bunny", zh: "小兔", focus: "Bow and arrows" }
+    }
+  };
+})();
+
 /* ===== Crystal Quest Hero for Math Game: pure logic (no DOM). Local only: no network, no speech, no audio. =====
    Same hero shape as Crystal Quest ("ff.hero.v1", rpg.js), kept here under Math Game's own key.
 
@@ -1092,7 +1197,7 @@ var RARITY={
   legendary:{name:"Legendary", zh:"传说", color:"#f59e0b", rank:3}};
 var CLASS_IDS=["warrior","mage","ranger"];
 var CLASSES={
-  warrior:{name:"Bunny", zh:"小兔", base:{hp:40, atk:8, def:3, crit:5, block:0, luck:0}, grow:{hp:6, atk:2, def:1}, focus:"Star wand and ribbon cape"},
+  warrior:{name:"Bunny", zh:"小兔", base:{hp:40, atk:8, def:3, crit:5, block:0, luck:0}, grow:{hp:6, atk:2, def:1}, focus:"Sword and shield"},
   mage:{name:"Kitten", zh:"小猫", base:{hp:30, atk:10, def:1, crit:7, block:0, luck:2}, grow:{hp:4, atk:3, def:1}, focus:"Star wand and soft cape"},
   ranger:{name:"Puppy", zh:"小狗", base:{hp:34, atk:10, def:2, crit:11, block:0, luck:4}, grow:{hp:5, atk:2, def:1}, focus:"Ribbon bow and little cape"}};
 var GENDERS={male:{name:"Male", zh:"男"}, female:{name:"Female", zh:"女"}};
@@ -1128,9 +1233,9 @@ var RELIC={
 var GEAR_BY_CLASS={
   warrior:{
     weapon:{
-      rare:{name:"Golden Star Wand", zh:"金星杖", st:{atk:[4,6], crit:[2,3]}},
-      epic:{name:"Strawberry Ribbon Wand", zh:"草莓丝带杖", st:{atk:[10,13], crit:[6,8]}},
-      legendary:{name:"Starlight Ribbon Wand", zh:"星光丝带杖", st:{atk:[20,24], crit:[14,18], hp:[10,12]}}},
+      rare:{name:"Silver Star Sword", zh:"银星剑", st:{atk:[4,6], crit:[2,3]}},
+      epic:{name:"Strawberry Ribbon Sword", zh:"草莓丝带剑", st:{atk:[10,13], crit:[6,8]}},
+      legendary:{name:"Starlight Winged Sword", zh:"星光翼剑", st:{atk:[20,24], crit:[14,18], hp:[10,12]}}},
     armour:{
       rare:{name:"Mint Star Tunic", zh:"薄荷星衣", st:{def:[3,4], hp:[8,10]}},
       epic:{name:"Strawberry Ribbon Cape", zh:"草莓丝带披风", st:{def:[7,9], hp:[18,22], crit:[2,3]}},
@@ -1169,6 +1274,10 @@ var GEAR_BY_CLASS={
       legendary:{name:"Golden Star Pouch", zh:"金星小包", st:{def:[8,9], block:[16,18], luck:[13,15], hp:[14,16]}}},
     relic:RELIC}};
 var GEAR=GEAR_BY_CLASS.warrior; // alias: Warrior code paths stay as in rpg.js
+/* class-matched weapons (Option A, 27 Dec 2026): Warrior swords, Mage wands, Archer bows. Every weapon item carries its
+   class in item.cls, and the class decides the weapon kind. Armour, shields and relics keep their existing rules. */
+var WEAPON_KIND={warrior:"sword", mage:"wand", ranger:"bow"};
+var WEAPON_FOR={warrior:"Warrior", mage:"Mage", ranger:"Archer"};
 
 /* ---------- XP and evidence rules (no clocks, no caps, no day counts, nothing ever taken away) ---------- */
 var XP={FIRST:8, FIXED:6, WRONG:0, LESSON:40, PRACTICE:30, REVIEW:50, TEST:60, TABLES:30, TOPIC:100, CARRY_LESSON:40, CARRY_TEST:60};
@@ -1190,6 +1299,39 @@ function own(o,k){ return !!o && Object.prototype.hasOwnProperty.call(o,k); }
 function isObj(o){ return !!o && typeof o==="object" && !Array.isArray(o); }
 function int(v, lo, hi){ v=Math.floor(+v); if(!isFinite(v)) v=lo; return Math.max(lo, Math.min(hi, v)); }
 
+/* ---------- optional window.HERO_CONFIG (read once here; every option is optional) ----------
+   With no config, or an option missing / invalid, behaviour, texts, ids, art paths and storage are exactly as today.
+   The resolved config lives in `config`; the other files read it through cfg() so the rules are in one place.
+   - storageKey : the hero store key (exposed as KEY); a non-empty string wins, else the default.
+   - kidMode    : bigger tap targets + tap-to-answer boss choices (see hero-ui / hero.css); default off.
+   - standalone : a game page with no player picker (see hub-hero); default off.
+   - theme.vars : CSS custom property overrides, applied with applyTheme(); only "--" names with a short, safe value.
+   - theme.artBase : a relative art-folder prefix used instead of the page default; no ":" and not starting with "//".
+   - classes    : display name / zh overrides per canonical id; ids, stats and art file names never change.
+   - bosses     : custom boss list for hero-boss (validated there). */
+function cfgStr(v){ return (typeof v==="string" && v.replace(/^\s+|\s+$/g, "")!=="") ? v : null; }
+function cfgArtBase(v){ if(typeof v!=="string" || v==="") return null; if(v.indexOf(":")>=0) return null; if(v.indexOf("//")===0) return null; return v; }
+function cfgThemeVars(v){ var out={}; if(isObj(v)) for(var k in v){ if(!own(v, k)) continue; var val=v[k];
+  if(typeof k==="string" && k.indexOf("--")===0 && typeof val==="string" && val.length<=200 &&
+     val.indexOf(";")<0 && val.indexOf("{")<0 && val.indexOf("}")<0 && val.toLowerCase().indexOf("url(")<0) out[k]=val; }
+  return out; }
+function readRawConfig(){ try{ return (typeof window!=="undefined" && window && isObj(window.HERO_CONFIG)) ? window.HERO_CONFIG : null; }catch(e){ return null; } }
+var RAW=readRawConfig(), RAW_THEME = RAW && isObj(RAW.theme) ? RAW.theme : null;
+var config={
+  key: (RAW && cfgStr(RAW.storageKey)) || KEY,     // KEY above is the default "mathgames.hero.v1"
+  kidMode: !!(RAW && RAW.kidMode===true),
+  standalone: !!(RAW && RAW.standalone===true),
+  artBase: RAW_THEME ? cfgArtBase(RAW_THEME.artBase) : null,
+  themeVars: RAW_THEME ? cfgThemeVars(RAW_THEME.vars) : {},
+  bosses: (RAW && Array.isArray(RAW.bosses)) ? RAW.bosses : null};
+KEY=config.key;
+(function(){ var cc = RAW && isObj(RAW.classes) ? RAW.classes : null; if(!cc) return; // only the displayed name / zh label changes
+  CLASS_IDS.forEach(function(id){ var o=cc[id]; if(isObj(o)){ var nm=cfgStr(o.name), zh=cfgStr(o.zh); if(nm) CLASSES[id].name=nm; if(zh) CLASSES[id].zh=zh; } }); })();
+function cfg(){ return config; }
+function applyTheme(el){ // set the configured CSS custom properties on an element (documentElement, the corner, a dialog card)
+  if(!el || !el.style || !el.style.setProperty) return; var v=config.themeVars;
+  for(var k in v) if(own(v, k)){ try{ el.style.setProperty(k, v[k]); }catch(e){} } }
+
 /* ---------- hero ---------- */
 function clsOf(c){ return own(CLASSES, c) ? c : "warrior"; }
 function genderOf(g){ return g==="female" ? "female" : "male"; }
@@ -1203,7 +1345,7 @@ function make(h, slot, rarity, starter, cls){
 }
 function blank(cls, gender){ return {v:1, cls:clsOf(cls), gender:genderOf(gender), chosen:false, level:1, xp:0, totalXp:0, wins:0, seq:0,
   drops:{rare:0, epic:0, legendary:0}, bag:[], eq:{weapon:null, armour:null, shield:null, relic:null},
-  mats:{ribbon:0, crystal:0}, cosmetics:[], equippedCosmetic:null}; }
+  mats:{ribbon:0, crystal:0}, cosmetics:[], equippedCosmetic:null, qbWins:0}; }
 function fresh(cls, gender){ // starter kit: a modest Rare weapon and Rare armour of the class, at minimum stats
   var h=blank(cls, gender), w=make(h, "weapon", "rare", true), a=make(h, "armour", "rare", true);
   h.bag.push(w, a); h.eq.weapon=w.id; h.eq.armour=a.id;
@@ -1218,7 +1360,7 @@ function sane(x){
     h.chosen=x.chosen===true;
     h.level=int(x.level||1, 1, LEVEL_MAX); h.xp=int(x.xp||0, 0, 1e7); h.totalXp=int(x.totalXp||0, 0, 1e9); h.wins=int(x.wins||0, 0, 1e7);
     var d=isObj(x.drops) ? x.drops : {}; RARITIES.forEach(function(r){ h.drops[r]=int(d[r]||0, 0, 1e7); });
-    var seen={}, maxId=0, bag=Array.isArray(x.bag) ? x.bag : [], later=[];
+    var seen={}, maxId=0, bag=Array.isArray(x.bag) ? x.bag : [], later=[], mismatched=[];
     for(var i=0;i<bag.length && h.bag.length<400;i++){ var it=bag[i];
       if(!isObj(it) || SLOTS.indexOf(it.slot)<0 || !own(RARITY, it.rarity) || !isObj(it.st)) continue;
       var st={}, any=false; STATS.forEach(function(k){ if(own(it.st,k) && isFinite(+it.st[k]) && +it.st[k]>=1){ st[k]=int(it.st[k], 1, 999); any=true; } });
@@ -1232,13 +1374,20 @@ function sane(x){
     var eq=isObj(x.eq) ? x.eq : {};
     SLOTS.forEach(function(s){ var id=eq[s], it=null;
       for(var j=0;j<h.bag.length;j++) if(h.bag[j].id===id && h.bag[j].slot===s){ it=h.bag[j]; break; }
-      h.eq[s]=it && canEquip(h, it) ? it.id : null; });
+      h.eq[s]=it && canEquip(h, it) ? it.id : null;
+      if(it && !canEquip(h, it)) mismatched.push(s); });
+    // a legacy save that had another class's item equipped: keep that item in the bag, and wear the best matching item
+    // of the same slot if the bag has one, so the hero is never left with an empty slot while a fitting item waits
+    mismatched.forEach(function(s){ var best=null;
+      h.bag.forEach(function(x){ if(x.slot===s && canEquip(h, x) && (!best || score(x)>score(best))) best=x; });
+      if(best) h.eq[s]=best.id; });
     // Option C (additive; old saves without these fields load with the defaults): materials clamped 0..99999, cosmetics
     // filtered to known ids with no duplicates, the equipped cosmetic must be an unlocked known id (else null)
     var mx=isObj(x.mats) ? x.mats : {}; MATS.forEach(function(k){ h.mats[k]=int(mx[k]||0, 0, MAT_MAX); });
     var cos=Array.isArray(x.cosmetics) ? x.cosmetics : [], cseen={};
     cos.forEach(function(id){ if(typeof id==="string" && own(COSMETICS, id) && !cseen[id]){ cseen[id]=1; h.cosmetics.push(id); } });
     h.equippedCosmetic = (typeof x.equippedCosmetic==="string" && own(COSMETICS, x.equippedCosmetic) && h.cosmetics.indexOf(x.equippedCosmetic)>=0) ? x.equippedCosmetic : null;
+    h.qbWins=int(x.qbWins||0, 0, 1e7); // finished Quick battles, per hero; a save from before this field loads as 0
     while(h.xp>=xpNeed(h.level) && h.level<LEVEL_MAX){ h.xp-=xpNeed(h.level); h.level++; }
     if(h.level>=LEVEL_MAX) h.xp=Math.min(h.xp, xpNeed(LEVEL_MAX)-1);
     return h;
@@ -1275,6 +1424,24 @@ function gainXp(h, n){
   while(h.xp>=xpNeed(h.level) && h.level<LEVEL_MAX){ h.xp-=xpNeed(h.level); h.level++; ups.push(h.level); }
   if(h.level>=LEVEL_MAX) h.xp=Math.min(h.xp, xpNeed(LEVEL_MAX)-1);
   return {gained:n, ups:ups, from:from, level:h.level, xp:h.xp, need:xpNeed(h.level)};
+}
+/* a finished Quick battle: +25 XP through the standard XP / level-up path, one more Quick battle win, and on every 3rd
+   win a bonus gear chest of the hero's own class (the same roll as an easy chest, but the lesson win count and its pity
+   are left alone). Pure apart from the hero it changes; the caller saves. */
+var QB_XP=25, QB_CHEST_EVERY=3;
+function quickBattleWin(h){
+  var xp=gainXp(h, QB_XP);
+  h.qbWins=int(h.qbWins||0, 0, 1e7)+1;
+  var chest=null;
+  if(h.qbWins%QB_CHEST_EVERY===0){
+    var rarity=rollRarity(h, {tier:"easy"}), slot=rollSlot(h, rarity), it=make(h, slot, rarity, false);
+    if(forced && forced.once) forced=null;
+    h.bag.push(it); h.drops[rarity]++;
+    trimBag(h, it);
+    chest=it;
+  }
+  var toward=h.qbWins%QB_CHEST_EVERY;
+  return {xp:xp, gained:xp.gained, ups:xp.ups, qbWins:h.qbWins, chest:chest, toward:chest ? QB_CHEST_EVERY : toward, every:QB_CHEST_EVERY};
 }
 function setGender(h, g){ if(own(GENDERS, g)) h.gender=g; return h; } // level, XP, stats, bag and gear stay as they are
 /* change class: level, XP, wins and drop counts stay; every item keeps its id, slot and rarity and is re-rolled in the new
@@ -1385,6 +1552,8 @@ function heroSrc(h, base, o){ o=o||{}; var c=clsOf(o.cls||h.cls), g=genderOf(o.g
   return (base==null ? "../hero/" : base)+"hero-"+(c==="warrior" ? "" : c+"-")+g+"-"+t+".webp"; }
 function iconSrc(it, base){ var c=itemCls(it), pre=SLOT[it.slot].icon;
   return (base==null ? "../hero/" : base)+pre+"-"+(c==="warrior" || it.slot==="relic" ? "" : c+"-")+it.rarity+".webp"; }
+function weaponKind(it){ return it && it.slot==="weapon" ? WEAPON_KIND[itemCls(it)] : null; } // "sword" | "wand" | "bow"
+function classFor(it){ return it ? WEAPON_FOR[itemCls(it)] : null; } // "Warrior" | "Mage" | "Archer": the class an item belongs to
 function slotName(cls, slot){ return slot==="shield" && clsOf(cls)!=="warrior" ? "Off-hand" : SLOT[slot].name; }
 function itemName(it){ return tpl(itemCls(it), it.slot, it.rarity).name; }
 function itemZh(it){ return tpl(itemCls(it), it.slot, it.rarity).zh; }
@@ -1649,17 +1818,18 @@ function finishTest(s, player, o, acc){ // o = {game, id, total, done, correct};
   return cardOf(h, acc, "test", o.game);
 }
 
-return {KEY:KEY, PET_KEY:PET_KEY, PLAYER_KEY:PLAYER_KEY, RARITIES:RARITIES, RARITY:RARITY, CLASS_IDS:CLASS_IDS, CLASSES:CLASSES, GENDERS:GENDERS,
+return {KEY:KEY, config:config, cfg:cfg, applyTheme:applyTheme,
+  PET_KEY:PET_KEY, PLAYER_KEY:PLAYER_KEY, RARITIES:RARITIES, RARITY:RARITY, CLASS_IDS:CLASS_IDS, CLASSES:CLASSES, GENDERS:GENDERS,
   SLOTS:SLOTS, SLOT:SLOT, STATS:STATS, STAT:STAT, CAP:CAP, GEAR:GEAR, GEAR_BY_CLASS:GEAR_BY_CLASS, BAG_MAX:BAG_MAX, LEVEL_MAX:LEVEL_MAX,
   MATS:MATS, MAT:MAT, COSMETIC_IDS:COSMETIC_IDS, COSMETICS:COSMETICS, BOSS_COSMETIC:BOSS_COSMETIC, COMBINE:COMBINE,
   XP:XP, CONQUER:CONQUER, TOPIC_OF:TOPIC_OF, TOPICS:TOPICS, KINDS:KINDS,
   xpNeed:xpNeed, seed:seed, force:force, rnd:rnd, mulberry:mulberry,
   fresh:fresh, sane:sane, make:make, item:item, equipped:equipped, canEquip:canEquip, baseStats:baseStats, stats:stats, tier:tier, score:score,
-  compare:compare, equip:equip, gainXp:gainXp, setGender:setGender, setClass:setClass, choose:choose,
+  compare:compare, equip:equip, gainXp:gainXp, quickBattleWin:quickBattleWin, QB_XP:QB_XP, QB_CHEST_EVERY:QB_CHEST_EVERY, setGender:setGender, setClass:setClass, choose:choose,
   addMats:addMats, hasCosmetic:hasCosmetic, grantCosmetic:grantCosmetic, equipCosmetic:equipCosmetic, toggleCosmetic:toggleCosmetic,
   slotCandidates:slotCandidates, combineOptions:combineOptions, combineGear:combineGear,
   tierOf:tierOf, odds:odds, rollRarity:rollRarity, rollSlot:rollSlot, trimBag:trimBag, drop:drop,
-  heroSrc:heroSrc, iconSrc:iconSrc, slotName:slotName, itemName:itemName, itemZh:itemZh, statText:statText, statLine:statLine,
+  heroSrc:heroSrc, iconSrc:iconSrc, weaponKind:weaponKind, classFor:classFor, WEAPON_KIND:WEAPON_KIND, slotName:slotName, itemName:itemName, itemZh:itemZh, statText:statText, statLine:statLine,
   crc16:crc16, b32enc:b32enc, encodeCode:encodeCode, decodeCode:decodeCode,
   qrSvg:qrSvg, qrMatrix:qrMatrix, _qr:{rsDivisor:rsDivisor, rsRemainder:rsRemainder, formatBits:qrFormatBits, versionBits:qrVersionBits, align:qrAlign, dataCodewords:qrDataCodewords, rawModules:qrRawModules, utf8:utf8, encodeData:qrEncodeData},
   clean:clean, who:who, ymd:ymd, freshStore:freshStore, normal:normal, heroOf:heroOf, hasHero:hasHero, evOf:evOf, topicStat:topicStat,
@@ -1669,7 +1839,7 @@ return {KEY:KEY, PET_KEY:PET_KEY, PLAYER_KEY:PLAYER_KEY, RARITIES:RARITIES, RARI
 
 /* Quick battle for the Crystal Quest Hero: a short, optional maths spar to try the equipped gear in a fight.
    Pure logic only (no DOM here; the dialog lives in hero-ui.js). Reads the hero to pick the strike look; it NEVER
-   changes XP, level or gear, and saves nothing. Local only: no network, no clocks, no rush, no spoken lines, no audio.
+   changes XP, level or gear, and saves nothing (the finish reward is granted by hero-ui through hero-core). Local only: no network, no clocks, no rush, no spoken lines, no audio.
 
    Questions are short mixed-topic Primary 3 problems she already practises (adding and taking away, times and sharing,
    money, measures, fractions, angles, lines). The wording is this project's own, not from any exam or textbook. A wrong
@@ -1721,10 +1891,57 @@ var BANK=[
   {q:"A door opened only a little makes an angle that is...", a:"Smaller than a right angle", choices:["Smaller than a right angle","A right angle","Bigger than a right angle"], why:"Compare the opening with a square corner."}
 ];
 
+/* optional window.HERO_CONFIG.quickBattle: a game may bring its own Quick battle questions and sparring opponent (for
+   example a K2 game with small tap-to-answer sums). With no quickBattle, or no valid makeQuestion, the built-in bank
+   above is used exactly as before, so a game that leaves it out (the P3 game) is unchanged.
+   makeQuestion() returns {prompt, answer, choices, why} (or the short names {q, a}); choices, when given, become big
+   tap-to-answer buttons. A returned question that is not valid is skipped. */
+function qbConfig(){
+  try{ var c=(typeof window!=="undefined" && window) ? window.HERO_CONFIG : null;
+    var q=(c && typeof c==="object") ? c.quickBattle : null;
+    return (q && typeof q==="object" && !Array.isArray(q)) ? q : null; }catch(e){ return null; }
+}
+function qbText(v){
+  if(typeof v==="number" && isFinite(v)) return String(v);
+  if(typeof v==="string" && v.replace(/^\s+|\s+$/g, "")!=="") return v;
+  return null;
+}
+var QB_WHY="Have another look and try again. Take your time."; // gentle default pointer, holds no answer
+function qbNormal(r){
+  if(!r || typeof r!=="object") return null;
+  var q=qbText(r.prompt!=null ? r.prompt : r.q), a=qbText(r.answer!=null ? r.answer : r.a);
+  if(q==null || a==null) return null;
+  var out={q:q, a:a, why:qbText(r.why) || QB_WHY};
+  if(Array.isArray(r.choices) && r.choices.length){
+    var ch=[], ok=true;
+    r.choices.forEach(function(x){ var t=qbText(x); if(t==null || ch.indexOf(t)>=0) ok=false; else ch.push(t); });
+    if(ok && ch.indexOf(a)>=0) out.choices=ch;
+  }
+  return out;
+}
+/* n questions from the game's makeQuestion. No repeats within one battle when the generator can manage it. */
+function qbDraw(fn, n, rng){
+  var out=[], seen={}, guard=0, spare=[];
+  while(out.length<n && guard<n*60){
+    guard++;
+    var r=null; try{ r=fn(rng); }catch(e){ r=null; }
+    var q=qbNormal(r); if(!q) continue;
+    if(seen[q.q]){ spare.push(q); continue; }
+    seen[q.q]=1; out.push(q);
+  }
+  while(out.length<n && spare.length) out.push(spare.shift());
+  return out;
+}
+
 function shuffle(a, rng){ var r=a.slice(); for(var i=r.length-1;i>0;i--){ var j=Math.floor(rng()*(i+1)); var t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
 
 /* draw n distinct questions (default 5). rng optional (tests may pass a seeded one); defaults to Math.random. */
 function draw(n, rng){
+  var QC=qbConfig();
+  if(QC && typeof QC.makeQuestion==="function"){
+    var custom=qbDraw(QC.makeQuestion, (n==null) ? COUNT : Math.max(1, n|0), (typeof rng==="function") ? rng : Math.random);
+    if(custom.length) return custom;
+  }
   n=(n==null) ? COUNT : Math.max(1, Math.min(BANK.length, n|0));
   rng=(typeof rng==="function") ? rng : Math.random;
   return shuffle(BANK, rng).slice(0, n);
@@ -1734,7 +1951,7 @@ function draw(n, rng){
 function check(q, input){
   if(!q) return {ok:false, pointer:""};
   var ok;
-  if(q.choices){ ok = String(input)===q.a; }
+  if(q.choices){ ok = String(input)===q.a || (/^[0-9]+$/.test(q.a) && /^\s*[0-9]+\s*$/.test(String(input)) && String(parseInt(input, 10))===String(parseInt(q.a, 10))); }
   else { var digits=String(input==null?"":input).replace(/[^0-9]/g, ""); ok = digits!=="" && String(parseInt(digits, 10))===q.a; }
   return {ok:ok, pointer: ok ? null : q.why};
 }
@@ -1763,7 +1980,7 @@ function svg(cls){
     '<g class="qbslash"><path class="qbslash1" d="M14 84 L86 20"/><path class="qbslash2" d="M22 92 L92 30"/></g></svg>';
 }
 
-return {COUNT:COUNT, BANK:BANK, draw:draw, check:check, strikeOf:strikeOf, svg:svg};
+return {COUNT:COUNT, BANK:BANK, draw:draw, check:check, strikeOf:strikeOf, svg:svg, config:qbConfig};
 });
 
 /* Big boss challenges for the Crystal Quest Hero: a longer, optional, harder maths fight against one of 6 bosses.
@@ -1795,7 +2012,7 @@ if(!C) return null;
 /* Each question: q = the text shown (names its unit), a = the answer as the exact whole-number text she must match,
    why = the pointer after a miss (a strategy nudge that holds NO digits, so it can never contain the answer).
    More questions and more steps the higher the boss. Numbers stay within the Singapore P3 range (whole numbers to 10 000). */
-var BOSSES=[
+var BUILTIN_BOSSES=[
   {id:"slime", name:"Mochi the Pudding Blob", stars:1, hp:150, questions:[
     {q:"Mei had 24 stickers. She gave 9 to Ravi and 7 to Siti. How many stickers does Mei have left?", a:"8", why:"Take away what she gave, one part at a time, from what she started with."},
     {q:"A ribbon is 3 m long. How many centimetres is that? Give your answer in cm.", a:"300", why:"Each metre is made of a hundred centimetres, so count a hundred for every metre."},
@@ -1858,6 +2075,40 @@ var BOSSES=[
   ]}
 ];
 
+/* ---- the active boss list: custom bosses from window.HERO_CONFIG (validated here) or the built-in 6 P3 bosses ----
+   Each config boss: {id, name, art, hp, stars, questions}. questions is an array of {q, a, why, choices} or a function
+   that returns such an array (called once). An entry with no id, no name, no positive hp or no valid question is dropped;
+   if nothing valid remains, the built-in 6 are used. A custom boss id with no cosmetic in BOSS_COSMETIC simply grants no
+   cosmetic (grantWin / syncCosmetics already guard that). Exposed as BOSSES so every existing caller keeps working. */
+function isOb(o){ return !!o && typeof o==="object" && !Array.isArray(o); }
+function nonEmpty(v){ return typeof v==="string" && v.replace(/^\s+|\s+$/g, "")!==""; }
+function posNum(v){ return typeof v==="number" && isFinite(v) && v>0 ? v : 0; }
+function validQ(q){ return isOb(q) && nonEmpty(q.q) && q.a!=null && String(q.a)!=="" && nonEmpty(q.why); }
+function resolveQuestions(raw){
+  var qs = typeof raw==="function" ? (function(){ try{ return raw(); }catch(e){ return null; } })() : raw;
+  if(!Array.isArray(qs)) return [];
+  return qs.filter(validQ).map(function(q){ var o={q:q.q, a:String(q.a), why:q.why};
+    if(Array.isArray(q.choices)){ var ch=q.choices.filter(function(c){ return nonEmpty(c); }); if(ch.length) o.choices=ch.slice(); }
+    return o; });
+}
+function validBoss(b, i){
+  if(!isOb(b)) return null;
+  var id = (nonEmpty(b.id) && String(b.id).length<=40) ? b.id : null, hp=posNum(b.hp);
+  if(!id || !nonEmpty(b.name) || !hp) return null;
+  var qs=resolveQuestions(b.questions); if(!qs.length) return null;
+  var stars = (typeof b.stars==="number" && isFinite(b.stars)) ? Math.max(1, Math.min(6, Math.round(b.stars))) : (i+1);
+  var art = nonEmpty(b.art) ? b.art : ("boss-"+id+".webp");
+  return {id:id, name:b.name, stars:stars, hp:Math.round(hp), art:art, questions:qs};
+}
+function resolveBosses(){
+  var raw = C.cfg ? C.cfg().bosses : null;
+  if(!Array.isArray(raw)) return BUILTIN_BOSSES;
+  var out=[], seen={};
+  raw.forEach(function(b, i){ var v=validBoss(b, i); if(v && !seen[v.id]){ seen[v.id]=1; out.push(v); } });
+  return out.length ? out : BUILTIN_BOSSES;
+}
+var BOSSES=resolveBosses();
+
 /* kept only for older unit tests that call it directly: the even split that the old fight used, where N right answers
    brought the boss HP down in equal steps (the last one to 0). The live fight now drains boss.hp by real hitDamage()
    instead (see hitDamage below and the boss() flow in hero-ui.js), so this is no longer on the fight path. */
@@ -1908,8 +2159,15 @@ function teamBossHitDamage(boss, hero, partner){
 }
 /* 2-Player Turns: whose turn comes next. */
 function nextTurn(turn){ return turn==="hero" ? "partner" : "hero"; }
-/* Seat 2 "Friendly / Easier": the 1 star and 2 star question banks joined into one list (a fresh array, looped by the UI). */
-function friendlyPool(){ return BOSSES[0].questions.concat(BOSSES[1].questions); }
+/* Seat 2 "Friendly / Easier": the 1 star and 2 star question banks of the ACTIVE list joined into one list (a fresh array,
+   looped by the UI). Falls back to the first two bosses when no 1/2 star boss is in the active list. */
+function friendlyPool(){
+  var byStars=function(s){ for(var i=0;i<BOSSES.length;i++) if(BOSSES[i].stars===s) return BOSSES[i]; return null; };
+  var one=byStars(1)||BOSSES[0], two=byStars(2)||BOSSES[1]||null;
+  var qs=(one ? one.questions : []).slice();
+  if(two && two!==one) qs=qs.concat(two.questions);
+  return qs;
+}
 
 /* check a typed answer for question i of this boss. Returns {ok, pointer}: pointer is the question's "why" on a miss
    (never the answer, never a number equal to it), null when right. */
@@ -1919,6 +2177,25 @@ function check(boss, i, text){
   var digits=String(text==null ? "" : text).replace(/[^0-9]/g, "");
   var ok = digits!=="" && String(parseInt(digits, 10))===q.a;
   return {ok:ok, pointer: ok ? null : q.why};
+}
+/* check a tapped choice for question i (kid mode tap-to-answer): an exact string match against the answer. Returns the
+   same {ok, pointer} shape as check(); the pointer is the question's "why" on a miss and never shows the answer. */
+function checkChoice(boss, i, choice){
+  var q=boss && boss.questions ? boss.questions[i] : null;
+  if(!q) return {ok:false, pointer:""};
+  var ok = String(choice)===String(q.a);
+  return {ok:ok, pointer: ok ? null : q.why};
+}
+/* a stable per-question order for the tap-to-answer choices: a deterministic shuffle seeded from the question text and
+   answer (no clock, no Math.random), so it is the same on retry and reload and does not always put the answer first. */
+function hashStr(s){ var h=0; s=String(s==null ? "" : s); for(var i=0;i<s.length;i++){ h=(Math.imul(h, 31)+s.charCodeAt(i))|0; } return h>>>0; }
+function choiceOrder(q){
+  var ch = (q && Array.isArray(q.choices)) ? q.choices.filter(function(c){ return typeof c==="string"; }) : [];
+  if(ch.length<2 || !C.mulberry) return ch.slice();
+  var rng=C.mulberry(hashStr((q.q||"")+"|"+(q.a||""))), arr=ch.slice();
+  for(var i=arr.length-1;i>0;i--){ var j=Math.floor(rng()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
+  if(String(arr[0])===String(q.a)){ var k=1+Math.floor(rng()*(arr.length-1)); var t2=arr[0]; arr[0]=arr[k]; arr[k]=t2; } // keep the answer out of the first slot (still deterministic and stable)
+  return arr;
 }
 
 /* ---- the only new state: boss-defeated flags in store.bosses[player] (hero-core keeps this field; old saves load) ---- */
@@ -2072,7 +2349,7 @@ function counterSvg(){ // the enemy's bold counter orb, sent right to left on a 
     '<polygon class="cxministar" points="14,50 17,58 25,58 19,63 21,71 14,66 7,71 9,63 3,58 11,58"/></g></svg>';
 }
 
-return {BOSSES:BOSSES, hpAfter:hpAfter, hitDamage:hitDamage, playerMaxHp:playerMaxHp, bossHitDamage:bossHitDamage, check:check,
+return {BOSSES:BOSSES, hpAfter:hpAfter, hitDamage:hitDamage, playerMaxHp:playerMaxHp, bossHitDamage:bossHitDamage, check:check, checkChoice:checkChoice, choiceOrder:choiceOrder,
   teamMaxHp:teamMaxHp, coopBossHp:coopBossHp, partnerAssistDamage:partnerAssistDamage, teamBossHitDamage:teamBossHitDamage, nextTurn:nextTurn, friendlyPool:friendlyPool,
   defeated:defeated, isDefeated:isDefeated, markDefeated:markDefeated, byId:byId, strikeOf:strikeOf, svg:svg,
   REWARD:REWARD, rewardOf:rewardOf, dropRarity:dropRarity, grantWin:grantWin, syncCosmetics:syncCosmetics, arenaSvg:arenaSvg, counterSvg:counterSvg};
@@ -2087,7 +2364,25 @@ return {BOSSES:BOSSES, hpAfter:hpAfter, hitDamage:hitDamage, playerMaxHp:playerM
 var MathHeroUI=(function(){
 "use strict";
 if(!window.MathHeroCore) return null;
-var C=MathHeroCore, open=null;
+var C=MathHeroCore, open=null, KID=C.cfg().kidMode===true;
+/* optional window.HERO_CONFIG.copy: a game may replace a few shown lines (for example a K2 game that does not use bar
+   models). A non-empty string wins; anything missing or invalid keeps the exact P3 default passed in. */
+function copyText(key, dflt){ try{ var c=window.HERO_CONFIG; if(c && typeof c==="object" && c.copy && typeof c.copy==="object"){ var v=c.copy[key]; if(typeof v==="string" && v.replace(/^\s+|\s+$/g, "")!=="") return v; } }catch(e){} return dflt; }
+/* optional window.HERO_CONFIG.maleClasses (or classesByGender.male): display name / zh / focus shown for MALE heroes only,
+   per canonical class id. Optional window.HERO_CONFIG.femaleClasses (or classesByGender.female) does the same for FEMALE
+   heroes only. A gender whose setting is left out (the P3 defaults) keeps CLASSES exactly as is.
+   Ids, stats, art file names and Hero Codes never change. */
+function genderClassCfg(gender){ try{ var c=window.HERO_CONFIG; if(!c || typeof c!=="object") return null;
+  if(gender!=="male" && gender!=="female") return null;
+  var m=(gender==="male") ? c.maleClasses : c.femaleClasses;
+  if((!m || typeof m!=="object" || Array.isArray(m)) && c.classesByGender && typeof c.classesByGender==="object") m=c.classesByGender[gender];
+  return (m && typeof m==="object" && !Array.isArray(m)) ? m : null; }catch(e){ return null; } }
+function classInfo(cls, gender){ var K=C.CLASSES[cls] || {name:"", zh:"", focus:""}, out={name:K.name, zh:K.zh, focus:K.focus};
+  var m=genderClassCfg(gender); if(!m) return out;
+  var o=Object.prototype.hasOwnProperty.call(m, cls) ? m[cls] : null; if(!o || typeof o!=="object") return out;
+  function str(v){ return (typeof v==="string" && v.replace(/^\s+|\s+$/g, "")!=="") ? v : null; }
+  var nm=str(o.name), zh=str(o.zh), fo=str(o.focus); if(nm) out.name=nm; if(zh) out.zh=zh; if(fo) out.focus=fo; return out; }
+function bossArt(bd){ return (bd && typeof bd.art==="string" && bd.art) ? bd.art : ("boss-"+(bd && bd.id)+".webp"); } // a custom boss names its own art file; a built-in boss uses boss-<id>.webp
 function el(tag, text, cls){ var e=document.createElement(tag); if(text!=null) e.textContent=text; if(cls) e.className=cls; return e; }
 function btn(text, id, cls){ var b=el("button", text, cls||"herobtn"); b.type="button"; if(id) b.id=id; return b; }
 function img(src, cls){ var i=el("img", null, cls); i.src=src; i.alt=""; i.draggable=false; return i; }
@@ -2140,6 +2435,22 @@ function matSvg(kind){ return kind==="crystal"
   ? '<svg class="matsvg" viewBox="0 0 40 40" aria-hidden="true"><polygon class="matcrystal" points="20,3 32,15 24,37 16,37 8,15"/><path class="matcrystalface" d="M20 3 V37 M8 15 H32"/></svg>'
   : '<svg class="matsvg" viewBox="0 0 40 40" aria-hidden="true"><polygon class="matribbon" points="20,4 24,15 36,15 26,22 30,34 20,27 10,34 14,22 4,15 16,15"/><path class="matribbontail" d="M14 25 L10 38 M26 25 L30 38"/></svg>'; }
 function matIcon(kind){ var s=el("span", null, "maticon maticon-"+kind); s.setAttribute("aria-hidden", "true"); s.innerHTML=matSvg(kind); return s; }
+/* a decorative inline SVG treasure chest for the reward reveal, drawn in a clearly OPENED pose: a gold body, a dark inside
+   opening with a warm golden glow rising from it, and a lid hinged back off the rim (the resting pose), plus a gold starburst
+   behind and a few twinkling sparkles. The lid, interior and glow are redrawn by the reveal animation from a closed start.
+   Constant markup, no xmlns, no url; all motion is CSS. */
+function chestRevealSvg(){ return '<svg class="hcsvg" viewBox="0 0 120 104" aria-hidden="true" focusable="false">'
+  +'<ellipse class="hcglow" cx="60" cy="62" rx="52" ry="40"/>'
+  +'<g class="hcrays"><line x1="60" y1="56" x2="60" y2="12"/><line x1="60" y1="56" x2="96" y2="22"/><line x1="60" y1="56" x2="24" y2="22"/><line x1="60" y1="56" x2="106" y2="52"/><line x1="60" y1="56" x2="14" y2="52"/><line x1="60" y1="56" x2="90" y2="34"/><line x1="60" y1="56" x2="30" y2="34"/></g>'
+  +'<rect class="hcbody" x="24" y="54" width="72" height="40" rx="8"/>'
+  +'<rect class="hcband" x="54" y="54" width="12" height="40"/>'
+  +'<rect class="hcback" x="28" y="44" width="64" height="10" rx="4"/>'
+  +'<ellipse class="hcinner" cx="60" cy="48" rx="24" ry="5"/>'
+  +'<rect class="hcbase" x="20" y="88" width="80" height="12" rx="5"/>'
+  +'<circle class="hclock" cx="60" cy="72" r="5.5"/>'
+  +'<g class="hclid"><path class="hclidtop" d="M24 56 L24 48 Q24 32 60 32 Q96 32 96 48 L96 56 Z"/><rect class="hclidband" x="54" y="32" width="12" height="24"/></g>'
+  +'<g class="hcsparks"><polygon class="hcspk hcspk1" points="18,20 20,27 27,29 20,31 18,38 16,31 9,29 16,27"/><polygon class="hcspk hcspk2" points="100,24 102,30 108,32 102,34 100,40 98,34 92,32 98,30"/><polygon class="hcspk hcspk3" points="98,66 100,71 105,73 100,75 98,80 96,75 91,73 96,71"/></g>'
+  +'</svg>'; }
 function bossName(id){ try{ if(window.MathHeroBoss && MathHeroBoss.byId){ var b=MathHeroBoss.byId(id); if(b) return b.name; } }catch(e){} return "that boss"; }
 
 /* ---------- Partner Hero card (Co-op): portrait, class + level, equipped gear rarity pills, ATK / DEF / HP / CRIT. Never a name. ---------- */
@@ -2152,7 +2463,7 @@ function partnerCard(partner, base, id){
   var top=el("div", null, "herotop");
   var fig=el("div", null, "herofig heropartnerfig"); fig.appendChild(portraitFig(partner, base)); top.appendChild(fig);
   var info=el("div", null, "heroinfo");
-  info.appendChild(el("p", C.CLASSES[partner.cls].name+" · Level "+partner.level, "heroname"));
+  info.appendChild(el("p", classInfo(partner.cls, partner.gender).name+" · Level "+partner.level, "heroname"));
   var pills=el("div", null, "heropartnerpills"), anyGear=false;
   C.SLOTS.forEach(function(sl){ var it=C.equipped(partner, sl); if(it){ pills.appendChild(rarityPill(it.rarity)); anyGear=true; } });
   if(!anyGear) pills.appendChild(el("span", "No gear yet", "herohelp"));
@@ -2167,6 +2478,8 @@ function dialog(id, label, onClose){
   if(open) open.close(true);
   var back=document.activeElement, ov=el("div", null, "heroov"); ov.id=id; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", label);
   var card=el("div", null, "herocard"); ov.appendChild(card);
+  if(KID){ ov.setAttribute("data-kid-mode", "1"); card.setAttribute("data-kid-mode", "1"); } // bigger tap targets + tap-to-answer in kid mode (also covers the battle arena inside the card)
+  C.applyTheme(card); // carry any theme override on the dialog card so its colours and those of its buttons inherit it
   var d={ov:ov, card:card, closed:false, close:function(quiet){ if(d.closed) return; d.closed=true; if(ov.parentNode) ov.parentNode.removeChild(ov); document.removeEventListener("keydown", key, true);
     if(open===d) open=null; try{ if(back && back.focus && document.body.contains(back)) back.focus(); }catch(e){} if(!quiet && onClose) onClose(); }};
   function key(e){
@@ -2190,7 +2503,7 @@ function chooser(base, h, onPick, idp){
   var row=el("div", null, "heroclasscards"), gen=el("div", null, "herogenders"), ok=btn("Start with this hero", idp+"Ok", "herobtn herogo");
   function draw(){
     row.innerHTML="";
-    C.CLASS_IDS.forEach(function(c){ var K=C.CLASSES[c], b=btn("", idp+"-"+c, "heroclasscard"); b.setAttribute("data-pick-cls", c); b.setAttribute("aria-pressed", String(sel.cls===c));
+    C.CLASS_IDS.forEach(function(c){ var K=classInfo(c, sel.gender), b=btn("", idp+"-"+c, "heroclasscard"); b.setAttribute("data-pick-cls", c); b.setAttribute("aria-pressed", String(sel.cls===c));
       b.appendChild(img(C.heroSrc({cls:c, gender:sel.gender}, base, {cls:c, gender:sel.gender, tier:"rare"}), "heroclassimg"));
       b.appendChild(el("span", K.name, "heroclassname")); b.appendChild(el("span", K.focus, "heroclassfocus"));
       b.onclick=function(){ sel.cls=c; draw(); }; row.appendChild(b); });
@@ -2247,14 +2560,14 @@ function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
     if(!h.chosen){ card.appendChild(chooser(base, h, function(c, g){ C.choose(H(), c, g); persist(); draw(); }, "heroPick")); return; }
     var top=el("div", null, "herotop"), fig=el("div", null, "herofig"); fig.appendChild(portraitFig(h, base, "heroPortrait")); top.appendChild(fig);
     var info=el("div", null, "heroinfo");
-    var nm=el("p", C.CLASSES[h.cls].name+" · Level "+h.level, "heroname"); nm.id="heroLevel"; info.appendChild(nm);
+    var nm=el("p", classInfo(h.cls, h.gender).name+" · Level "+h.level, "heroname"); nm.id="heroLevel"; info.appendChild(nm);
     info.appendChild(xpBar(h.level, h.xp, C.xpNeed(h.level), "heroXp"));
     info.appendChild(statsGrid(h, "heroStats"));
     top.appendChild(info); card.appendChild(top);
     // class and gender
     var pick=el("div", null, "heropickers");
     var cr=el("div", null, "herorow"); cr.setAttribute("role", "group"); cr.setAttribute("aria-label", "Class");
-    C.CLASS_IDS.forEach(function(c){ var b=btn(C.CLASSES[c].name, "heroCls-"+c, "herobtn herotoggle"); b.setAttribute("aria-pressed", String(h.cls===c));
+    C.CLASS_IDS.forEach(function(c){ var b=btn(classInfo(c, h.gender).name, "heroCls-"+c, "herobtn herotoggle"); b.setAttribute("aria-pressed", String(h.cls===c));
       b.onclick=function(){ if(c===H().cls) return; askCls=c; draw(); }; cr.appendChild(b); });
     pick.appendChild(cr);
     var gr=el("div", null, "herorow"); gr.setAttribute("role", "group"); gr.setAttribute("aria-label", "Male or Female");
@@ -2262,7 +2575,7 @@ function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
       b.onclick=function(){ C.setGender(H(), g); persist(); draw(); }; gr.appendChild(b); });
     pick.appendChild(gr); card.appendChild(pick);
     if(askCls){ var ask=el("div", null, "heroask"); ask.id="heroClsAsk";
-      ask.appendChild(el("p", "Change to "+C.CLASSES[askCls].name+"? Your level, XP and the rarity of all your gear stay. The gear turns into "+C.CLASSES[askCls].name+" gear."));
+      ask.appendChild(el("p", "Change to "+classInfo(askCls, h.gender).name+"? Your level, XP and the rarity of all your gear stay. The gear turns into "+classInfo(askCls, h.gender).name+" gear."));
       var yes=btn("Yes, change", "heroClsYes", "herobtn herogo"), no=btn("No", "heroClsNo", "herobtn heroquiet");
       yes.onclick=function(){ C.setClass(H(), askCls); askCls=null; picked=null; persist(); draw(); };
       no.onclick=function(){ askCls=null; draw(); };
@@ -2285,13 +2598,18 @@ function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
     card.appendChild(el("h3", "Combine", "herosub"));
     card.appendChild(combineWorkshop(h, flashMsg));
     // the bag
-    var mine=h.bag.filter(function(it){ return C.canEquip(h, it); });
+    // own-class items first (as before), then any legacy item made for another class, kept visible and marked "For <class>"
+    var mine=h.bag.filter(function(it){ return C.canEquip(h, it); }).concat(h.bag.filter(function(it){ return !C.canEquip(h, it); }));
     card.appendChild(el("h3", "Bag ("+mine.length+")", "herosub"));
     var bag=el("div", null, "herobag"); bag.id="heroBag";
     mine.forEach(function(it){ var b=btn("", "heroBagItem-"+it.id, "herobagbtn"); b.setAttribute("data-item", it.id); b.setAttribute("aria-pressed", String(picked===it.id));
-      b.setAttribute("aria-label", it.rarity+" "+C.itemName(it)+(C.compare(h, it).same ? ", equipped" : ""));
+      var fits=C.canEquip(h, it), forNote=fits ? "" : "For "+(C.classFor ? C.classFor(it) : "another class");
+      b.setAttribute("aria-label", it.rarity+" "+C.itemName(it)+(C.compare(h, it).same ? ", equipped" : "")+(fits ? "" : ", "+forNote+", cannot be equipped"));
+      if(!fits){ b.setAttribute("data-other-class", "1"); b.style.opacity="0.72"; }
       b.appendChild(itemTile(it, base)); if(C.compare(h, it).same) b.appendChild(el("span", "✔", "herobagon"));
-      else if(C.compare(h, it).upgrade) b.appendChild(el("span", "▲", "herobagup"));
+      else if(fits && C.compare(h, it).upgrade) b.appendChild(el("span", "▲", "herobagup"));
+      if(!fits){ var fn=el("span", forNote, "herobagfor"); fn.setAttribute("data-for", forNote);
+        fn.style.cssText="display:block;font-size:0.72em;font-weight:700;line-height:1.1;margin-top:2px"; b.appendChild(fn); }
       b.onclick=function(){ picked=picked===it.id ? null : it.id; draw(); var p=document.getElementById("heroItem"); if(p && p.scrollIntoView) try{ p.scrollIntoView({block:"nearest"}); }catch(e){} };
       bag.appendChild(b); });
     card.appendChild(bag);
@@ -2301,12 +2619,13 @@ function heroScreen(o){ // o = {store, save, player, base, onClose, onChange}
       var t=el("div", null, "heroitemtext"); t.appendChild(rarityPill(it.rarity)); t.appendChild(el("p", C.itemName(it), "heroitemname"));
       t.appendChild(el("p", C.slotName(h.cls, it.slot)+" · "+C.statLine(it), "heroitemstats")); t.appendChild(diffs(h, it)); pane.appendChild(t);
       var acts=el("div", null, "heroacts");
-      if(!C.compare(h, it).same){ var eq=btn("Equip now", "heroEquip", "herobtn herogo"); eq.onclick=function(){ C.equip(H(), it.id); persist(); draw(); }; acts.appendChild(eq); }
+      if(!C.canEquip(h, it)){ var note=el("span", "For "+(C.classFor ? C.classFor(it) : "another class")+" only", "herodone herofornote"); note.id="heroForNote"; acts.appendChild(note); }
+      else if(!C.compare(h, it).same){ var eq=btn("Equip now", "heroEquip", "herobtn herogo"); eq.onclick=function(){ C.equip(H(), it.id); persist(); draw(); }; acts.appendChild(eq); }
       var keep=btn("Keep in bag", "heroKeep", "herobtn heroquiet"); keep.onclick=function(){ picked=null; draw(); }; acts.appendChild(keep);
       pane.appendChild(acts); card.appendChild(pane); }
     var foot=el("div", null, "herofoot");
     if(window.MathHeroBattle && MathHeroBattle.draw){ var qb=btn("Quick battle", "heroQuickBattle", "herobtn herobattlebtn");
-      qb.onclick=function(){ d.close(true); battle({store:o.store, player:o.player, base:base, onClose:function(){ heroScreen(o); }}); };
+      qb.onclick=function(){ d.close(true); battle({store:o.store, save:o.save, onChange:o.onChange, player:o.player, base:base, onClose:function(){ heroScreen(o); }}); };
       foot.appendChild(qb); }
     if(window.MathHeroBoss && MathHeroBoss.BOSSES){ var bc=btn("Boss challenge", "heroBossChallenge", "herobtn herobossbtn");
       bc.onclick=function(){ d.close(true); bossPicker({store:o.store, save:o.save, player:o.player, base:base, onClose:function(){ heroScreen(o); }}); };
@@ -2343,8 +2662,10 @@ function victory(o){ // o = {store, save, player, base, card, onClose, onChange}
     (Array.isArray(cd.conquered) ? cd.conquered : []).forEach(function(t){ if(C.TOPICS[t]) card.appendChild(el("p", "Topic conquered: "+C.TOPICS[t]+" (+"+C.XP.TOPIC+" XP). Steady practice on different days did it.", "heroconquer")); });
     var chests=el("div", null, "herochests"); chests.id="heroVicChests";
     (Array.isArray(cd.drops) ? cd.drops : []).forEach(function(id){ var it=C.item(h, id); if(!it) return;
-      var c=el("div", null, "herochest herochest-"+it.rarity); c.setAttribute("data-item", it.id);
-      c.appendChild(el("p", "Chest", "herochestlabel")); c.appendChild(itemTile(it, base, "heroitem-big"));
+      var c=el("div", null, "herochest herochest-"+it.rarity+(anim ? " herochestreveal" : "")); c.setAttribute("data-item", it.id); // animate the reveal only on the first draw (anim), never on Equip / Keep redraws
+      var chead=el("div", null, "herochesthead"); chead.appendChild(el("p", "Chest", "herochestlabel")); // the small opened chest shares the label row to keep the card compact
+      var fxc=el("div", null, "herochestfx"); fxc.setAttribute("aria-hidden", "true"); fxc.innerHTML=chestRevealSvg(); chead.appendChild(fxc); c.appendChild(chead);
+      c.appendChild(itemTile(it, base, "heroitem-big"));
       var t=el("div", null, "heroitemtext"); t.appendChild(rarityPill(it.rarity)); t.appendChild(el("p", C.itemName(it), "heroitemname"));
       t.appendChild(el("p", C.slotName(h.cls, it.slot)+" · "+C.statLine(it), "heroitemstats")); t.appendChild(diffs(h, it)); c.appendChild(t);
       var acts=el("div", null, "heroacts");
@@ -2452,30 +2773,101 @@ function partnerAsk(o){ // o = {store, save, player, base, link:{code, hero}, on
    impact on the opponent, knockback, HP drain and a floating number). A wrong answer plays the same opponent counterattack
    (lunge, counter orb, the hero's guard shimmer + recoil, a floating chip) and says "Not yet." plus a pointer, never the
    answer; she tries again. The HP here is purely visual and fun: the opponent drops 10 per correct answer (5 of 5 reaches
-   0 / 50), the player chips 10 per miss to a floor of 10 / 100, the battle never fails, reads the hero but changes no XP,
-   level or gear, and saves nothing. */
+   0 / 50), the player chips 10 per miss to a floor of 10 / 100, the battle never fails. During the fight nothing is saved; finishing all 5 questions is a Quick battle win that
+   grants +25 XP (and a bonus class gear chest on every 3rd win) and saves it. Leaving early grants nothing. */
 function battle(o){ // o = {store, player, base, onClose}
   var B=window.MathHeroBattle; if(!B || !B.draw) return false;
   var base=o.base, d=dialog("heroBattle", "Quick battle", o.onClose), card=d.card, h=C.heroOf(o.store, o.player), qs=B.draw(B.COUNT), i=0;
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var playerHp=100, oppHp=50; // visual-only HP; Quick battle never fails and never changes the save
+  /* optional HERO_CONFIG.quickBattle (see hero-battle.js): enemy {name, art, hp} or a list of enemies that take turns from
+     one question to the next, plus gentle shown lines (help with {n} and {total}, missLead, hit, done). Anything missing
+     or invalid keeps the default below, so a game without quickBattle looks and plays exactly as before. */
+  var QC=(B.config && B.config()) || null;
+  function qcText(v){ return (typeof v==="string" && v.replace(/^\s+|\s+$/g, "")!=="") ? v : null; }
+  function qcEnemy(e){
+    if(!e || typeof e!=="object" || Array.isArray(e)) return null;
+    var nm=qcText(e.name); if(!nm) return null;
+    var art=(typeof e.art==="string" && /^[A-Za-z0-9_\-]+(\.[A-Za-z0-9_\-]+)*\.webp$/.test(e.art)) ? e.art : "boss-slime.webp";
+    var hp=(typeof e.hp==="number" && isFinite(e.hp) && e.hp>0) ? Math.round(e.hp) : 50;
+    return {name:nm, art:art, hp:hp};
+  }
+  var enemies=[];
+  if(QC){ var rawE=Array.isArray(QC.enemy) ? QC.enemy : [QC.enemy]; rawE.forEach(function(e){ var v=qcEnemy(e); if(v) enemies.push(v); }); }
+  if(!enemies.length) enemies=[{name:"Mochi (Sparring)", art:"boss-slime.webp", hp:50}];
+  var enemyTurn=Math.floor(Math.random()*enemies.length); // a list starts at a random friend, then takes turns
+  function enemyNow(){ return enemies[(enemyTurn + Math.min(i, qs.length-1)) % enemies.length]; } // follows the question shown, so the finish keeps the last friend
+  var oppMax=enemyNow().hp, oppStep=oppMax/Math.max(1, qs.length); // one equal slice of the opponent HP per question
+  var playerHp=100, oppHp=oppMax; // visual-only HP; Quick battle never fails and never changes the save
+  var missLead=(QC && qcText(QC.missLead)) || "Not yet.";
+  var hitText=(QC && qcText(QC.hit)) || "Yes! A clean hit.";
+  var doneText=(QC && qcText(QC.done)) || "Battle finished. Every answer you worked out counts.";
+  function helpText(n, total){
+    var t=(QC && qcText(QC.help)) || "Battle {n} of {total}. Answer, then strike. You can leave any time.";
+    return t.replace(/\{n\}/g, String(n)).replace(/\{total\}/g, String(total));
+  }
   var timers=[];
   function later(fn, ms){ var t=setTimeout(function(){ var k=timers.indexOf(t); if(k>=0) timers.splice(k,1); fn(); }, ms); timers.push(t); return t; }
   function clearTimers(){ while(timers.length) clearTimeout(timers.pop()); }
   card.classList.add("herobattle");
   function arenaOpts(extra){ // the Quick battle ids / labels for the shared arena stage (its own ids, never the boss ones)
     return Object.assign({stageCls:"bossstage qbstage", playerHp:playerHp, playerHpId:"heroBattlePlayerHp", playerHpTextId:"heroBattlePlayerHpText", heroId:"heroBattlePortrait",
-      oppImg:base+"boss-slime.webp", oppName:"Mochi (Sparring)", oppHp:oppHp, oppMax:50, oppHpId:"heroBattleOppHp", oppHpTextId:"heroBattleOppHpText",
+      oppImg:base+enemyNow().art, oppName:enemyNow().name, oppHp:oppHp, oppMax:oppMax, oppHpId:"heroBattleOppHp", oppHpTextId:"heroBattleOppHpText",
       oppFigId:"heroBattleOpp", strikeCls:"qbstrikebox", strikeId:"heroBattleStrike", fxId:"heroBattleArenaFx"}, extra||{});
+  }
+  /* finishing all 5 questions is a Quick battle win: +25 XP, and a bonus class gear chest on every 3rd win (hero-core
+     quickBattleWin). Granted once, saved at once. Leaving early grants nothing. */
+  var reward=null, chestDone=null, endShown=false;
+  function saveNow(){ if(o.save) o.save(o.store); else { try{ localStorage.setItem(C.KEY, JSON.stringify(o.store)); }catch(e){} } if(o.onChange) o.onChange(); }
+  function grantReward(){
+    if(reward || !C.quickBattleWin) return;
+    h=C.heroOf(o.store, o.player);
+    reward=C.quickBattleWin(h); saveNow();
+  }
+  function rewardBox(){
+    var box=el("div", null, "qbreward"); box.id="heroBattleReward";
+    var g=el("p", "+"+reward.gained+" XP", "herogain qbgain"); g.id="heroBattleXp"; box.appendChild(g);
+    var to={level:h.level, xp:h.xp, need:C.xpNeed(h.level)};
+    box.appendChild(xpBar(to.level, to.xp, to.need, "heroBattleXpBar"));
+    if(reward.ups && reward.ups.length){ var lu=el("p", "LEVEL UP! Level "+reward.ups[reward.ups.length-1], "herolevelup"); lu.id="heroBattleLevelUp"; box.appendChild(lu); }
+    if(reward.chest){
+      var it=C.item(h, reward.chest.id) || reward.chest;
+      var c=el("div", null, "herochest herochest-"+it.rarity+(chestDone ? "" : " herochestreveal")); c.id="heroBattleChest"; c.setAttribute("data-item", it.id);
+      var chead=el("div", null, "herochesthead"); chead.appendChild(el("p", "Bonus chest!", "herochestlabel"));
+      var fxc=el("div", null, "herochestfx"); fxc.setAttribute("aria-hidden", "true"); fxc.innerHTML=chestRevealSvg(); chead.appendChild(fxc); c.appendChild(chead);
+      c.appendChild(itemTile(it, base, "heroitem-big"));
+      var t=el("div", null, "heroitemtext"); t.appendChild(rarityPill(it.rarity)); t.appendChild(el("p", C.itemName(it), "heroitemname"));
+      t.appendChild(el("p", C.slotName(h.cls, it.slot)+" · "+C.statLine(it), "heroitemstats")); t.appendChild(diffs(h, it)); c.appendChild(t);
+      var acts=el("div", null, "heroacts");
+      if(C.compare(h, it).same || chestDone==="equip") acts.appendChild(el("span", "Equipped", "herodone"));
+      else if(chestDone==="keep") acts.appendChild(el("span", "Kept in your bag", "herodone"));
+      else if(C.canEquip(h, it)){
+        var e=btn("Equip now", "heroBattleEquip", "herobtn herogo"); e.setAttribute("data-equip", it.id);
+        e.onclick=function(){ C.equip(C.heroOf(o.store, o.player), it.id); chestDone="equip"; saveNow(); end(); };
+        var k=btn("Keep in bag", "heroBattleKeep", "herobtn heroquiet"); k.setAttribute("data-keep", it.id);
+        k.onclick=function(){ chestDone="keep"; end(); };
+        acts.appendChild(e); acts.appendChild(k);
+      } else acts.appendChild(el("span", "Kept in your bag", "herodone"));
+      c.appendChild(acts); box.appendChild(c);
+    } else {
+      var left=reward.every-reward.toward;
+      var pr=el("p", "Quick battle win "+reward.toward+" of "+reward.every+" toward a bonus chest", "qbprogress"); pr.id="heroBattleProgress"; box.appendChild(pr);
+      var dots=el("div", null, "qbdots"); dots.setAttribute("aria-hidden", "true");
+      for(var n=0;n<reward.every;n++) dots.appendChild(el("i", null, "qbdot"+(n<reward.toward ? " qbdot-on" : "")));
+      box.appendChild(dots);
+    }
+    return box;
   }
   function end(){ // the finish screen: the sparring opponent poofs into sparkles with confetti, the hero stays on the left
     clearTimers(); card.innerHTML="";
+    grantReward();
+    var again=endShown; endShown=true; // Equip / Keep redraws the finish card without replaying the poof and confetti
     var head=el("div", null, "herohead"); head.appendChild(el("h2", "Quick battle", "herotitle")); card.appendChild(head);
     var A=arenaStage(h, base, arenaOpts({oppHp:0, win:true})); card.appendChild(A.el);
     A.bossHp.wrap.classList.add("bossgonehp"); A.bossCol.appendChild(poofCloud());
-    if(reduce){ A.bossFig.classList.add("bossgone"); }
+    if(reduce || again){ A.bossFig.classList.add("bossgone"); }
     else { A.bossFig.classList.add("bosspoof"); A.heroFig.classList.add("herohop"); A.el.appendChild(confetti()); }
-    var box=el("div", null, "qbend"); box.appendChild(el("p", "Battle finished. Every answer you worked out counts.", "qbendmsg")); card.appendChild(box);
+    var box=el("div", null, "qbend"); box.appendChild(el("p", doneText, "qbendmsg")); card.appendChild(box);
+    if(reward) card.appendChild(rewardBox());
     var foot=el("div", null, "herofoot"), done=btn("Done", "heroBattleDone", "herobtn herogo"); done.onclick=function(){ d.close(); }; foot.appendChild(done); card.appendChild(foot); d.refocus();
   }
   function render(){
@@ -2484,7 +2876,7 @@ function battle(o){ // o = {store, player, base, onClose}
     var head=el("div", null, "herohead"); head.appendChild(el("h2", "Quick battle", "herotitle"));
     var lv=btn("Leave", "heroBattleLeave", "herobtn heroquiet"); lv.onclick=function(){ d.close(); }; head.appendChild(lv); card.appendChild(head);
     var q=qs[i];
-    card.appendChild(el("p", "Battle "+(i+1)+" of "+qs.length+". Answer, then strike. You can leave any time.", "herohelp")).id="heroBattleProg";
+    card.appendChild(el("p", helpText(i+1, qs.length), "herohelp")).id="heroBattleProg";
     var A=arenaStage(h, base, arenaOpts()); card.appendChild(A.el);
     var bf=A.bossFig, hf=A.heroFig, strikeBox=A.strikeBox, fx=A.fx, oppRef=A.bossHp, playerRef=A.playerHp, oppCol=A.bossCol, playerCol=A.playerCol, stageEl=A.el;
     card.appendChild(el("p", q.q, "qbq")).id="heroBattleQ";
@@ -2493,14 +2885,14 @@ function battle(o){ // o = {store, player, base, onClose}
     function correct(){
       clearTimers(); // drop any impact still pending from a quick earlier try
       var s=B.strikeOf(h), MB=window.MathHeroBoss, leg=s.rarity==="legendary";
-      oppHp=Math.max(0, oppHp-10); oppRef.bar.setAttribute("aria-valuenow", String(oppHp)); // aria at once; the fill drains at impact
+      oppHp=Math.max(0, Math.round(oppHp-oppStep)); oppRef.bar.setAttribute("aria-valuenow", String(oppHp)); // aria at once; the fill drains at impact
       hf.setAttribute("data-rarity", s.rarity); hf.classList.remove("herolunge"); void hf.offsetWidth; hf.classList.add("herolunge"); // 1. the hero dash-lunges, escalating by rarity
       arenaShoot(fx, MB, s.rarity, s.cls, reduce); // 2. the cross-arena signature projectile (skipped cleanly if the boss module is not loaded)
       strikeBox.className="qbstrikebox qbpending "+s.klass; strikeBox.innerHTML=B.svg(s.cls); // #heroBattleStrike gets qbstrike + rarity + class + the svg at once (the pop/ring start now, hidden), so they settle well before the 900ms read; it stays invisible until the impact
       var hpNow=oppHp, fire=function(){ // 3. the timed impact burst on the opponent: reveal the ready strike (no restart, same size rules)
         strikeBox.classList.remove("qbpending"); // reveal the burst exactly as the projectile lands
         bf.classList.remove("bossmiss"); bf.classList.remove("bosshit"); void bf.offsetWidth; bf.classList.add("bosshit"); // drop a leftover bossmiss from an earlier miss so the knockback plays cleanly
-        setHp(oppRef, hpNow, 50);
+        setHp(oppRef, hpNow, oppMax);
         floatDmg(oppCol, (leg ? "CRIT! -10" : "-10"), leg, reduce);
         if(leg){ card.classList.add("bossshake"); stageEl.classList.add("hitstop"); // the soft gold flash confined to the opponent + a short hit-stop
           var flash=el("div", null, "bossflash"); bf.insertBefore(flash, strikeBox);
@@ -2508,12 +2900,13 @@ function battle(o){ // o = {store, player, base, onClose}
           later(function(){ card.classList.remove("bossshake"); if(flash.parentNode) flash.parentNode.removeChild(flash); }, 1500); }
       };
       if(reduce) fire(); else later(fire, leg ? 560 : (s.rarity==="epic" ? 470 : 400));
-      fb.textContent="Yes! A clean hit."; fb.className="qbfb qbfb-ok";
+      fb.textContent=hitText; fb.className="qbfb qbfb-ok";
       Array.prototype.forEach.call(ans.querySelectorAll("input,button"), function(x){ x.disabled=true; });
       next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} // Next is ready at once: the animation never blocks it
     }
-    function miss(ptr){
-      clearTimers(); fb.textContent="Not yet. "+ptr; fb.className="qbfb qbfb-no"; // #heroBattleStrike is untouched on a miss (no qbstrike class)
+    function miss(ptr, tapped){
+      clearTimers(); fb.textContent=missLead+" "+ptr; fb.className="qbfb qbfb-no"; // #heroBattleStrike is untouched on a miss (no qbstrike class)
+      if(tapped){ tapped.classList.remove("qbwrong"); void tapped.offsetWidth; tapped.classList.add("qbwrong"); } // gentle wobble on the tapped choice
       playerHp=Math.max(10, playerHp-10); playerRef.bar.setAttribute("aria-valuenow", String(playerHp)); // visual chip to a floor of 10; the drain + -10 wait for the impact
       var hpNow=playerHp;
       counterAttack({fx:fx, enemyFig:bf, heroFig:hf, playerCol:playerCol, dmgText:"-10", reduce:reduce, later:later, // the opponent lunges, the counter orb crosses, then the timed guard + HP drain
@@ -2521,7 +2914,7 @@ function battle(o){ // o = {store, player, base, onClose}
     }
     if(q.choices){
       q.choices.forEach(function(ch){ var b=btn(ch, null, "herobtn qbchoice"); b.setAttribute("data-choice", ch);
-        b.onclick=function(){ var r=B.check(q, ch); if(r.ok) correct(); else miss(r.pointer); }; ans.appendChild(b); });
+        b.onclick=function(){ var r=B.check(q, ch); if(r.ok) correct(); else miss(r.pointer, b); }; ans.appendChild(b); });
     } else {
       var inp=el("input", null, "qbinput"); inp.type="text"; inp.setAttribute("inputmode", "numeric"); inp.setAttribute("aria-label", "Your answer"); inp.id="heroBattleInput";
       var chk=btn("Check", "heroBattleCheck", "herobtn herogo");
@@ -2572,7 +2965,7 @@ function arenaStage(h, base, opts){
   if(opts.coop) stage.setAttribute("data-coop", opts.coop); // "assist" or "turns"; solo leaves it off
   var back=el("div", null, "bossbackdrop"); back.setAttribute("aria-hidden", "true"); stage.appendChild(back);
   var pcol=el("div", null, "bosscol bosscol-player");
-  var php=hpBar({id:opts.playerHpId, textId:opts.playerHpTextId, name:(opts.playerName || (C.CLASSES[h.cls] ? C.CLASSES[h.cls].name : "You")), value:opts.playerHp, max:(opts.playerMax||100), side:"player", aria:(opts.playerAria||"Your hero health")});
+  var php=hpBar({id:opts.playerHpId, textId:opts.playerHpTextId, name:(opts.playerName || (C.CLASSES[h.cls] ? classInfo(h.cls, h.gender).name : "You")), value:opts.playerHp, max:(opts.playerMax||100), side:"player", aria:(opts.playerAria||"Your hero health")});
   pcol.appendChild(php.wrap);
   var hf, pf=null;
   if(opts.partner){ // Co-op: both heroes side by side in the left column, each with a small label, never over the HP bar
@@ -2637,7 +3030,7 @@ function bossPicker(o){ // o = {store, save, player, base, onClose}
     card.innerHTML="";
     var head=el("div", null, "herohead"); head.appendChild(el("h2", "Boss challenge", "herotitle"));
     var x=btn("Close", "heroBossPickerClose", "herobtn heroquiet"); x.onclick=function(){ d.close(); }; head.appendChild(x); card.appendChild(head);
-    card.appendChild(el("p", "Pick a boss. They get harder down the ladder, but you may try any one. Draw your bar models on paper. You can leave a fight any time.", "herohelp"));
+    card.appendChild(el("p", copyText("bossArenaSub", "Pick a boss. They get harder down the ladder, but you may try any one. Draw your bar models on paper. You can leave a fight any time."), "herohelp"));
     if(partner){
       var modes=el("div", null, "herocoopmodes"); modes.id="heroCoopModes"; modes.setAttribute("role", "group"); modes.setAttribute("aria-label", "Play mode");
       MODES.forEach(function(m){ var b=btn(m[1], m[2], "herobtn herotoggle heromodebtn"); b.setAttribute("data-mode", m[0]); b.setAttribute("aria-pressed", String(selMode===m[0]));
@@ -2651,7 +3044,7 @@ function bossPicker(o){ // o = {store, save, player, base, onClose}
     var flags=B.defeated(o.store, o.player), grid=el("div", null, "bosspicker"); grid.id="heroBossList";
     B.BOSSES.forEach(function(bd){
       var b=btn("", "heroBoss-"+bd.id, "bosscard"); b.setAttribute("data-boss", bd.id); b.setAttribute("data-stars", String(bd.stars));
-      var fig=el("span", null, "bosscardart"); fig.appendChild(img(base + "boss-" + bd.id + ".webp")); b.appendChild(fig);
+      var fig=el("span", null, "bosscardart"); fig.appendChild(img(base + bossArt(bd))); b.appendChild(fig);
       b.appendChild(el("span", bd.name, "bossname"));
       var st=el("span", stars(bd.stars), "bossstars"); st.setAttribute("aria-hidden", "true"); b.appendChild(st);
       if(flags[bd.id]) b.appendChild(el("span", "Defeated", "bossdefeated"));
@@ -2685,8 +3078,10 @@ function boss(o){ // o = {store, save, player, base, boss, mode, partner, onClos
   function refreshBossPortrait(){ var h=H(), pimg=card.querySelector("#heroBossHero"); // after a look-tier change on Equip
     if(pimg){ pimg.src=C.heroSrc(h, base); pimg.setAttribute("data-tier", C.tier(h)); } }
   function dropTile(it){ // the direct boss gear drop: icon, name, rarity, slot + stats, compare arrows, and a 1-tap Equip when it helps
-    var h=H(), g=el("div", null, "bossdrop bossdrop-"+it.rarity); g.id="heroBossDrop"; g.setAttribute("data-item", it.id);
-    g.appendChild(el("p", "Boss gear", "bossdroplabel")); g.appendChild(itemTile(it, base, "heroitem-big"));
+    var h=H(), g=el("div", null, "bossdrop bossdrop-"+it.rarity+" bossdropreveal"); g.id="heroBossDrop"; g.setAttribute("data-item", it.id); // the boss drop is built once, so it always plays the reveal
+    var ghead=el("div", null, "herochesthead"); ghead.appendChild(el("p", "Boss gear", "bossdroplabel")); // label left, the small opened chest on the same row to keep the rewards card short
+    var fxg=el("div", null, "herochestfx"); fxg.setAttribute("aria-hidden", "true"); fxg.innerHTML=chestRevealSvg(); ghead.appendChild(fxg); g.appendChild(ghead);
+    g.appendChild(itemTile(it, base, "heroitem-big"));
     var t=el("div", null, "heroitemtext"); t.appendChild(rarityPill(it.rarity)); t.appendChild(el("p", C.itemName(it), "heroitemname"));
     t.appendChild(el("p", C.slotName(h.cls, it.slot)+" · "+C.statLine(it), "heroitemstats")); t.appendChild(diffs(h, it)); g.appendChild(t);
     var acts=el("div", null, "heroacts"), cmp=C.compare(h, it);
@@ -2712,7 +3107,7 @@ function boss(o){ // o = {store, save, player, base, boss, mode, partner, onClos
   }
   function arenaOpts(extra){ // the Boss Challenge ids / labels for the shared arena stage (team health + both figures in Co-op)
     return Object.assign({stageCls:"bossstage", playerHp:playerHp, playerMax:pmax, playerHpId:"heroPlayerHp", playerHpTextId:"heroPlayerHpText", heroId:"heroBossHero",
-      oppImg:base+"boss-"+bd.id+".webp", oppName:bd.name, oppHp:bossHp, oppMax:bossMax, oppHpId:"heroBossHp", oppHpTextId:"heroBossHpText",
+      oppImg:base+bossArt(bd), oppName:bd.name, oppHp:bossHp, oppMax:bossMax, oppHpId:"heroBossHp", oppHpTextId:"heroBossHpText",
       oppFigId:"heroBossFig", strikeCls:"bossstrikebox", strikeId:"heroBossStrike", fxId:"heroBossArenaFx",
       partner:partner, partnerId:"heroBossPartner", coop:(coop ? mode : null), playerName:(coop ? "Team" : null), playerAria:(coop ? "Team health" : null)}, extra||{});
   }
@@ -2765,7 +3160,7 @@ function boss(o){ // o = {store, save, player, base, boss, mode, partner, onClos
     var A=arenaStage(h, base, arenaOpts()); card.appendChild(A.el);
     var bf=A.bossFig, hf=A.heroFig, partnerFig=A.partnerFig, strikeBox=A.strikeBox, fx=A.fx, bossRef=A.bossHp, playerRef=A.playerHp, bossCol=A.bossCol, playerCol=A.playerCol, stageEl=A.el;
     if(mode==="turns"){ var activeFig = turn==="hero" ? hf : partnerFig; if(activeFig) activeFig.classList.add("coopactive"); } // a gentle glow on whoever is up
-    card.appendChild(el("p", "Draw the bars first.", "bosshint")).id="heroBossHint";
+    card.appendChild(el("p", copyText("bossDraw", "Draw the bars first."), "bosshint")).id="heroBossHint";
     if(mode==="turns"){ var banner=el("p", (turn==="hero" ? "Hero 1's turn" : "Partner's turn"), "heroturnbanner"); banner.id="heroTurnBanner"; banner.setAttribute("data-seat", turn); banner.setAttribute("aria-live", "polite"); card.appendChild(banner); }
     var partnerTurn = mode==="turns" && turn==="partner", activeQ = partnerTurn ? seat2Qs[q2] : qs[qIndex];
     card.appendChild(el("p", activeQ.q, "qbq")).id="heroBossQ";
@@ -2819,18 +3214,50 @@ function boss(o){ // o = {store, save, player, base, boss, mode, partner, onClos
       if(mode==="turns"){ disableAns(); next.textContent="Next"; next.style.display=""; try{ next.focus({preventScroll:true}); }catch(e){} } // the turn passes; this seat's missed question returns later (index not advanced)
       // solo / assist: the input stays usable for a retry (no Next)
     }
-    var inp=el("input", null, "qbinput"); inp.type="text"; inp.setAttribute("inputmode", "numeric"); inp.setAttribute("aria-label", "Your answer"); inp.id="heroBossInput";
-    var chk=btn("Check", "heroBossCheck", "herobtn herogo");
-    chk.onclick=function(){ var r = partnerTurn ? B.check({questions:seat2Qs}, q2, inp.value) : B.check(bd, qIndex, inp.value); if(r.ok) correct(); else { miss(r.pointer); try{ inp.focus(); inp.select(); }catch(e){} } };
-    inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); chk.click(); } });
-    ans.appendChild(inp); ans.appendChild(chk); card.appendChild(ans); card.appendChild(fb);
+    // kid mode: a boss question with choices shows big tap-to-answer buttons; otherwise (and for all of P3) the typed input and Check
+    if(KID && activeQ && Array.isArray(activeQ.choices) && activeQ.choices.length>0){
+      var order = B.choiceOrder ? B.choiceOrder(activeQ) : activeQ.choices.slice();
+      order.forEach(function(ch){ var cb=btn(ch, null, "herobtn herochoice"); cb.setAttribute("data-choice", ch);
+        cb.onclick=function(){ var r = partnerTurn ? B.checkChoice({questions:seat2Qs}, q2, ch) : B.checkChoice(bd, qIndex, ch); if(r.ok) correct(); else miss(r.pointer); };
+        ans.appendChild(cb); });
+      card.appendChild(ans); card.appendChild(fb);
+    } else {
+      var inp=el("input", null, "qbinput"); inp.type="text"; inp.setAttribute("inputmode", "numeric"); inp.setAttribute("aria-label", "Your answer"); inp.id="heroBossInput";
+      var chk=btn("Check", "heroBossCheck", "herobtn herogo");
+      chk.onclick=function(){ var r = partnerTurn ? B.check({questions:seat2Qs}, q2, inp.value) : B.check(bd, qIndex, inp.value); if(r.ok) correct(); else { miss(r.pointer); try{ inp.focus(); inp.select(); }catch(e){} } };
+      inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); chk.click(); } });
+      ans.appendChild(inp); ans.appendChild(chk); card.appendChild(ans); card.appendChild(fb);
+    }
     var foot=el("div", null, "herofoot"); foot.appendChild(next); card.appendChild(foot); d.refocus();
   }
   if(mode==="turns") seat2Setup(); else render();
   d.show(); return true;
 }
 
-return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, battle:battle, bossPicker:bossPicker, boss:boss, importPartner:importPartner, partnerAsk:partnerAsk, partnerCard:partnerCard, portrait:portrait, portraitFig:portraitFig, cosmeticSvg:cosmeticSvg, itemTile:itemTile, xpBar:xpBar,
+/* ---------- openBoss: launch one named boss battle directly (used by a game's finish card) ----------
+   o = {store, save, player, onClose}. Finds the boss, loads the hero store, uses a saved Partner (Co-op Assist) if any,
+   closes any open dialog, starts boss(), refreshes the hero corner on close. Returns true if the battle opened. */
+function openBoss(bossId, opts){
+  opts=opts||{};
+  var B=window.MathHeroBoss; if(!B) return false;
+  var bd = (B.byId && B.byId(bossId)) || null;
+  if(!bd && B.BOSSES){ for(var i=0;i<B.BOSSES.length;i++){ if(B.BOSSES[i].id===bossId){ bd=B.BOSSES[i]; break; } } }
+  if(!bd) return false;
+  var store = opts.store;
+  if(!store){ try{ store = (window.MathHeroGame && MathHeroGame.load) ? MathHeroGame.load() : C.normal(localStorage.getItem(C.KEY)); }catch(e){ store=null; } }
+  if(!store) return false;
+  var player = opts.player || "Player";
+  var base = (C.cfg().artBase) || "hero/";
+  var partner = C.getPartner ? C.getPartner(store, player) : null;
+  var mode = partner ? "assist" : "solo";
+  if(open) open.close(true); // close any open dialog before starting the fight
+  var save = opts.save || function(s){ try{ localStorage.setItem(C.KEY, JSON.stringify(s)); }catch(e){} };
+  var ok = boss({store:store, save:save, player:player, base:base, boss:bd, mode:mode, partner:partner,
+    onClose:function(){ try{ if(window.MathHeroHub && MathHeroHub.corner) MathHeroHub.corner(); }catch(e){} if(opts.onClose) opts.onClose(); }});
+  return ok===true;
+}
+
+return {classInfo:classInfo, chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, battle:battle, bossPicker:bossPicker, boss:boss, openBoss:openBoss, importPartner:importPartner, partnerAsk:partnerAsk, partnerCard:partnerCard, portrait:portrait, portraitFig:portraitFig, cosmeticSvg:cosmeticSvg, itemTile:itemTile, xpBar:xpBar,
   isOpen:function(){ return !!open; }, close:function(){ if(open) open.close(true); }};
 })();
 
@@ -2844,11 +3271,11 @@ return {chooser:chooser, heroScreen:heroScreen, victory:victory, bring:bring, ba
 (function(){
 "use strict";
 if(!window.MathHistory || !window.MathHeroCore || !window.MathHeroUI) return;
-var C=MathHeroCore, H=MathHistory, GAME=String(H.gameId||"").replace(/^math-/,""), BASE="../hero/";
+var C=MathHeroCore, H=MathHistory, GAME=String(H.gameId||"").replace(/^math-/,""), BASE=(C.cfg().artBase)||"../hero/", KEY=C.KEY;
 function read(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function who(){ return C.who(read("mathgames.player")); }
-function load(){ var s=C.normal(read("mathgames.hero.v1")), r=C.carryOver(s, read("mathgames.pet.v1"), who()); return r.store; }
-function save(s){ try{ localStorage.setItem("mathgames.hero.v1", JSON.stringify(s)); }catch(e){} }
+function load(){ var s=C.normal(read(KEY)), r=C.carryOver(s, read("mathgames.pet.v1"), who()); return r.store; }
+function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
 var provider=null, run=null;
 function mode(){ var st=null; try{ st=provider && provider(); }catch(e){} var m=st && st.mode; return m==="practice"||m==="review" ? m : "lesson"; }
 function newRun(){ run={mode:mode(), acc:null}; }
@@ -2888,7 +3315,7 @@ function later(card){
     MathHeroUI.victory({store:s, save:save, player:who(), base:BASE, card:card}); }, 700);
 }
 // the carry-over from the Curlings pet runs the first time this player is seen on any page
-try{ var s0=C.normal(read("mathgames.hero.v1")), c0=C.carryOver(s0, read("mathgames.pet.v1"), who()); if(c0.done) save(c0.store); }catch(e){}
+try{ var s0=C.normal(read(KEY)), c0=C.carryOver(s0, read("mathgames.pet.v1"), who()); if(c0.done) save(c0.store); }catch(e){}
 newRun();
 // an incoming #hero=CQ1-... deep link (a scanned QR) on a game page: strip it at once (replaceState fires no hashchange, so
 // the page keeps its state) and, if valid and the hero is on with a player chosen, ask to add it as a Partner Hero for Co-op
@@ -2902,6 +3329,179 @@ function handleHeroLink(){
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", handleHeroLink); else handleHeroLink();
 window.addEventListener("hashchange", handleHeroLink);
 window.MathHeroGame={load:load, game:GAME};
+})();
+
+/* Primary 3 Maths finish-card extras for the Crystal Quest Hero (window.MathHeroFinish). P3-only: it never edits the
+   shared engine. inject.py inlines this AFTER the hero scripts in both the home block and the game block.
+   P3 has no separate finish card; the Victory card (#heroVictory) is the finish card, shown after a finished Lesson,
+   Practice, Test yourself or Times Tables round (and after a finished Mixed Daily Review on the home page). This script
+   watches for that card and decorates it, also after a redraw (Equip now / Keep in bag), without duplicating anything:
+     a. if the card earned at least one chest, a compact golden chest banner near the top ("You earned a chest!");
+     b. a big "Fight <boss>!" button (#heroVicFightBoss) near the top of the card, directly under the chest banner (or
+        right after the kind line when there is no banner), so a child on an iPad-landscape or desktop screen can see it
+        as soon as the card opens, before the footer that would otherwise fall below the fold. The P3 bosses are one
+        shared 6-boss star ladder (not per topic), so it names the next boss this player has not beaten, lowest stars
+        first, or the 6-star boss once all are beaten. It falls back to "Fight the Boss!" if the name cannot be read;
+     c. clicking it closes the Victory card and starts that boss fight directly (solo, or Assist Co-op with a saved
+        Partner Hero), with the correct art base ("../hero/" on a game page, "hero/" on the home page), saving to
+        mathgames.hero.v1 through MathHeroCore.who and the current player (mathgames.player);
+     d. the button shows only when the hero is on and a hero has been chosen; it only ever lives inside the Victory card.
+   Nothing is shown between questions. No clocks, no countdowns. Local only: no network, no audio, no image URLs. */
+(function () {
+  "use strict";
+  if (!window.MathHeroCore || !window.MathHeroUI) return;
+  var C = window.MathHeroCore, U = window.MathHeroUI;
+  var onGame = !!(window.MathHeroGame && window.MathHeroGame.load); // the game pages live one folder down and use "../hero/"
+
+  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function who() { return C.who(read("mathgames.player")); }
+  function base() { try { return (C.cfg && C.cfg().artBase) || (onGame ? "../hero/" : "hero/"); } catch (e) { return onGame ? "../hero/" : "hero/"; } }
+  function loadStore() { try { return C.normal(read(C.KEY)); } catch (e) { return null; } } // read-only: the page already ran its own carry-over
+  function save(s) { try { localStorage.setItem(C.KEY, JSON.stringify(s)); } catch (e) {} }
+  function refreshCorner() { try { if (window.MathHeroHub && window.MathHeroHub.corner) window.MathHeroHub.corner(); } catch (e) {} }
+
+  /* the next boss on the shared ladder: the lowest-star boss this player has not beaten, or the top boss once all are
+     beaten. Uses MathHeroBoss.isDefeated / BOSSES when available. */
+  function nextBoss(store, player) {
+    var B = window.MathHeroBoss; if (!B || !B.BOSSES || !B.BOSSES.length) return null;
+    var list = B.BOSSES.slice().sort(function (a, b) { return (a.stars || 0) - (b.stars || 0); });
+    for (var i = 0; i < list.length; i++) {
+      var beaten = false;
+      try { beaten = B.isDefeated ? !!B.isDefeated(store, player, list[i].id) : false; } catch (e) { beaten = false; }
+      if (!beaten) return list[i];
+    }
+    return list[list.length - 1]; // every boss beaten: the top of the ladder (6 stars)
+  }
+
+  function startFight() {
+    var store = loadStore(); if (!store || store.on !== true) return;
+    var player = who(), h = null;
+    try { h = C.heroOf(store, player); } catch (e) { h = null; }
+    if (!h || h.chosen !== true) return;
+    var bd = nextBoss(store, player); if (!bd) return;
+    var partner = null;
+    try { partner = C.getPartner ? C.getPartner(store, player) : null; } catch (e) { partner = null; }
+    // close the Victory card through its own Carry on button so its onClose runs (clears the home waiting flag and
+    // redraws the corner); opening the boss would otherwise close the card quietly.
+    var closeBtn = document.getElementById("heroVicClose");
+    if (closeBtn && closeBtn.click) { try { closeBtn.click(); } catch (e) {} }
+    else { try { U.close(); } catch (e) {} }
+    try {
+      U.boss({ store: store, save: save, player: player, base: base(), boss: bd,
+        mode: (partner ? "assist" : "solo"), partner: partner, onClose: refreshCorner });
+    } catch (e) {}
+  }
+
+  /* ---------- decoration ---------- */
+  function hasChest(card) { var box = card.querySelector("#heroVicChests"); return !!(box && box.querySelector(".herochest")); }
+
+  function chestSvg() {
+    return '<svg class="p3finchestsvg" viewBox="0 0 120 96" aria-hidden="true" focusable="false">'
+      + '<ellipse class="p3finglow" cx="60" cy="58" rx="46" ry="34"/>'
+      + '<g class="p3finrays"><line x1="60" y1="52" x2="60" y2="12"/><line x1="60" y1="52" x2="94" y2="22"/>'
+      + '<line x1="60" y1="52" x2="26" y2="22"/><line x1="60" y1="52" x2="106" y2="52"/><line x1="60" y1="52" x2="14" y2="52"/></g>'
+      + '<rect class="p3finchestback" x="34" y="44" width="52" height="15" rx="5"/>'
+      + '<rect class="p3finchestbody" x="29" y="50" width="62" height="38" rx="8"/>'
+      + '<rect class="p3finchestband" x="54" y="50" width="12" height="38"/>'
+      + '<rect class="p3finchestbase" x="24" y="81" width="72" height="11" rx="4"/>'
+      + '<circle class="p3finchestlock" cx="60" cy="72" r="5"/>'
+      + '<g class="p3finchestlid"><path class="p3finchestlidtop" d="M29 54 L29 47 Q29 32 60 32 Q91 32 91 47 L91 54 Z"/>'
+      + '<rect class="p3finchestlidband" x="54" y="32" width="12" height="22"/></g>'
+      + '</svg>';
+  }
+
+  function buildBanner() {
+    var b = document.createElement("div"); b.className = "p3finbanner";
+    var art = document.createElement("div"); art.className = "p3finchestart"; art.setAttribute("aria-hidden", "true");
+    art.innerHTML = chestSvg(); b.appendChild(art);
+    var p = document.createElement("p"); p.className = "p3finchesttext"; p.textContent = "You earned a chest!"; b.appendChild(p);
+    return b;
+  }
+
+  function buildFightBtn(label) {
+    var b = document.createElement("button"); b.type = "button"; b.id = "heroVicFightBoss"; b.className = "p3finfightboss";
+    b.textContent = label; b.onclick = startFight; return b;
+  }
+
+  function decorate() {
+    var ov = document.getElementById("heroVictory"); if (!ov) return;
+    var card = ov.querySelector(".herocard"); if (!card) return;
+    var store = loadStore(); if (!store) return;
+    var player = who(), h = null;
+    try { h = C.heroOf(store, player); } catch (e) { h = null; }
+    var showBtn = store.on === true && !!h && h.chosen === true;
+
+    // a) chest banner near the top (after the kind line), only when a chest was earned
+    var chest = hasChest(card), banner = card.querySelector(".p3finbanner");
+    if (chest && !banner) {
+      var kind = card.querySelector("#heroVicKind"), nb = buildBanner();
+      if (kind && kind.parentNode) kind.parentNode.insertBefore(nb, kind.nextSibling);
+      else card.insertBefore(nb, card.firstChild ? card.firstChild.nextSibling : null);
+    } else if (!chest && banner && banner.parentNode) {
+      banner.parentNode.removeChild(banner);
+    }
+
+    // b) the big Fight <boss>! button near the top, so it is visible as soon as the card opens (the card can be taller
+    //    than an iPad-landscape / desktop viewport and is pinned to the top, so a footer button sits below the fold):
+    //    directly under the chest banner when there is one, otherwise right after the kind line #heroVicKind.
+    var fb = card.querySelector("#heroVicFightBoss");
+    if (showBtn && !fb) {
+      var bd = nextBoss(store, player);
+      var label = (bd && typeof bd.name === "string" && bd.name) ? ("Fight " + bd.name + "!") : "Fight the Boss!";
+      var btn = buildFightBtn(label);
+      var anchor = card.querySelector(".p3finbanner") || card.querySelector("#heroVicKind");
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor.nextSibling);
+      else card.insertBefore(btn, card.firstChild ? card.firstChild.nextSibling : null);
+    } else if (!showBtn && fb && fb.parentNode) {
+      fb.parentNode.removeChild(fb);
+    }
+  }
+
+  /* ---------- style (one inline stylesheet, K2 banner + big warm button, reduced-motion safe) ---------- */
+  var CSS = ""
+    + ".p3finbanner{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px auto 12px;padding:8px 16px;max-width:420px;box-sizing:border-box;border-radius:18px;background:radial-gradient(circle at 50% 36%,#fff6df,#ffe9c4 70%,#ffe0b6);border:3px solid var(--hr-leg,#f59e0b)}"
+    + ".p3finchestart{flex:0 0 auto;width:62px;height:50px;display:flex;align-items:center;justify-content:center}"
+    + ".p3finchestsvg{width:62px;height:50px;overflow:visible}"
+    + ".p3finchesttext{margin:0;font-size:19px;font-weight:800;color:#8a5a00}"
+    + ".p3finglow{fill:#fff2c2;opacity:.9;filter:blur(6px);animation:p3finglowp 2.6s ease-in-out infinite}"
+    + ".p3finrays{stroke:#ffbf3d;stroke-width:4;stroke-linecap:round;opacity:.9;transform-box:view-box;transform-origin:60px 52px;animation:p3finrayp 2.6s ease-in-out infinite}"
+    + ".p3finchestbody{fill:#f0b43c;stroke:#c6881f;stroke-width:2}"
+    + ".p3finchestback{fill:#45270f}"
+    + ".p3finchestband,.p3finchestlidband{fill:#d9942a}"
+    + ".p3finchestbase{fill:#c6881f}"
+    + ".p3finchestlock{fill:#fff3cf;stroke:#c6881f;stroke-width:2}"
+    + ".p3finchestlidtop{fill:#ffcf5e;stroke:#c6881f;stroke-width:2}"
+    + ".p3finchestsvg{animation:p3finbob 2.4s ease-in-out infinite}"
+    + "@keyframes p3finbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}"
+    + "@keyframes p3finglowp{0%,100%{opacity:.7}50%{opacity:1}}"
+    + "@keyframes p3finrayp{0%,100%{opacity:.7;transform:scale(.97)}50%{opacity:1;transform:scale(1.05)}}"
+    + ".p3finfightboss{box-sizing:border-box;display:block;width:100%;margin:4px 0 14px;min-height:72px;padding:10px 18px;font-size:26px;font-weight:900;letter-spacing:.3px;color:#fff;background:linear-gradient(170deg,#ff7a3c,#e23b2e);border:4px solid #a52414;border-radius:18px;box-shadow:0 5px 0 #a52414,0 8px 18px rgba(226,59,46,.35);text-shadow:0 2px 0 rgba(123,24,12,.55);cursor:pointer;touch-action:manipulation;animation:p3finglowb 1.8s ease-in-out infinite}"
+    + ".p3finfightboss:active{transform:translateY(3px);box-shadow:0 2px 0 #a52414,0 4px 10px rgba(226,59,46,.35);animation:none}"
+    + ".p3finfightboss:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}"
+    + "@keyframes p3finglowb{0%,100%{box-shadow:0 5px 0 #a52414,0 8px 18px rgba(226,59,46,.35)}50%{box-shadow:0 5px 0 #a52414,0 8px 30px 5px rgba(255,128,64,.65)}}"
+    + "@media (prefers-reduced-motion:reduce){.p3finchestsvg,.p3finglow,.p3finrays,.p3finfightboss{animation:none}}";
+
+  function injectStyle() {
+    try {
+      if (document.getElementById("p3finStyle")) return;
+      var st = document.createElement("style"); st.id = "p3finStyle"; st.textContent = CSS;
+      (document.head || document.documentElement).appendChild(st);
+    } catch (e) {}
+  }
+
+  function start() {
+    if (!window.MutationObserver) { try { decorate(); } catch (e) {} return; }
+    var mo = new MutationObserver(function () {
+      if (!document.getElementById("heroVictory")) return; // cheap guard: only act while the finish card is present
+      try { decorate(); } catch (e) {}
+    });
+    try { mo.observe(document.body || document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  }
+
+  function init() { injectStyle(); start(); try { decorate(); } catch (e) {} }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
+  window.MathHeroFinish = { decorate: decorate, nextBoss: nextBoss };
 })();
 </script>
 <!--GAME-HERO-END-->
